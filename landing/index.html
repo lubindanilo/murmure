@@ -3,17 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murmure · La dictée locale pour Mac</title>
-<link rel="canonical" href="https://murmure-ai.com/">
-<meta property="og:url" content="https://murmure-ai.com/">
-<meta name="description" content="Maintenez une touche, parlez, relâchez : un texte propre arrive là où se trouve votre curseur. Transcription et nettoyage sur votre Mac, hors ligne.">
+<title>Ramage : dictée vocale pour Mac, privée et hors ligne</title>
+<link rel="canonical" href="https://ramage-ai.com/">
+<meta name="description" content="Dictée vocale pour Mac : maintenez ⌘ droite, parlez, et le texte s&#x27;écrit dans n&#x27;importe quelle app, déjà mis au propre. Hors ligne, 25 langues, essai 14 jours.">
 <meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161a24" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Murmure · La dictée locale pour Mac">
-<meta property="og:description" content="Parlez, Murmure écrit. Votre voix ne quitte jamais votre Mac.">
-<meta property="og:image" content="https://murmure-ai.com/og.png">
+<meta property="og:site_name" content="Ramage">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ramage-ai.com/">
+<meta property="og:title" content="Ramage : dictée vocale pour Mac">
+<meta property="og:description" content="Parlez, Ramage écrit, dans toutes vos apps. Votre voix reste sur votre Mac.">
+<meta property="og:image" content="https://ramage-ai.com/og.png?v=ramage">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ramage, la dictée vocale pour Mac : Parlez. Le texte suit.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ramage : dictée vocale pour Mac">
+<meta name="twitter:description" content="Parlez, Ramage écrit, dans toutes vos apps. Votre voix reste sur votre Mac.">
+<meta name="twitter:image" content="https://ramage-ai.com/og.png?v=ramage">
 <link rel="icon" href="/favicon.ico?v=ruban" sizes="48x48">
 <link rel="icon" href="/favicon-32.png?v=ruban" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon.svg?v=ruban" type="image/svg+xml">
@@ -23,17 +31,156 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=legal1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Le Mac refuse d'ouvrir Murmure ?","acceptedAnswer":{"@type":"Answer","text":"Murmure n'est pas encore notarisé par Apple. Au premier lancement, ouvrez Réglages Système, Confidentialité et sécurité, puis cliquez sur « Ouvrir quand même »."}},
-{"@type":"Question","name":"Ma voix est-elle envoyée sur internet ?","acceptedAnswer":{"@type":"Answer","text":"Non. La transcription et le nettoyage tournent sur votre Mac. Murmure ne contacte internet que pour télécharger ses modèles une fois et vérifier votre licence."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ramage-ai.com/#site",
+   "name": "Ramage",
+   "url": "https://ramage-ai.com/",
+   "inLanguage": "fr-FR"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ramage-ai.com/#app",
+   "name": "Ramage",
+   "description": "Dictée vocale pour Mac : maintenez ⌘ droite, parlez, et le texte s'écrit dans n'importe quelle app, déjà mis au propre. Hors ligne, 25 langues, essai 14 jours.",
+   "url": "https://ramage-ai.com/",
+   "downloadUrl": "https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "macOS 15 ou plus récent",
+   "softwareRequirements": "Mac avec puce Apple (M1 ou plus récent)",
+   "inLanguage": "fr",
+   "image": "https://ramage-ai.com/og.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "9.99",
+    "priceCurrency": "EUR",
+    "description": "Gratuit 14 jours, sans carte bancaire, puis 9,99 € par mois, résiliable à tout moment.",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "9.99",
+     "priceCurrency": "EUR",
+     "billingDuration": "P1M"
+    }
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Lubin Danilo"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://ramage-ai.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Comment dicter un texte sur Mac avec Ramage ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Placez le curseur là où vous voulez écrire, maintenez ⌘ droite, parlez, puis relâchez. Le texte s'écrit à cet endroit, dans n'importe quelle app, déjà ponctué et mis au propre."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quelle différence avec la dictée intégrée de macOS ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "La dictée de macOS écrit ce que vous dites, mot à mot. Ramage retire les « euh » et les répétitions, ponctue, adapte le ton à l'app ouverte (mail, message, assistant IA) et peut traduire en anglais. Tout se passe sur votre Mac."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dans quelles apps fonctionne Ramage ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Partout où vous pouvez taper du texte : Mail, Messages, Slack, Notes, Word, Google Docs, ChatGPT, Claude ou votre navigateur."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ramage fonctionne-t-il sans internet ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Une fois ses modèles téléchargés, la transcription et la mise au propre tournent sur votre Mac, même en mode avion. Internet ne sert qu'à vérifier votre essai ou votre licence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ma voix est-elle envoyée sur internet ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. La transcription et le nettoyage tournent sur votre Mac. Ramage ne se connecte que pour télécharger ses modèles, une seule fois, et pour vérifier votre essai ou votre licence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quelles langues Ramage comprend-il ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "25 langues, dont le français, l'anglais, l'espagnol, l'allemand et l'italien."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Combien coûte Ramage ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ramage est gratuit pendant 14 jours, sans carte bancaire. Ensuite, c'est 9,99 € par mois, résiliable à tout moment. Rien n'est prélevé sans votre accord, et vos corrections et votre historique sont conservés."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quel Mac faut-il ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Un Mac avec puce Apple (M1 ou plus récent) sous macOS 15 Sequoia ou plus récent, et environ 2 Go d'espace libre pour les modèles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ramage est-il une alternative à Wispr Flow ou Superwhisper ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Comme eux, Ramage écrit à la voix dans toutes vos apps. Il est pensé pour le français d'abord, et votre voix reste sur votre Mac."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment l'installer ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cliquez sur « Installer sur Mac » : le fichier Ramage.dmg se télécharge. Ouvrez-le, glissez Ramage dans Applications, puis ouvrez Ramage depuis Applications (ou avec ⌘ Espace, en tapant Ramage). L'app vous guide ensuite en une minute."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Le Mac refuse de l'ouvrir ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ramage n'est pas encore notarisé par Apple, donc macOS demande une confirmation au premier lancement. Ouvrez Réglages Système, puis Confidentialité et sécurité, et cliquez sur « Ouvrir quand même ». Ensuite, Ramage s'ouvre normalement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment le désinstaller ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Quittez l'app, glissez-la dans la corbeille et supprimez le dossier Murmure (l'ancien nom de Ramage) dans ~/Library/Application Support."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="nav">
-  <a class="brand" href="/" aria-current="page"><img class="mark" src="/favicon.svg" alt="" width="22" height="22">Murmure</a>
+  <a class="brand" href="/" aria-current="page"><img class="mark" src="/favicon.svg" alt="" width="22" height="22">Ramage</a>
 </header>
 
 <main id="main">
@@ -41,9 +188,9 @@
   <section class="hero">
     <div class="hero-copy">
       <h1 class="title enter" style="--i:0">Parlez.<br>Le texte suit.</h1>
-      <p class="lead enter" style="--i:1">Maintenez ⌘ droite, dictez, puis relâchez. Vos mots se posent au curseur, dans l'app ouverte. Votre voix et vos textes restent sur votre Mac.</p>
+      <p class="lead enter" style="--i:1">La dictée vocale pour Mac. Maintenez ⌘ droite, parlez, relâchez : le texte s'écrit dans l'app ouverte. Votre voix reste sur votre Mac.</p>
       <div class="cta enter" style="--i:2">
-        <a class="button" href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Murmure.dmg" data-install><i class="ph ph-download-simple" aria-hidden="true"></i>Installer sur Mac</a>
+        <a class="button" href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg" data-install><i class="ph ph-download-simple" aria-hidden="true"></i>Installer sur Mac</a>
       </div>
     </div>
 
@@ -78,14 +225,14 @@
 
   <!-- Phrase -->
   <section class="tagline" aria-label="En une phrase">
-    <p id="tagline">On parle trois fois plus vite qu'on ne tape. Murmure vous rend ce temps.</p>
+    <p id="tagline">On parle trois fois plus vite qu'on ne tape. Ramage vous rend ce temps.</p>
   </section>
 
   <!-- Avant, après -->
   <section class="section" aria-labelledby="clean-title">
     <div class="section-head reveal">
       <p class="eyebrow">Nettoyage</p>
-      <h2 id="clean-title" class="h2">Vous parlez comme vous parlez.<br><span>Murmure écrit comme vous écrivez.</span></h2>
+      <h2 id="clean-title" class="h2">Vous parlez comme vous parlez.<br><span>Ramage écrit comme vous écrivez.</span></h2>
     </div>
     <div class="compare reveal" id="compare">
       <div class="compare-col">
@@ -94,7 +241,7 @@
       </div>
       <div class="compare-arrow" aria-hidden="true"><i class="ph ph-arrow-right"></i></div>
       <div class="compare-col">
-        <p class="label">Ce que Murmure écrit</p>
+        <p class="label">Ce que Ramage écrit</p>
         <p class="clean">Le devis est validé, on peut lancer lundi.</p>
       </div>
     </div>
@@ -128,7 +275,7 @@
     <div class="private-inner">
       <div>
         <h2 id="private-title" class="h2">Votre voix ne quitte<br>jamais votre Mac.</h2>
-        <p class="private-lead">Pas de serveur qui écoute, pas d'abonnement à une IA en ligne. Tout ce que Murmure entend et écrit reste sur votre machine.</p>
+        <p class="private-lead">Pas de serveur qui écoute, pas d'abonnement à une IA en ligne. Tout ce que Ramage entend et écrit reste sur votre machine.</p>
       </div>
       <ul class="private-list">
         <li><i class="ph ph-lock-simple" aria-hidden="true"></i><strong>Vos dictées restent privées</strong></li>
@@ -144,28 +291,52 @@
     <h2 id="faq-title" class="h2 reveal">Questions</h2>
     <div class="reveal">
       <details>
-        <summary>Comment l'installer ?</summary>
-        <p>Cliquez sur « Installer sur Mac » : le fichier Murmure.dmg se télécharge. Ouvrez-le, glissez Murmure dans Applications, puis ouvrez Murmure depuis Applications (ou avec ⌘ Espace, en tapant Murmure). L'app vous guide ensuite en une minute.</p>
+        <summary>Comment dicter un texte sur Mac avec Ramage ?</summary>
+        <p>Placez le curseur là où vous voulez écrire, maintenez ⌘ droite, parlez, puis relâchez. Le texte s'écrit à cet endroit, dans n'importe quelle app, déjà ponctué et mis au propre.</p>
       </details>
       <details>
-        <summary>Le Mac refuse de l'ouvrir ?</summary>
-        <p>Murmure n'est pas encore notarisé par Apple, donc macOS demande une confirmation au premier lancement. Ouvrez Réglages Système, puis Confidentialité et sécurité, et cliquez sur « Ouvrir quand même ». Ensuite, Murmure s'ouvre normalement.</p>
+        <summary>Quelle différence avec la dictée intégrée de macOS ?</summary>
+        <p>La dictée de macOS écrit ce que vous dites, mot à mot. Ramage retire les « euh » et les répétitions, ponctue, adapte le ton à l'app ouverte (mail, message, assistant IA) et peut traduire en anglais. Tout se passe sur votre Mac.</p>
+      </details>
+      <details>
+        <summary>Dans quelles apps fonctionne Ramage ?</summary>
+        <p>Partout où vous pouvez taper du texte : Mail, Messages, Slack, Notes, Word, Google Docs, ChatGPT, Claude ou votre navigateur.</p>
+      </details>
+      <details>
+        <summary>Ramage fonctionne-t-il sans internet ?</summary>
+        <p>Oui. Une fois ses modèles téléchargés, la transcription et la mise au propre tournent sur votre Mac, même en mode avion. Internet ne sert qu'à vérifier votre essai ou votre licence.</p>
       </details>
       <details>
         <summary>Ma voix est-elle envoyée sur internet ?</summary>
-        <p>Non. La transcription et le nettoyage tournent sur votre Mac. Murmure ne se connecte que pour télécharger ses modèles, une seule fois, et pour vérifier votre essai ou votre licence.</p>
+        <p>Non. La transcription et le nettoyage tournent sur votre Mac. Ramage ne se connecte que pour télécharger ses modèles, une seule fois, et pour vérifier votre essai ou votre licence.</p>
+      </details>
+      <details>
+        <summary>Quelles langues Ramage comprend-il ?</summary>
+        <p>25 langues, dont le français, l'anglais, l'espagnol, l'allemand et l'italien.</p>
+      </details>
+      <details>
+        <summary>Combien coûte Ramage ?</summary>
+        <p>Ramage est gratuit pendant 14 jours, sans carte bancaire. Ensuite, c'est 9,99 € par mois, résiliable à tout moment. Rien n'est prélevé sans votre accord, et vos corrections et votre historique sont conservés.</p>
       </details>
       <details>
         <summary>Quel Mac faut-il ?</summary>
         <p>Un Mac avec puce Apple (M1 ou plus récent) sous macOS 15 Sequoia ou plus récent, et environ 2 Go d'espace libre pour les modèles.</p>
       </details>
       <details>
-        <summary>Que se passe-t-il après les 14 jours ?</summary>
-        <p>Murmure est gratuit pendant 14 jours, sans carte bancaire. Ensuite, il vous propose de l'activer pour 9,99 € par mois, résiliable à tout moment. Rien n'est prélevé sans votre accord, et vos corrections et votre historique sont conservés.</p>
+        <summary>Ramage est-il une alternative à Wispr Flow ou Superwhisper ?</summary>
+        <p>Oui. Comme eux, Ramage écrit à la voix dans toutes vos apps. Il est pensé pour le français d'abord, et votre voix reste sur votre Mac.</p>
+      </details>
+      <details>
+        <summary>Comment l'installer ?</summary>
+        <p>Cliquez sur « Installer sur Mac » : le fichier Ramage.dmg se télécharge. Ouvrez-le, glissez Ramage dans Applications, puis ouvrez Ramage depuis Applications (ou avec ⌘ Espace, en tapant Ramage). L'app vous guide ensuite en une minute.</p>
+      </details>
+      <details>
+        <summary>Le Mac refuse de l'ouvrir ?</summary>
+        <p>Ramage n'est pas encore notarisé par Apple, donc macOS demande une confirmation au premier lancement. Ouvrez Réglages Système, puis Confidentialité et sécurité, et cliquez sur « Ouvrir quand même ». Ensuite, Ramage s'ouvre normalement.</p>
       </details>
       <details>
         <summary>Comment le désinstaller ?</summary>
-        <p>Quittez l'app, glissez-la dans la corbeille et supprimez le dossier Murmure dans ~/Library/Application Support.</p>
+        <p>Quittez l'app, glissez-la dans la corbeille et supprimez le dossier Murmure (l'ancien nom de Ramage) dans ~/Library/Application Support.</p>
       </details>
     </div>
   </section>
@@ -173,45 +344,45 @@
   <!-- Final -->
   <section class="final reveal" aria-labelledby="final-title">
     <img class="ribbon" src="/ribbon.png" alt="" width="360" height="302" loading="lazy">
-    <h2 id="final-title" class="h2">Essayez Murmure.</h2>
+    <h2 id="final-title" class="h2">Essayez Ramage.</h2>
     <p class="final-lead">Deux minutes pour l'installer. Le reste, vous le dictez.</p>
     <p class="final-price" id="prix">Gratuit 14 jours, sans carte. Ensuite 9,99 € par mois, résiliable à tout moment.</p>
     <div class="cta">
-      <a class="button" href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Murmure.dmg" data-install><i class="ph ph-download-simple" aria-hidden="true"></i>Installer sur Mac</a>
+      <a class="button" href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg" data-install><i class="ph ph-download-simple" aria-hidden="true"></i>Installer sur Mac</a>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-row">
-    <span class="brand"><img class="mark" src="/favicon.svg" alt="" width="22" height="22">Murmure</span>
+    <span class="brand"><img class="mark" src="/favicon.svg" alt="" width="22" height="22">Ramage</span>
     <nav aria-label="Informations légales"><a href="#conditions">Conditions</a><a href="#confidentialite">Confidentialité</a><a href="#remboursement">Remboursement</a><a href="#mentions-legales">Mentions légales</a><a href="mailto:lubindanilo2@gmail.com">Contact</a></nav>
   </div>
   <section class="legal-panel" id="conditions" aria-labelledby="conditions-title">
     <h2 id="conditions-title">Conditions d'utilisation</h2>
     <h3>Essai</h3>
-<p>Murmure est utilisable gratuitement pendant 14 jours sur un Mac, sans carte bancaire. À la fin de l&#39;essai, la dictée nécessite un abonnement à 9,99 € par mois, résiliable à tout moment. Vos réglages et votre historique sont conservés.</p>
+<p>Ramage est utilisable gratuitement pendant 14 jours sur un Mac, sans carte bancaire. À la fin de l&#39;essai, la dictée nécessite un abonnement à 9,99 € par mois, résiliable à tout moment. Vos réglages et votre historique sont conservés.</p>
 <h3>Licence</h3>
 <p>Un abonnement est personnel et peut être activé sur 3 Mac au maximum. Les paiements, factures, renouvellements et remboursements sont gérés par Paddle, revendeur officiel.</p>
 <h3>Résiliation et remboursement</h3>
-<p>L&#39;abonnement est résiliable à tout moment depuis Murmure ou le reçu Paddle ; il reste actif jusqu&#39;à la fin de la période payée. Le premier paiement est remboursé sur simple demande dans les 14 jours : voir la <a href="#remboursement">politique de remboursement</a>.</p>
+<p>L&#39;abonnement est résiliable à tout moment depuis Ramage ou le reçu Paddle ; il reste actif jusqu&#39;à la fin de la période payée. Le premier paiement est remboursé sur simple demande dans les 14 jours : voir la <a href="#remboursement">politique de remboursement</a>.</p>
 <h3>Logiciel</h3>
-<p>Murmure est fourni tel quel. La qualité de la transcription dépend du micro, de l&#39;environnement et de la langue. Relisez les textes importants avant de les envoyer.</p>
+<p>Ramage est fourni tel quel. La qualité de la transcription dépend du micro, de l&#39;environnement et de la langue. Relisez les textes importants avant de les envoyer.</p>
 <h3>Modèles tiers</h3>
-<p>Murmure utilise des modèles ouverts (Parakeet de NVIDIA, Qwen) et le traducteur de macOS, chacun soumis à sa propre licence.</p>
+<p>Ramage utilise des modèles ouverts (Parakeet de NVIDIA, Qwen) et le traducteur de macOS, chacun soumis à sa propre licence.</p>
 <h3>Éditeur et contact</h3>
-<p>Murmure est édité par Lubin Danilo, entrepreneur individuel, SIRET 935 377 812 00018 (<a href="#mentions-legales">mentions légales</a>). Pour toute question : <a href="mailto:lubindanilo2@gmail.com">lubindanilo2@gmail.com</a>.</p>
+<p>Ramage est édité par Lubin Danilo, entrepreneur individuel, SIRET 935 377 812 00018 (<a href="#mentions-legales">mentions légales</a>). Pour toute question : <a href="mailto:lubindanilo2@gmail.com">lubindanilo2@gmail.com</a>.</p>
     <a class="legal-close" href="#">Fermer</a>
   </section>
   <section class="legal-panel" id="confidentialite" aria-labelledby="confidentialite-title">
     <h2 id="confidentialite-title">Confidentialité</h2>
-    <p>Murmure est conçu pour que votre voix et vos textes restent sur votre Mac.</p>
+    <p>Ramage est conçu pour que votre voix et vos textes restent sur votre Mac.</p>
 <h3>Ce qui reste sur votre Mac</h3>
 <p>L&#39;audio que vous dictez, les transcriptions, les textes reformulés par l&#39;IA locale, vos modes, votre dictionnaire et votre historique. Rien de tout cela n&#39;est envoyé, ni à nous ni à un tiers.</p>
-<h3>Ce que Murmure envoie</h3>
+<h3>Ce que Ramage envoie</h3>
 <p>Pour gérer l&#39;essai et la licence, l&#39;app envoie à notre serveur un identifiant anonyme de votre Mac (une empreinte qui ne permet pas de retrouver le numéro de série), la version de l&#39;app et la date de première ouverture. Au premier lancement, elle télécharge ses modèles depuis Hugging Face.</p>
 <h3>Paiement</h3>
-<p>Les paiements sont traités par Paddle, revendeur officiel de Murmure, qui collecte votre adresse e-mail et vos informations de paiement selon sa propre politique de confidentialité. Nous recevons votre e-mail et l&#39;état de votre abonnement, jamais vos données bancaires.</p>
+<p>Les paiements sont traités par Paddle, revendeur officiel de Ramage, qui collecte votre adresse e-mail et vos informations de paiement selon sa propre politique de confidentialité. Nous recevons votre e-mail et l&#39;état de votre abonnement, jamais vos données bancaires.</p>
 <h3>Vos droits</h3>
 <p>Vous pouvez demander la suppression des données liées à votre Mac ou à votre achat en écrivant à l&#39;adresse indiquée sur votre reçu Paddle.</p>
     <a class="legal-close" href="#">Fermer</a>
@@ -219,13 +390,13 @@
   <section class="legal-panel" id="remboursement" aria-labelledby="remboursement-title">
     <h2 id="remboursement-title">Remboursement</h2>
     <h3>Premier paiement</h3>
-<p>Si Murmure ne vous convient pas, le premier paiement de votre abonnement est remboursé en totalité, sur simple demande, dans les 14 jours qui suivent. Aucune justification n&#39;est demandée.</p>
+<p>Si Ramage ne vous convient pas, le premier paiement de votre abonnement est remboursé en totalité, sur simple demande, dans les 14 jours qui suivent. Aucune justification n&#39;est demandée.</p>
 <h3>Paiements suivants</h3>
-<p>L&#39;abonnement est résiliable à tout moment. La résiliation prend effet à la fin de la période déjà payée : Murmure reste actif jusque-là et aucun nouveau prélèvement n&#39;a lieu. Le mois en cours n&#39;est pas remboursé au prorata.</p>
+<p>L&#39;abonnement est résiliable à tout moment. La résiliation prend effet à la fin de la période déjà payée : Ramage reste actif jusque-là et aucun nouveau prélèvement n&#39;a lieu. Le mois en cours n&#39;est pas remboursé au prorata.</p>
 <h3>Demander un remboursement</h3>
 <p>Répondez au reçu de paiement envoyé par Paddle, ou écrivez à <a href="mailto:lubindanilo2@gmail.com">lubindanilo2@gmail.com</a> avec l&#39;adresse e-mail utilisée pour l&#39;achat. Le remboursement est effectué par Paddle, notre revendeur, sur le moyen de paiement d&#39;origine, généralement sous 5 à 10 jours ouvrés.</p>
 <h3>Résilier</h3>
-<p>Dans Murmure, ouvrez le panneau, puis la licence, et choisissez « Gérer mon abonnement ». Le lien figure aussi dans chaque reçu Paddle.</p>
+<p>Dans Ramage, ouvrez le panneau, puis la licence, et choisissez « Gérer mon abonnement ». Le lien figure aussi dans chaque reçu Paddle.</p>
     <a class="legal-close" href="#">Fermer</a>
   </section>
   <section class="legal-panel" id="mentions-legales" aria-labelledby="mentions-legales-title">
@@ -233,8 +404,9 @@
     <h3>Éditeur</h3>
 <p>Lubin Danilo, entrepreneur individuel (EI)<br>SIRET 935 377 812 00018<br>8 bis B rue de l&#39;Entrepôt, 59800 Lille, France<br>Contact : <a href="mailto:lubindanilo2@gmail.com">lubindanilo2@gmail.com</a></p>
 <p>Directeur de la publication : Lubin Danilo.</p>
+<p>Ramage s'appelait auparavant Murmure. Les reçus émis avant le changement de nom portent encore ce nom.</p>
 <h3>Vente</h3>
-<p>Les abonnements à Murmure sont vendus par Paddle.com Market Limited, revendeur officiel, qui encaisse les paiements, émet les factures et gère les taxes.</p>
+<p>Les abonnements à Ramage sont vendus par Paddle.com Market Limited, revendeur officiel, qui encaisse les paiements, émet les factures et gère les taxes.</p>
 <h3>Hébergement</h3>
 <p>Site hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
     <a class="legal-close" href="#">Fermer</a>
@@ -248,10 +420,10 @@
   <ol class="steps">
     <li class="step" data-step="0">
       <div class="art art-open" aria-hidden="true">
-        <span class="file"><img src="/icon.png" alt="" width="28" height="28"><span>Murmure.dmg</span></span>
+        <span class="file"><img src="/icon.png" alt="" width="28" height="28"><span>Ramage.dmg</span></span>
         <i class="ph-fill ph-cursor cursor"></i>
       </div>
-      <p><strong>Ouvrez Murmure.dmg</strong><span>Dans vos téléchargements</span></p>
+      <p><strong>Ouvrez Ramage.dmg</strong><span>Dans vos téléchargements</span></p>
     </li>
     <li class="step" data-step="1">
       <div class="art art-drag" aria-hidden="true">
@@ -262,13 +434,13 @@
     </li>
     <li class="step" data-step="2">
       <div class="art art-launch" aria-hidden="true">
-        <span class="spot"><i class="ph ph-magnifying-glass"></i><span class="typed">Murmure</span></span>
+        <span class="spot"><i class="ph ph-magnifying-glass"></i><span class="typed">Ramage</span></span>
         <img class="hit" src="/icon.png" alt="" width="20" height="20">
       </div>
-      <p><strong>Ouvrez Murmure</strong><span><kbd>⌘</kbd><kbd>Espace</kbd>, tapez Murmure, Entrée</span></p>
+      <p><strong>Ouvrez Ramage</strong><span><kbd>⌘</kbd><kbd>Espace</kbd>, tapez Ramage, Entrée</span></p>
     </li>
   </ol>
-  <p class="guide-retry">Rien ne se télécharge ? <a href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Murmure.dmg">Réessayer</a></p>
+  <p class="guide-retry">Rien ne se télécharge ? <a href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg">Réessayer</a></p>
 </aside>
 
 <!-- Sur téléphone : le DMG ne sert à rien, on propose de s'envoyer le lien -->
@@ -276,7 +448,7 @@
   <button class="sheet-close" type="button" data-close aria-label="Fermer"><i class="ph ph-x" aria-hidden="true"></i></button>
   <div class="sheet-phone">
     <img src="/icon.png" srcset="/icon.png 1x, /icon@2x.png 2x" alt="" width="56" height="56">
-    <h2 id="install-title">Murmure s'installe sur Mac</h2>
+    <h2 id="install-title">Ramage s'installe sur Mac</h2>
     <p>Ouvrez cette page sur votre Mac. Envoyez-vous le lien pour ne pas l'oublier.</p>
     <button class="button" type="button" id="share"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>M'envoyer le lien</button>
     <p class="sheet-status" id="share-status" hidden><i class="ph-bold ph-check" aria-hidden="true"></i>Lien copié</p>

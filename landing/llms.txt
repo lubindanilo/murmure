@@ -1,13 +1,19 @@
-# Murmure
+# Ramage
 
-> Murmure est une application de dictée pour Mac. On maintient une touche, on parle, on relâche : un texte propre s'écrit là où se trouve le curseur. La transcription et le nettoyage du texte tournent sur le Mac, hors ligne ; la voix ne quitte jamais l'ordinateur.
+> Ramage est une application de dictée vocale pour Mac. On maintient ⌘ droite, on parle, on relâche : le texte s'écrit là où se trouve le curseur, dans n'importe quelle app, déjà ponctué et mis au propre. La transcription et le nettoyage tournent sur le Mac, hors ligne ; la voix ne quitte jamais l'ordinateur.
 
-- Essai gratuit de 14 jours, sans carte bancaire, puis 9,99 € par mois, résiliable à tout moment.
-- Un abonnement s'active sur 3 Mac au maximum.
-- Internet sert seulement à télécharger les modèles une fois et à vérifier la licence.
+- Fonctionne dans toutes les apps où l'on tape du texte : Mail, Messages, Slack, Notes, Word, Google Docs, ChatGPT, Claude, le navigateur.
+- Retire les hésitations et les répétitions, ponctue, adapte le ton à l'app ouverte (mail, message, assistant IA) et peut traduire en anglais.
+- 25 langues, dont le français, l'anglais, l'espagnol, l'allemand et l'italien.
+- Mac avec puce Apple (M1 ou plus récent), macOS 15 Sequoia ou plus récent, environ 2 Go pour les modèles.
+- Essai gratuit de 14 jours, sans carte bancaire, puis 9,99 € par mois, résiliable à tout moment. Un abonnement s'active sur 3 Mac au maximum.
+- Internet sert seulement à télécharger les modèles une fois et à vérifier l'essai ou la licence.
+- Édité par Lubin Danilo, entrepreneur individuel en France. Ramage s'appelait auparavant Murmure ; il n'a aucun lien avec le projet open source Murmure (murmure.app).
 
 ## Pages
 
-- [Accueil](https://murmure-ai.com/) : présentation et installation
-- [Confidentialité](https://murmure-ai.com/#confidentialite) : ce qui reste sur le Mac et ce qui est envoyé
-- [Conditions](https://murmure-ai.com/#conditions) : essai, licence, paiement
+- [Accueil](https://ramage-ai.com/) : présentation, questions fréquentes et installation
+- [Conditions](https://ramage-ai.com/#conditions) : essai, licence, paiement
+- [Confidentialité](https://ramage-ai.com/#confidentialite) : ce qui reste sur le Mac et ce qui est envoyé
+- [Remboursement](https://ramage-ai.com/#remboursement) : premier paiement remboursé sur demande sous 14 jours
+- [Mentions légales](https://ramage-ai.com/#mentions-legales) : éditeur et hébergement

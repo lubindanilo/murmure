@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://murmure-ai.com/sitemap.xml
+Sitemap: https://ramage-ai.com/sitemap.xml

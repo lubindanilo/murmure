@@ -55,7 +55,7 @@ sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); 
 $("share").addEventListener("click", async () => {
   const url = location.origin + "/";
   if (navigator.share) {
-    try { await navigator.share({ title: "Murmure, la dictée locale pour Mac", url }); return; } catch { /* annulé */ }
+    try { await navigator.share({ title: "Ramage, la dictée vocale pour Mac", url }); return; } catch { /* annulé */ }
   }
   if (await copyText(url)) $("share-status").hidden = false;
 });

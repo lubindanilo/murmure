@@ -32,6 +32,28 @@
   ],
   "redirects": [
     {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "murmure-ai.com"
+        }
+      ],
+      "destination": "https://ramage-ai.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.murmure-ai.com"
+        }
+      ],
+      "destination": "https://ramage-ai.com/$1",
+      "permanent": true
+    },
+    {
       "source": "/conditions",
       "destination": "/#conditions",
       "permanent": false
