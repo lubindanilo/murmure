@@ -10,11 +10,11 @@ enum TriggerKey: String, CaseIterable, Codable, Identifiable {
     var label: String {
         switch self {
         case .fn: return "Fn (globe)"
-        case .rightOption: return "⌥ droite"
-        case .rightCommand: return "⌘ droite"
-        case .rightControl: return "⌃ droite"
-        case .rightShift: return "⇧ droite"
-        case .leftOption: return "⌥ gauche"
+        case .rightOption: return tr("⌥ droite", "right ⌥")
+        case .rightCommand: return tr("⌘ droite", "right ⌘")
+        case .rightControl: return tr("⌃ droite", "right ⌃")
+        case .rightShift: return tr("⇧ droite", "right ⇧")
+        case .leftOption: return tr("⌥ gauche", "left ⌥")
         }
     }
 
@@ -46,8 +46,8 @@ enum TriggerMode: String, CaseIterable, Codable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .hold: return "Maintenir pour parler"
-        case .toggle: return "Appuyer pour démarrer, appuyer pour arrêter"
+        case .hold: return tr("Maintenir pour parler", "Hold to talk")
+        case .toggle: return tr("Appuyer pour démarrer, appuyer pour arrêter", "Press to start, press again to stop")
         }
     }
 }
@@ -57,10 +57,10 @@ enum OutputMode: String, CaseIterable, Codable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .paste: return "Coller au curseur"
-        case .pasteAndSend: return "Coller puis Entrée"
-        case .copy: return "Copier dans le presse-papiers"
-        case .historyOnly: return "Historique seulement"
+        case .paste: return tr("Coller au curseur", "Paste at cursor")
+        case .pasteAndSend: return tr("Coller puis Entrée", "Paste and press Return")
+        case .copy: return tr("Copier dans le presse-papiers", "Copy to clipboard")
+        case .historyOnly: return tr("Historique seulement", "History only")
         }
     }
 }
@@ -77,7 +77,7 @@ enum AIBackend: String, CaseIterable, Codable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .embedded: return "Intégré (llama.cpp)"
+        case .embedded: return tr("Intégré (llama.cpp)", "Built-in (llama.cpp)")
         case .ollama: return "Ollama"
         case .lmStudio: return "LM Studio"
         }
@@ -154,10 +154,10 @@ final class Settings: ObservableObject {
 /// Langues proposées dans les réglages.
 enum Languages {
     static let all: [(code: String, name: String)] = [
-        ("auto", "Détection automatique"), ("fr", "Français"), ("en", "Anglais"), ("es", "Espagnol"),
-        ("de", "Allemand"), ("it", "Italien"), ("pt", "Portugais"), ("nl", "Néerlandais"),
-        ("pl", "Polonais"), ("ru", "Russe"), ("uk", "Ukrainien"), ("ja", "Japonais"),
-        ("zh", "Chinois"), ("ko", "Coréen"), ("ar", "Arabe"), ("tr", "Turc"), ("sv", "Suédois"),
+        ("auto", tr("Détection automatique", "Automatic detection")), ("fr", tr("Français", "French")), ("en", tr("Anglais", "English")), ("es", tr("Espagnol", "Spanish")),
+        ("de", tr("Allemand", "German")), ("it", tr("Italien", "Italian")), ("pt", tr("Portugais", "Portuguese")), ("nl", tr("Néerlandais", "Dutch")),
+        ("pl", tr("Polonais", "Polish")), ("ru", tr("Russe", "Russian")), ("uk", tr("Ukrainien", "Ukrainian")), ("ja", tr("Japonais", "Japanese")),
+        ("zh", tr("Chinois", "Chinese")), ("ko", tr("Coréen", "Korean")), ("ar", tr("Arabe", "Arabic")), ("tr", tr("Turc", "Turkish")), ("sv", tr("Suédois", "Swedish")),
     ]
     static func name(_ code: String) -> String { all.first { $0.code == code }?.name ?? code }
 }

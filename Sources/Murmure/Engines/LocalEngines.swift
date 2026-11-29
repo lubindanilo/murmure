@@ -115,11 +115,11 @@ final class AppleSpeechEngine: TranscriptionEngine {
     func transcribe(_ samples: [Float], language: String?, vocabulary: [String]) async throws -> String {
         let locale = Locale(identifier: language ?? Locale.current.identifier)
         guard let recognizer = SFSpeechRecognizer(locale: locale) ?? SFSpeechRecognizer(), recognizer.isAvailable else {
-            throw MurmureError.unsupported("La reconnaissance vocale d'Apple n'est pas disponible pour cette langue.")
+            throw MurmureError.unsupported(tr("La reconnaissance vocale d'Apple n'est pas disponible pour cette langue.", "Apple speech recognition isn't available for this language."))
         }
         if SFSpeechRecognizer.authorizationStatus() != .authorized {
             guard await Self.requestPermission() else {
-                throw MurmureError.unsupported("Autorisez la reconnaissance vocale dans Réglages Système > Confidentialité.")
+                throw MurmureError.unsupported(tr("Autorisez la reconnaissance vocale dans Réglages Système > Confidentialité.", "Allow Speech Recognition in System Settings > Privacy & Security."))
             }
         }
         let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: AudioRecorder.sampleRate,

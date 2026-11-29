@@ -121,7 +121,7 @@ final class CloudEngine: TranscriptionEngine {
         upload.setValue(key, forHTTPHeaderField: "authorization")
         upload.httpBody = wav
         guard let audioURL = try await Self.json(for: upload)["upload_url"] as? String else {
-            throw MurmureError.http(0, "AssemblyAI n'a pas renvoyé d'URL d'envoi.")
+            throw MurmureError.http(0, tr("AssemblyAI n'a pas renvoyé d'URL d'envoi.", "AssemblyAI didn't return an upload URL."))
         }
 
         var body: [String: Any] = ["audio_url": audioURL, "speech_models": [model]]
@@ -133,7 +133,7 @@ final class CloudEngine: TranscriptionEngine {
         create.setValue("application/json", forHTTPHeaderField: "Content-Type")
         create.httpBody = try JSONSerialization.data(withJSONObject: body)
         guard let id = try await Self.json(for: create)["id"] as? String else {
-            throw MurmureError.http(0, "AssemblyAI n'a pas créé la transcription.")
+            throw MurmureError.http(0, tr("AssemblyAI n'a pas créé la transcription.", "AssemblyAI didn't create the transcript."))
         }
 
         var poll = URLRequest(url: URL(string: "https://api.assemblyai.com/v2/transcript/\(id)")!)
@@ -142,17 +142,17 @@ final class CloudEngine: TranscriptionEngine {
             let json = try await Self.json(for: poll)
             switch json["status"] as? String {
             case "completed": return json["text"] as? String ?? ""
-            case "error": throw MurmureError.http(0, json["error"] as? String ?? "échec")
+            case "error": throw MurmureError.http(0, json["error"] as? String ?? tr("échec", "failed"))
             default: try await Task.sleep(nanoseconds: 500_000_000)
             }
         }
-        throw MurmureError.http(0, "AssemblyAI : délai dépassé.")
+        throw MurmureError.http(0, tr("AssemblyAI : délai dépassé.", "AssemblyAI: timed out."))
     }
 
     // MARK: HTTP
 
     private func send(url: String, form: Multipart, headers: [String: String]) async throws -> [String: Any] {
-        guard let u = URL(string: url) else { throw MurmureError.unsupported("URL invalide : \(url)") }
+        guard let u = URL(string: url) else { throw MurmureError.unsupported(tr("URL invalide : \(url)", "Invalid URL: \(url)")) }
         var req = URLRequest(url: u)
         req.httpMethod = "POST"
         req.timeoutInterval = 120

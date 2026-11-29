@@ -1,3 +1,5 @@
+// Langue de la page : la landing anglaise (/en) a ses propres exemples.
+const EN = document.documentElement.lang.startsWith("en");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -81,9 +83,9 @@ sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close(
 sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 
 $("share").addEventListener("click", async () => {
-  const url = location.origin + "/";
+  const url = location.origin + (EN ? "/en" : "/");
   if (navigator.share) {
-    try { await navigator.share({ title: "Ramage, la dictée vocale pour Mac", url }); return; } catch { /* annulé */ }
+    try { await navigator.share({ title: EN ? "Ramage, voice dictation for Mac" : "Ramage, la dictée vocale pour Mac", url }); return; } catch { /* annulé */ }
   }
   if (await copyText(url)) $("share-status").hidden = false;
 });
@@ -109,12 +111,19 @@ if (tagline) {
 }
 
 // Modes : la même dictée, quatre résultats
-const outputs = {
+const outputsFr = {
   mail: ["Dans Mail", "« euh Claire la démo est prête on peut la faire jeudi à 14 h si ça te va »", "Claire, la démo est prête. On peut la faire jeudi à 14 h, si ça te va."],
   message: ["Dans Slack ou Messages", "« euh Claire la démo est prête on peut la faire jeudi à 14 h si ça te va »", "Claire, la démo est prête, on peut la faire jeudi à 14 h si ça te va"],
   prompt: ["Dans ChatGPT, Claude ou Cursor", "« résume le mail du client et euh propose trois réponses courtes et ajoute un objet »", "Résume le mail du client, puis :\n- propose trois réponses courtes ;\n- ajoute un objet."],
   english: ["Avec « Écrire en anglais »", "« euh Claire la démo est prête on peut la faire jeudi à 14 h si ça te va »", "Claire, the demo is ready. We can do it Thursday at 2 pm if that works for you."],
 };
+const outputsEn = {
+  mail: ["In Mail", "“um Claire the demo is ready we can do it Thursday at 2 pm if that works for you”", "Claire, the demo is ready. We can do it Thursday at 2 pm, if that works for you."],
+  message: ["In Slack or Messages", "“um Claire the demo is ready we can do it Thursday at 2 pm if that works for you”", "Claire, the demo is ready, we can do it Thursday at 2 pm if that works for you"],
+  prompt: ["In ChatGPT, Claude or Cursor", "“summarize the client's email and um suggest three short replies and add a subject line”", "Summarize the client's email, then:\n- suggest three short replies;\n- add a subject line."],
+  english: ["Speak French, write English", "« euh Claire la démo est prête on peut la faire jeudi à 14 h si ça te va »", "Claire, the demo is ready. We can do it Thursday at 2 pm if that works for you."],
+};
+const outputs = EN ? outputsEn : outputsFr;
 const modeIn = $("mode-in");
 const tabs = [...document.querySelectorAll(".tabs button")];
 const modeOut = $("mode-out");
@@ -180,11 +189,17 @@ function restRibbons() {
   drawRibbon(voice);
 }
 ribbonSheet.decode().then(restRibbons).catch(() => {});
-const scenes = [
+const scenesFr = [
   { app: "Notes", title: "Notes", h: "Au fil des idées", prev: "Reprendre le fil du projet.", text: "Je t'envoie le brouillon demain matin." },
   { app: "Mail", title: "Nouveau message", h: "Réunion de demain", prev: "Salut Axel,", text: "la réunion est décalée à 15 h. Tu peux prévenir Louis ?" },
   { app: "Slack", title: "# produit", h: "Lancement", prev: "Bonne nouvelle :", text: "la version 2 part en recette ce soir. Merci à tous pour le sprint" },
 ];
+const scenesEn = [
+  { app: "Notes", title: "Notes", h: "Ideas", prev: "Pick the project back up.", text: "I'll send you the draft tomorrow morning." },
+  { app: "Mail", title: "New Message", h: "Tomorrow's meeting", prev: "Hi Axel,", text: "the meeting moved to 3 pm. Can you let Louis know?" },
+  { app: "Slack", title: "# product", h: "Launch", prev: "Good news:", text: "version 2 goes to QA tonight. Thanks everyone for the sprint" },
+];
+const scenes = EN ? scenesEn : scenesFr;
 let visible = true;
 
 function setState(name) {

@@ -44,7 +44,7 @@ struct InstallView: View {
                 .padding(.top, 10)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Installer Ramage")
+                Text(tr("Installer Ramage", "Install Ramage"))
                     .font(.system(size: 24, weight: .medium))
                     .tracking(-0.5)
                 Text(message)
@@ -63,13 +63,13 @@ struct InstallView: View {
                 Spacer()
                 switch state {
                 case .idle:
-                    PrimaryButton("Installer", action: install)
+                    PrimaryButton(tr("Installer", "Install"), action: install)
                 case .working:
                     ProgressView().controlSize(.small)
-                    Text("Installation…").font(.system(size: 13)).foregroundStyle(Palette.muted)
+                    Text(tr("Installation…", "Installing…")).font(.system(size: 13)).foregroundStyle(Palette.muted)
                 case .failed:
-                    PrimaryButton("Réessayer", prominent: false, action: install)
-                    PrimaryButton("Ouvrir Applications") { Installer.revealApplications() }
+                    PrimaryButton(tr("Réessayer", "Try again"), prominent: false, action: install)
+                    PrimaryButton(tr("Ouvrir Applications", "Open Applications")) { Installer.revealApplications() }
                 }
             }
             .padding(.horizontal, 24)
@@ -85,8 +85,8 @@ struct InstallView: View {
 
     private var message: String {
         switch state {
-        case .idle, .working: return "Il se range dans Applications, puis se rouvre tout seul."
-        case .failed: return "Impossible de le copier. Glissez l'icône de Ramage dans le dossier Applications."
+        case .idle, .working: return tr("Il se range dans Applications, puis se rouvre tout seul.", "It moves itself to Applications, then reopens on its own.")
+        case .failed: return tr("Impossible de le copier. Glissez l'icône de Ramage dans le dossier Applications.", "Couldn't copy it. Drag the Ramage icon to the Applications folder.")
         }
     }
 
@@ -117,7 +117,7 @@ private struct InstallArt: View {
             frame(t: t)
         }
         .accessibilityElement()
-        .accessibilityLabel("Ramage va dans le dossier Applications.")
+        .accessibilityLabel(tr("Ramage va dans le dossier Applications.", "Ramage goes into the Applications folder."))
     }
 
     /// 0,3 à 1,6 s : l'icône part vers le dossier ; 1,6 à 2 s : elle y entre, le dossier rebondit.
@@ -145,7 +145,7 @@ private struct InstallArt: View {
                 .opacity((t == 0 ? 1 : min(1, t / 0.25)) * (1 - sink))
                 .offset(x: -90 + 180 * ease, y: -24 * sin(ease * .pi))
                 .onDrag { NSItemProvider(object: Bundle.main.bundleURL as NSURL) }
-                .help("Glissez Ramage dans le dossier Applications")
+                .help(tr("Glissez Ramage dans le dossier Applications", "Drag Ramage to the Applications folder"))
         }
         .frame(width: 320, height: 160)
     }

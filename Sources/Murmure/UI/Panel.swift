@@ -152,7 +152,7 @@ final class PanelController: NSObject {
            event.type == .rightMouseUp || event.modifierFlags.contains(.control) {
             hide()
             let menu = NSMenu()
-            menu.addItem(withTitle: "Quitter Ramage", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+            menu.addItem(withTitle: tr("Quitter Ramage", "Quit Ramage"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             statusItem?.menu = menu
             statusItem?.button?.performClick(nil)
             statusItem?.menu = nil
@@ -327,7 +327,7 @@ struct HomePage: View {
                 }
                 Button { router.path = [.corrections] } label: {
                     HStack {
-                        Text("Corrections")
+                        Text(tr("Corrections", "Corrections"))
                         Spacer()
                         Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Palette.muted)
                     }
@@ -377,21 +377,21 @@ struct HomePage: View {
     private var statusView: some View {
         switch app.phase {
         case .recording:
-            HStack(spacing: 6) { RibbonMark(height: 13, level: app.level, animated: true); Text("J'écoute") }
+            HStack(spacing: 6) { RibbonMark(height: 13, level: app.level, animated: true); Text(tr("J'écoute", "Listening")) }
                 .font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.voice)
         case .transcribing, .polishing, .translating:
-            Text("Mise au propre").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.voice)
+            Text(tr("Mise au propre", "Cleaning up")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.voice)
         default:
             if needsPermission || !license.canDictate {
                 HStack(spacing: 5) {
                     Image(systemName: "exclamationmark.circle").font(.system(size: 11, weight: .semibold))
-                    Text(needsPermission ? "À configurer" : "Essai terminé")
+                    Text(needsPermission ? tr("À configurer", "Needs setup") : tr("Essai terminé", "Trial ended"))
                 }
                 .font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.warn)
             } else if !setup.isComplete {
-                Text("Préparation").font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.muted)
+                Text(tr("Préparation", "Setting up")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.muted)
             } else {
-                HStack(spacing: 6) { Circle().fill(Palette.ok).frame(width: 6, height: 6); Text("Prêt") }
+                HStack(spacing: 6) { Circle().fill(Palette.ok).frame(width: 6, height: 6); Text(tr("Prêt", "Ready")) }
                     .font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.ok)
             }
         }
@@ -402,8 +402,8 @@ struct HomePage: View {
     @ViewBuilder
     private var callouts: some View {
         if micStatus != .authorized {
-            Callout(title: "Autorisez le microphone", detail: "Pour entendre votre voix.",
-                    action: micStatus == .notDetermined ? "Autoriser" : "Ouvrir les réglages") {
+            Callout(title: tr("Autorisez le microphone", "Allow microphone access"), detail: tr("Pour entendre votre voix.", "So Ramage can hear you."),
+                    action: micStatus == .notDetermined ? tr("Autoriser", "Allow") : tr("Ouvrir les réglages", "Open System Settings")) {
                 if micStatus == .notDetermined {
                     Task { _ = await AudioRecorder.requestPermission(); micStatus = AudioRecorder.permission }
                 } else {
@@ -411,8 +411,8 @@ struct HomePage: View {
                 }
             }
         } else if !axTrusted {
-            Callout(title: "Autorisez l'accessibilité", detail: "Pour détecter la touche et coller le texte.",
-                    action: "Ouvrir les réglages") {
+            Callout(title: tr("Autorisez l'accessibilité", "Allow Accessibility access"), detail: tr("Pour détecter la touche et coller le texte.", "To detect your key and paste the text."),
+                    action: tr("Ouvrir les réglages", "Open System Settings")) {
                 PermissionGuide.shared.start(.accessibility)
             }
         }
@@ -421,13 +421,13 @@ struct HomePage: View {
         ForEach(setup.items.filter { $0.id == "asr" && ($0.progress != nil || $0.error != nil) }) { item in
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text("Téléchargement du modèle de transcription").font(.system(size: 12, weight: .medium))
+                    Text(tr("Téléchargement du modèle de transcription", "Downloading the transcription model")).font(.system(size: 12, weight: .medium))
                     Spacer()
                     if let p = item.progress {
                         Text(p.formatted(.percent.precision(.fractionLength(0))))
                             .font(.system(size: 12).monospacedDigit()).foregroundStyle(Palette.muted)
                     } else {
-                        Button("Réessayer") { setup.install() }.buttonStyle(.plain)
+                        Button(tr("Réessayer", "Try again")) { setup.install() }.buttonStyle(.plain)
                             .font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.voice)
                     }
                 }
@@ -437,8 +437,8 @@ struct HomePage: View {
             .padding(.vertical, 8)
         }
         if updater.available != nil {
-            Callout(title: "Nouvelle version disponible", detail: "Installation en quelques secondes.",
-                    action: "Installer", tint: Theme.voice) { updater.install() }
+            Callout(title: tr("Nouvelle version disponible", "New version available"), detail: tr("Installation en quelques secondes.", "Installs in a few seconds."),
+                    action: tr("Installer", "Install"), tint: Theme.voice) { updater.install() }
         }
     }
 
@@ -447,8 +447,8 @@ struct HomePage: View {
     private var activationFooter: some View {
         HStack(spacing: 0) {
             Button { router.path = [.license] } label: {
-                (Text("Essai terminé · ").foregroundColor(Palette.muted)
-                 + Text("Activer").foregroundColor(Theme.voice).fontWeight(.semibold))
+                (Text(tr("Essai terminé · ", "Trial ended · ")).foregroundColor(Palette.muted)
+                 + Text(tr("Activer", "Activate")).foregroundColor(Theme.voice).fontWeight(.semibold))
             }
             .buttonStyle(.plain)
             Spacer()
@@ -521,7 +521,7 @@ struct KeyCap<Content: View>: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("Changer la touche")
+        .help(tr("Changer la touche", "Change key"))
     }
 }
 
@@ -537,7 +537,7 @@ struct KeyMenu: View {
 
     var body: some View {
         ForEach(TriggerKey.allCases) { key in
-            let owner = key == settings.triggerKey ? "Dictée" : store.holder(of: key)?.name
+            let owner = key == settings.triggerKey ? tr("Dictée", "Dictation") : store.holder(of: key)?.name
             let isMine = key == current
             Toggle(isOn: Binding(get: { isMine }, set: { _ in choose(key) })) {
                 Text(owner == nil || isMine ? key.label : "\(key.label)  ·  \(owner!)")
@@ -547,7 +547,7 @@ struct KeyMenu: View {
         }
         if modeID != nil {
             Divider()
-            Toggle("Aucune touche", isOn: Binding(get: { current == nil }, set: { _ in store.assign(nil, to: modeID!) }))
+            Toggle(tr("Aucune touche", "No key"), isOn: Binding(get: { current == nil }, set: { _ in store.assign(nil, to: modeID!) }))
         }
     }
 
@@ -585,13 +585,13 @@ struct ModesList: View {
                     Button { add(template) } label: { Label(template.name, systemImage: template.symbol) }
                 }
                 Divider()
-                Button { add(nil) } label: { Label("Mode personnalisé…", systemImage: "slider.horizontal.3") }
+                Button { add(nil) } label: { Label(tr("Mode personnalisé…", "Custom mode…"), systemImage: "slider.horizontal.3") }
             } label: {
                 HStack(spacing: 10) {
                     Image(systemName: "plus")
                         .font(.system(size: 11, weight: .semibold))
                         .frame(width: 24, height: 24)
-                    Text("Ajouter un mode")
+                    Text(tr("Ajouter un mode", "Add a mode"))
                     Spacer()
                 }
                 .foregroundStyle(Theme.voice)
@@ -630,7 +630,7 @@ struct ModeRow: View {
                 Text(Languages.name(target)).foregroundStyle(Palette.muted).lineLimit(1)
             }
             Spacer(minLength: 8)
-            KeyCap(label: mode.isMain ? mainKey.capLabel : (mode.shortcut?.capLabel ?? "Aucune touche"),
+            KeyCap(label: mode.isMain ? mainKey.capLabel : (mode.shortcut?.capLabel ?? tr("Aucune touche", "No key")),
                    muted: !mode.isMain && mode.shortcut == nil) {
                 KeyMenu(modeID: mode.isMain ? nil : mode.id)
             }
@@ -692,7 +692,7 @@ struct LastDictationCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                Text("Dernière dictée")
+                Text(tr("Dernière dictée", "Last dictation"))
                     .font(.system(size: 11, weight: .medium)).foregroundStyle(Palette.muted)
                 Spacer()
                 Button {
@@ -711,7 +711,7 @@ struct LastDictationCard: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(Palette.muted)
-                .help("Copier")
+                .help(tr("Copier", "Copy"))
             }
             Text(text)
                 .font(.system(size: 14))
@@ -782,7 +782,7 @@ struct PanelSubpageBar<Trailing: View>: View {
                 }
                 .buttonStyle(.plain)
                 .keyboardShortcut("[", modifiers: .command)
-                .help("Retour")
+                .help(tr("Retour", "Back"))
                 Spacer()
                 trailing()
             }

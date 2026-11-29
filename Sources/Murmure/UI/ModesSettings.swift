@@ -23,12 +23,12 @@ struct ModeEditor: View {
         Form {
             if !isMain {
                 Section {
-                    LabeledContent("Touche") {
-                        KeyCap(label: mode.wrappedValue.shortcut?.capLabel ?? "Aucune touche",
+                    LabeledContent(tr("Touche", "Key")) {
+                        KeyCap(label: mode.wrappedValue.shortcut?.capLabel ?? tr("Aucune touche", "No key"),
                                muted: mode.wrappedValue.shortcut == nil) { KeyMenu(modeID: modeID) }
                     }
-                    Picker("Traduire vers", selection: mode.translateTo) {
-                        Text("Ne pas traduire").tag(String?.none)
+                    Picker(tr("Traduire vers", "Translate to"), selection: mode.translateTo) {
+                        Text(tr("Ne pas traduire", "Don't translate")).tag(String?.none)
                         ForEach(Languages.all.filter { $0.code != "auto" }, id: \.code) { lang in
                             Text(lang.name).tag(String?.some(lang.code))
                         }
@@ -36,12 +36,12 @@ struct ModeEditor: View {
                 }
             }
 
-            Section("Ce que fait ce mode") {
+            Section(tr("Ce que fait ce mode", "What this mode does")) {
                 InstructionsEditor(text: mode.instructions)
             }
 
             if !isMain {
-                Section("Essayer") {
+                Section(tr("Essayer", "Try it")) {
                     ModeTester(mode: mode.wrappedValue)
                 }
             }
@@ -50,7 +50,7 @@ struct ModeEditor: View {
             Section {
                 Button { withAnimation(Theme.quick) { showAdvanced.toggle() } } label: {
                     HStack {
-                        Text("Avancé")
+                        Text(tr("Avancé", "Advanced"))
                         Spacer()
                         Image(systemName: "chevron.right")
                             .font(.system(size: 11, weight: .semibold))
@@ -60,13 +60,13 @@ struct ModeEditor: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityValue(showAdvanced ? "Ouvert" : "Fermé")
+                .accessibilityValue(showAdvanced ? tr("Ouvert", "Expanded") : tr("Fermé", "Collapsed"))
                 if showAdvanced && !isMain {
-                    TextField("Mot déclencheur", text: mode.triggerWord, prompt: Text("mail, anglais, prompt…"))
-                        .help("Dit au début de la dictée, il active ce mode et est retiré du texte.")
+                    TextField(tr("Mot déclencheur", "Trigger word"), text: mode.triggerWord, prompt: Text(tr("mail, anglais, prompt…", "email, english, prompt…")))
+                        .help(tr("Dit au début de la dictée, il active ce mode et est retiré du texte.", "Said at the start of a dictation, it turns on this mode and is removed from the text."))
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("S'active aussi dans")
+                            Text(tr("S'active aussi dans", "Also turns on in"))
                             Spacer()
                             AppPickerButton { app in
                                 if !mode.wrappedValue.apps.contains(app) { mode.wrappedValue.apps.append(app) }
@@ -82,9 +82,9 @@ struct ModeEditor: View {
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            TextField("Sites", text: $newWebsite, prompt: Text("mail.google.com"))
+                            TextField(tr("Sites", "Websites"), text: $newWebsite, prompt: Text("mail.google.com"))
                                 .onSubmit { addWebsite(mode) }
-                            Button("Ajouter") { addWebsite(mode) }.disabled(newWebsite.isEmpty)
+                            Button(tr("Ajouter", "Add")) { addWebsite(mode) }.disabled(newWebsite.isEmpty)
                         }
                         if !mode.wrappedValue.websites.isEmpty {
                             WrapLayout(spacing: 6) {
@@ -104,11 +104,11 @@ struct ModeEditor: View {
         .subpage(back: "", action: { PanelController.shared.router.path.removeAll() }) {
             HStack(spacing: 6) {
                 SymbolPicker(symbol: mode.symbol, size: 22)
-                TextField("Nom", text: mode.name, prompt: Text("Nom du mode"))
+                TextField(tr("Nom", "Name"), text: mode.name, prompt: Text(tr("Nom du mode", "Mode name")))
                     .labelsHidden()
                     .textFieldStyle(.plain)
                     .fixedSize()
-                    .accessibilityLabel("Nom du mode")
+                    .accessibilityLabel(tr("Nom du mode", "Mode name"))
             }
         }
     }
@@ -119,10 +119,10 @@ struct ModeEditor: View {
         HStack(spacing: 10) {
             Spacer()
             if confirmDelete {
-                Text("Supprimer « \(mode.name) » ?").foregroundStyle(.secondary)
-                Button("Annuler") { confirmDelete = false }
+                Text(tr("Supprimer « \(mode.name) » ?", "Delete “\(mode.name)”?")).foregroundStyle(.secondary)
+                Button(tr("Annuler", "Cancel")) { confirmDelete = false }
                     .buttonStyle(.plain).foregroundStyle(.secondary)
-                Button("Supprimer") {
+                Button(tr("Supprimer", "Delete")) {
                     store.delete(mode)
                     PanelController.shared.router.path.removeAll()
                 }
@@ -136,8 +136,8 @@ struct ModeEditor: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.tertiary)
-                .help("Supprimer le mode")
-                .accessibilityLabel("Supprimer le mode")
+                .help(tr("Supprimer le mode", "Delete mode"))
+                .accessibilityLabel(tr("Supprimer le mode", "Delete mode"))
             }
         }
         .font(.system(size: 12))
@@ -160,7 +160,7 @@ struct InstructionsEditor: View {
     @Binding var text: String
 
     var body: some View {
-        CodeEditor(text: $text, placeholder: "Laissez vide pour dicter tel quel.", height: 110, monospaced: false)
+        CodeEditor(text: $text, placeholder: tr("Laissez vide pour dicter tel quel.", "Leave empty to dictate as is."), height: 110, monospaced: false)
     }
 }
 
@@ -200,7 +200,7 @@ struct Chip: View {
             Button(action: remove) { Image(systemName: "xmark").font(.system(size: 9, weight: .bold)) }
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
-                .accessibilityLabel("Retirer \(text)")
+                .accessibilityLabel(tr("Retirer \(text)", "Remove \(text)"))
         }
         .padding(.horizontal, 9).padding(.vertical, 4)
         .background(Capsule().fill(Color.primary.opacity(0.07)))
@@ -229,7 +229,7 @@ struct SymbolPicker: View {
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("Changer l'icône")
+        .help(tr("Changer l'icône", "Change icon"))
     }
 }
 
@@ -238,12 +238,12 @@ struct AppPickerButton: View {
     let pick: (AppRef) -> Void
 
     var body: some View {
-        Menu("Ajouter une app") {
+        Menu(tr("Ajouter une app", "Add an app")) {
             ForEach(runningApps, id: \.bundleID) { app in
                 Button(app.name) { pick(app) }
             }
             Divider()
-            Button("Autre app…") { chooseFile() }
+            Button(tr("Autre app…", "Other app…")) { chooseFile() }
         }
         .fixedSize()
     }
@@ -271,17 +271,17 @@ struct AppPickerButton: View {
 struct ModeTester: View {
     let mode: Mode
     @EnvironmentObject var settings: Settings
-    @State private var input = "salut Thomas euh la réunion de jeudi est décalée à vendredi 10h parce que Louis peut pas dis-moi si ça te va"
+    @State private var input = tr("salut Thomas euh la réunion de jeudi est décalée à vendredi 10h parce que Louis peut pas dis-moi si ça te va", "hey Thomas uh the thursday meeting is moved to friday 10am because Louis can't make it let me know if that works for you")
     @State private var output: String?
     @State private var running = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            TextField("Texte dicté", text: $input, prompt: Text("Ce que vous diriez"), axis: .vertical)
+            TextField(tr("Texte dicté", "Dictated text"), text: $input, prompt: Text(tr("Ce que vous diriez", "What you would say")), axis: .vertical)
                 .labelsHidden()
                 .lineLimit(2...4)
             HStack {
-                Button(running ? "Traitement…" : "Tester") { Task { await run() } }
+                Button(running ? tr("Traitement…", "Processing…") : tr("Tester", "Test")) { Task { await run() } }
                     .disabled(running || input.isEmpty)
                 if running { ProgressView().controlSize(.small) }
             }

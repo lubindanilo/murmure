@@ -21,7 +21,7 @@ actor LlamaRunner {
         var modelParams = llama_model_default_params()
         modelParams.n_gpu_layers = 99
         guard let m = llama_model_load_from_file(path, modelParams) else {
-            throw MurmureError.llm("impossible de charger le modèle.")
+            throw MurmureError.llm(tr("impossible de charger le modèle.", "couldn't load the model."))
         }
         var ctxParams = llama_context_default_params()
         ctxParams.n_ctx = contextSize
@@ -31,7 +31,7 @@ actor LlamaRunner {
         ctxParams.n_threads_batch = threads
         guard let c = llama_init_from_model(m, ctxParams) else {
             llama_model_free(m)
-            throw MurmureError.llm("impossible de créer le contexte.")
+            throw MurmureError.llm(tr("impossible de créer le contexte.", "couldn't create the context."))
         }
         model = m
         context = c
@@ -48,12 +48,12 @@ actor LlamaRunner {
     /// `deadline` : au-delà, la génération s'arrête et lève une erreur (le texte partiel n'est pas utilisable).
     func generate(messages: [(role: String, content: String)], maxTokens: Int, temperature: Float = 0,
                   deadline: Date? = nil) throws -> String {
-        guard let model, let context, let vocab else { throw MurmureError.llm("modèle non chargé.") }
+        guard let model, let context, let vocab else { throw MurmureError.llm(tr("modèle non chargé.", "model not loaded.")) }
 
         let prompt = formatChat(model: model, messages: messages)
         var tokens = tokenize(vocab: vocab, text: prompt)
         let nCtx = Int(llama_n_ctx(context))
-        guard tokens.count + maxTokens < nCtx else { throw MurmureError.llm("texte trop long pour le modèle local.") }
+        guard tokens.count + maxTokens < nCtx else { throw MurmureError.llm(tr("texte trop long pour le modèle local.", "text too long for the local model.")) }
 
         llama_memory_clear(llama_get_memory(context), true)
 
@@ -69,13 +69,13 @@ actor LlamaRunner {
         var status = tokens.withUnsafeMutableBufferPointer { buf in
             llama_decode(context, llama_batch_get_one(buf.baseAddress, Int32(buf.count)))
         }
-        guard status == 0 else { throw MurmureError.llm("échec du décodage (\(status)).") }
+        guard status == 0 else { throw MurmureError.llm(tr("échec du décodage (\(status)).", "decoding failed (\(status)).")) }
 
         var output = [UInt8]()
         var piece = [CChar](repeating: 0, count: 256)
         lastIncomplete = true
         for _ in 0..<maxTokens {
-            if let deadline, Date() > deadline { throw MurmureError.llm("délai dépassé.") }
+            if let deadline, Date() > deadline { throw MurmureError.llm(tr("délai dépassé.", "timed out.")) }
             var token = llama_sampler_sample(sampler, context, -1)
             if llama_vocab_is_eog(vocab, token) { lastIncomplete = false; break }
             let n = llama_token_to_piece(vocab, token, &piece, Int32(piece.count), 0, false)
@@ -93,11 +93,11 @@ actor LlamaRunner {
     /// température nulle, en trois à cinq fois moins de passages.
     func generateCopying(messages: [(role: String, content: String)], maxTokens: Int, deadline: Date? = nil,
                          draftLength: Int = 10) throws -> String {
-        guard let model, let context, let vocab else { throw MurmureError.llm("modèle non chargé.") }
+        guard let model, let context, let vocab else { throw MurmureError.llm(tr("modèle non chargé.", "model not loaded.")) }
         let prompt = formatChat(model: model, messages: messages)
         var tokens = tokenize(vocab: vocab, text: prompt)
         let nCtx = Int(llama_n_ctx(context))
-        guard tokens.count + maxTokens + draftLength < nCtx else { throw MurmureError.llm("texte trop long pour le modèle local.") }
+        guard tokens.count + maxTokens + draftLength < nCtx else { throw MurmureError.llm(tr("texte trop long pour le modèle local.", "text too long for the local model.")) }
         let memory = llama_get_memory(context)
         llama_memory_clear(memory, true)
         let nVocab = Int(llama_vocab_n_tokens(vocab))
@@ -105,7 +105,7 @@ actor LlamaRunner {
         var status = tokens.withUnsafeMutableBufferPointer { buf in
             llama_decode(context, llama_batch_get_one(buf.baseAddress, Int32(buf.count)))
         }
-        guard status == 0 else { throw MurmureError.llm("échec du décodage (\(status)).") }
+        guard status == 0 else { throw MurmureError.llm(tr("échec du décodage (\(status)).", "decoding failed (\(status)).")) }
 
         func argmax(_ index: Int32) -> llama_token {
             guard let logits = llama_get_logits_ith(context, index) else { return 0 }
@@ -139,7 +139,7 @@ actor LlamaRunner {
         var next = argmax(-1)
         lastIncomplete = true
         while generated.count < maxTokens {
-            if let deadline, Date() > deadline { throw MurmureError.llm("délai dépassé.") }
+            if let deadline, Date() > deadline { throw MurmureError.llm(tr("délai dépassé.", "timed out.")) }
             if llama_vocab_is_eog(vocab, next) { lastIncomplete = false; break }
             generated.append(next)
             let proposal = Array(draft(after: generated).prefix(maxTokens - generated.count))

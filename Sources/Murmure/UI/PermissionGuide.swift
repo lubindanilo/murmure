@@ -149,7 +149,7 @@ struct PermissionGuideCard: View {
             HStack(spacing: 8) {
                 Image(systemName: model.granted ? "checkmark.circle.fill" : "hand.point.up.left.fill")
                     .foregroundStyle(model.granted ? Palette.ok : Theme.voice)
-                Text(model.granted ? "C'est autorisé" : "Activez Ramage")
+                Text(model.granted ? tr("C'est autorisé", "Access granted") : tr("Activez Ramage", "Turn on Ramage"))
                     .font(.system(size: 13, weight: .semibold))
                 Spacer()
                 Button(action: onClose) {
@@ -158,7 +158,7 @@ struct PermissionGuideCard: View {
                         .background(Circle().fill(Palette.hairline))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Fermer le guide")
+                .accessibilityLabel(tr("Fermer le guide", "Close guide"))
             }
             SettingsToggleDemo(granted: model.granted)
             if model.kind == .accessibility && !model.granted {
@@ -188,9 +188,9 @@ private struct DragAppHint: View {
                 .resizable()
                 .frame(width: 30, height: 30)
                 .onDrag { NSItemProvider(object: Bundle.main.bundleURL as NSURL) }
-                .help("Glissez Ramage dans la liste des Réglages")
+                .help(tr("Glissez Ramage dans la liste des Réglages", "Drag Ramage into the list in System Settings"))
             Image(systemName: "arrow.up.left").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.voice)
-            Text("Absent de la liste ? Glissez l'icône.")
+            Text(tr("Absent de la liste ? Glissez l'icône.", "Not in the list? Drag the icon."))
                 .font(.system(size: 11))
                 .foregroundStyle(Palette.muted)
         }
@@ -209,7 +209,7 @@ struct SettingsToggleDemo: View {
             frame(t: granted || Theme.reduceMotion ? 1.4 : t)
         }
         .accessibilityElement()
-        .accessibilityLabel("Dans la liste, activez l'interrupteur à côté de Ramage.")
+        .accessibilityLabel(tr("Dans la liste, activez l'interrupteur à côté de Ramage.", "In the list, turn on the switch next to Ramage."))
     }
 
     /// 0 à 1 : le curseur arrive ; 1 à 1,15 : il clique ; ensuite l'interrupteur est allumé.
@@ -273,7 +273,7 @@ struct MicrophoneAlertDemo: View {
             frame(t: granted || Theme.reduceMotion ? 1.4 : t)
         }
         .accessibilityElement()
-        .accessibilityLabel("Dans l'alerte de macOS, cliquez sur Autoriser.")
+        .accessibilityLabel(tr("Dans l'alerte de macOS, cliquez sur Autoriser.", "In the macOS alert, click Allow."))
     }
 
     private func frame(t: Double) -> some View {
@@ -288,11 +288,11 @@ struct MicrophoneAlertDemo: View {
                 Capsule().fill(Palette.hairline).frame(width: 96, height: 5)
             }
             HStack(spacing: 8) {
-                Text("Ne pas autoriser")
+                Text(tr("Ne pas autoriser", "Don't Allow"))
                     .font(.system(size: 11, weight: .medium))
                     .frame(width: 104, height: 24)
                     .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Palette.hairline))
-                Text("Autoriser")
+                Text(tr("Autoriser", "Allow"))
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 104, height: 24)

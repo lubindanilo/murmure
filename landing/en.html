@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramage: private, offline voice dictation for Mac</title>
+<link rel="canonical" href="https://ramage-ai.com/en">
+<link rel="alternate" hreflang="fr" href="https://ramage-ai.com/">
+<link rel="alternate" hreflang="en" href="https://ramage-ai.com/en">
+<link rel="alternate" hreflang="x-default" href="https://ramage-ai.com/en">
+<meta name="description" content="Voice dictation for Mac: hold right ⌘, speak, and clean text appears in any app. Private and offline, 25 languages, 14-day free trial.">
+<meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161a24" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Ramage">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramage-ai.com/en">
+<meta property="og:title" content="Ramage: voice dictation for Mac">
+<meta property="og:description" content="Speak, Ramage writes, in all your apps. Your voice stays on your Mac.">
+<meta property="og:image" content="https://ramage-ai.com/og-en.png?v=ramage">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ramage, voice dictation for Mac: Speak. The text follows.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ramage: voice dictation for Mac">
+<meta name="twitter:description" content="Speak, Ramage writes, in all your apps. Your voice stays on your Mac.">
+<meta name="twitter:image" content="https://ramage-ai.com/og-en.png?v=ramage">
+<link rel="icon" href="/favicon.ico?v=ruban" sizes="48x48">
+<link rel="icon" href="/favicon-32.png?v=ruban" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg?v=ruban" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=guides2">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ramage-ai.com/#site",
+   "name": "Ramage",
+   "url": "https://ramage-ai.com/",
+   "inLanguage": [
+    "fr-FR",
+    "en"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ramage-ai.com/#app",
+   "name": "Ramage",
+   "description": "Voice dictation for Mac: hold right ⌘, speak, and clean text appears in any app. Private and offline, 25 languages, 14-day free trial.",
+   "url": "https://ramage-ai.com/en",
+   "downloadUrl": "https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "macOS 15 or later",
+   "softwareRequirements": "Mac with Apple silicon (M1 or later)",
+   "inLanguage": [
+    "en",
+    "fr"
+   ],
+   "image": "https://ramage-ai.com/og-en.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "9.99",
+    "priceCurrency": "EUR",
+    "description": "Free for 14 days, no card required, then €9.99 per month, cancel anytime.",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "9.99",
+     "priceCurrency": "EUR",
+     "billingDuration": "P1M"
+    }
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Lubin Danilo"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://ramage-ai.com/en#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I dictate text on a Mac with Ramage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Put your cursor where you want to write, hold the right ⌘ key, speak, then release. The text is typed right there, in any app, already punctuated and cleaned up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is it different from macOS built-in Dictation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "macOS Dictation types what you say, word for word. Ramage removes \"um\"s and repetitions, adds punctuation, adapts the tone to the app you're in (email, message, AI assistant) and can translate into English. Everything happens on your Mac."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which apps does Ramage work in?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anywhere you can type: Mail, Messages, Slack, Notes, Word, Google Docs, ChatGPT, Claude or your browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Ramage work offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Once its models are downloaded, transcription and cleanup run on your Mac, even in airplane mode. The internet is only used to check your trial or license."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my voice sent to the internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Transcription and cleanup run on your Mac. Ramage only connects to download its models, once, and to check your trial or license."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which languages does Ramage understand?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "25 languages, including English, French, Spanish, German and Italian. The app itself is in English and French."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does Ramage cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ramage is free for 14 days, no card required. Then it's €9.99 per month, cancel anytime. Nothing is charged without your consent, and your corrections and history are kept."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which Mac do I need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Mac with Apple silicon (M1 or later) running macOS 15 Sequoia or later, and about 2 GB of free space for the models."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Ramage an alternative to Wispr Flow or Superwhisper?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Like them, Ramage types with your voice in every app. Your speech is transcribed on your Mac, it works offline, and you don't need an account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Click \"Install on Mac\": Ramage.dmg downloads. Open it, drag Ramage to Applications, then open Ramage from Applications (or press ⌘ Space and type Ramage). The app walks you through setup in a minute."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "My Mac won't open it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ramage isn't notarized by Apple yet, so macOS asks for confirmation on first launch. Open System Settings, then Privacy & Security, and click \"Open Anyway\". After that, Ramage opens normally."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I uninstall it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Quit the app, drag it to the Trash and delete the Murmure folder (Ramage's former name) in ~/Library/Application Support."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="/en" aria-current="page"><img class="mark" src="/favicon.svg" alt="" width="22" height="22">Ramage</a>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="title enter" style="--i:0">Speak.<br>The text follows.</h1>
+      <p class="lead enter" style="--i:1">Voice dictation for Mac. Hold right ⌘, speak, release: the text is typed in the app you're using. Your voice stays on your Mac.</p>
+      <div class="cta enter" style="--i:2">
+        <a class="button" href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg" data-install><i class="ph ph-download-simple" aria-hidden="true"></i>Install on Mac</a>
+      </div>
+    </div>
+
+    <figure class="screen enter" style="--i:2" id="demo" aria-label="Demo: dictation being typed in Notes">
+      <div class="menubar" aria-hidden="true">
+        <span class="mb-left"><strong id="mb-app">Notes</strong><span>File</span><span>Edit</span></span>
+        <span class="mb-right"><span class="mb-icon" id="mb-icon"><canvas id="mb-ribbon" width="70" height="44"></canvas></span><i class="ph ph-wifi-high"></i><i class="ph ph-battery-high"></i><span>Thu Nov 26</span><span>09:41</span></span>
+      </div>
+      <div class="island" id="hud" aria-hidden="true">
+        <span class="notch-state on" data-state="idle"></span>
+        <span class="notch-state" data-state="listen"><canvas class="voice" id="voice" width="64" height="40"></canvas>Listening</span>
+        <span class="notch-state" data-state="clean">Cleaning up</span>
+        <span class="notch-state" data-state="done"><i class="ph-bold ph-check"></i>Pasted</span>
+      </div>
+      <div class="notch" aria-hidden="true"><span class="cam"></span></div>
+      <div class="win">
+        <div class="win-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win-title" id="win-title">Notes</span>
+        </div>
+        <div class="win-body">
+          <p class="win-meta" id="win-meta">Today at 9:41 AM</p>
+          <p class="win-h" id="win-h">Ideas</p>
+          <p class="win-text"><span id="prev">Pick the project back up.</span> <span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+        </div>
+      </div>
+      <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <figcaption class="sr">Demo: holding right ⌘ and speaking types the sentence "I'll send you the draft tomorrow morning." in Notes.</figcaption>
+    </figure>
+  </section>
+
+
+  <!-- Phrase -->
+  <section class="tagline" aria-label="In one sentence">
+    <p id="tagline">You speak three times faster than you type. Ramage gives you that time back.</p>
+  </section>
+
+  <!-- Avant, après -->
+  <section class="section" aria-labelledby="clean-title">
+    <div class="section-head reveal">
+      <p class="eyebrow">Cleanup</p>
+      <h2 id="clean-title" class="h2">You talk the way you talk.<br><span>Ramage writes the way you write.</span></h2>
+    </div>
+    <div class="compare reveal" id="compare">
+      <div class="compare-col">
+        <p class="label">What you say</p>
+        <p class="raw"><s>um</s> so basically the quote is approved <s>uh</s> we can <s>we can</s> start on Monday <s>yeah</s></p>
+      </div>
+      <div class="compare-arrow" aria-hidden="true"><i class="ph ph-arrow-right"></i></div>
+      <div class="compare-col">
+        <p class="label">What Ramage writes</p>
+        <p class="clean">The quote is approved, we can start on Monday.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modes -->
+  <section class="section" aria-labelledby="modes-title">
+    <div class="section-head reveal">
+      <p class="eyebrow">Tone</p>
+      <h2 id="modes-title" class="h2">One dictation.<br><span>The right tone for every app.</span></h2>
+    </div>
+    <div class="modes reveal">
+      <div class="tabs" role="tablist" aria-label="Tone examples">
+        <button role="tab" aria-selected="true" aria-controls="mode-out" data-mode="mail"><i class="ph ph-envelope-simple" aria-hidden="true"></i>Mail</button>
+        <button role="tab" aria-selected="false" aria-controls="mode-out" data-mode="message"><i class="ph ph-chat-circle" aria-hidden="true"></i>Messages</button>
+        <button role="tab" aria-selected="false" aria-controls="mode-out" data-mode="prompt"><i class="ph ph-sparkle" aria-hidden="true"></i>AI assistant</button>
+        <button role="tab" aria-selected="false" aria-controls="mode-out" data-mode="english"><i class="ph ph-translate" aria-hidden="true"></i>Translate</button>
+      </div>
+      <div class="mode-card">
+        <p class="label">You say</p>
+        <p class="mode-in" id="mode-in">“um Claire the demo is ready we can do it Thursday at 2 pm if that works for you”</p>
+        <div class="mode-sep" aria-hidden="true"></div>
+        <p class="label" id="mode-label">In Mail</p>
+        <p class="mode-out" id="mode-out" role="tabpanel" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confidentialité -->
+  <section class="private reveal" aria-labelledby="private-title">
+    <div class="private-inner">
+      <div>
+        <h2 id="private-title" class="h2">Your voice never<br>leaves your Mac.</h2>
+        <p class="private-lead">No server listening, no online AI subscription. Everything Ramage hears and writes stays on your machine.</p>
+      </div>
+      <ul class="private-list">
+        <li><i class="ph ph-lock-simple" aria-hidden="true"></i><strong>Your dictation stays private</strong></li>
+        <li><i class="ph ph-airplane-tilt" aria-hidden="true"></i><strong>Works in airplane mode</strong></li>
+        <li><i class="ph ph-user-circle-dashed" aria-hidden="true"></i><strong>No account needed</strong></li>
+        <li><i class="ph ph-translate" aria-hidden="true"></i><strong>25 languages</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="questions" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="h2 reveal">Questions</h2>
+    <div class="reveal">
+      <details>
+        <summary>How do I dictate text on a Mac with Ramage?</summary>
+        <p>Put your cursor where you want to write, hold the right ⌘ key, speak, then release. The text is typed right there, in any app, already punctuated and cleaned up.</p>
+      </details>
+      <details>
+        <summary>How is it different from macOS built-in Dictation?</summary>
+        <p>macOS Dictation types what you say, word for word. Ramage removes "um"s and repetitions, adds punctuation, adapts the tone to the app you're in (email, message, AI assistant) and can translate into English. Everything happens on your Mac.</p>
+      </details>
+      <details>
+        <summary>Which apps does Ramage work in?</summary>
+        <p>Anywhere you can type: Mail, Messages, Slack, Notes, Word, Google Docs, ChatGPT, Claude or your browser.</p>
+      </details>
+      <details>
+        <summary>Does Ramage work offline?</summary>
+        <p>Yes. Once its models are downloaded, transcription and cleanup run on your Mac, even in airplane mode. The internet is only used to check your trial or license.</p>
+      </details>
+      <details>
+        <summary>Is my voice sent to the internet?</summary>
+        <p>No. Transcription and cleanup run on your Mac. Ramage only connects to download its models, once, and to check your trial or license.</p>
+      </details>
+      <details>
+        <summary>Which languages does Ramage understand?</summary>
+        <p>25 languages, including English, French, Spanish, German and Italian. The app itself is in English and French.</p>
+      </details>
+      <details>
+        <summary>How much does Ramage cost?</summary>
+        <p>Ramage is free for 14 days, no card required. Then it's €9.99 per month, cancel anytime. Nothing is charged without your consent, and your corrections and history are kept.</p>
+      </details>
+      <details>
+        <summary>Which Mac do I need?</summary>
+        <p>A Mac with Apple silicon (M1 or later) running macOS 15 Sequoia or later, and about 2 GB of free space for the models.</p>
+      </details>
+      <details>
+        <summary>Is Ramage an alternative to Wispr Flow or Superwhisper?</summary>
+        <p>Yes. Like them, Ramage types with your voice in every app. Your speech is transcribed on your Mac, it works offline, and you don't need an account.</p>
+      </details>
+      <details>
+        <summary>How do I install it?</summary>
+        <p>Click "Install on Mac": Ramage.dmg downloads. Open it, drag Ramage to Applications, then open Ramage from Applications (or press ⌘ Space and type Ramage). The app walks you through setup in a minute.</p>
+      </details>
+      <details>
+        <summary>My Mac won't open it?</summary>
+        <p>Ramage isn't notarized by Apple yet, so macOS asks for confirmation on first launch. Open System Settings, then Privacy &amp; Security, and click "Open Anyway". After that, Ramage opens normally.</p>
+      </details>
+      <details>
+        <summary>How do I uninstall it?</summary>
+        <p>Quit the app, drag it to the Trash and delete the Murmure folder (Ramage's former name) in ~/Library/Application Support.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section class="final reveal" aria-labelledby="final-title">
+    <img class="ribbon" src="/ribbon.png" alt="" width="360" height="302" loading="lazy">
+    <h2 id="final-title" class="h2">Try Ramage.</h2>
+    <p class="final-lead">Two minutes to install. The rest, you dictate.</p>
+    <p class="final-price" id="pricing">Free for 14 days, no card required. Then €9.99 per month, cancel anytime.</p>
+    <div class="cta">
+      <a class="button" href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg" data-install><i class="ph ph-download-simple" aria-hidden="true"></i>Install on Mac</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <span class="brand"><img class="mark" src="/favicon.svg" alt="" width="22" height="22">Ramage</span>
+    <nav class="guides" aria-label="Language"><a href="/" hreflang="fr" lang="fr">Français</a></nav>
+    <nav aria-label="Legal"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#refunds">Refunds</a><a href="#legal-notice">Legal notice</a><a href="mailto:lubindanilo2@gmail.com">Contact</a></nav>
+  </div>
+  <section class="legal-panel" id="terms" aria-labelledby="terms-title">
+    <h2 id="terms-title">Terms of use</h2>
+    <h3>Trial</h3>
+<p>Ramage can be used for free for 14 days on one Mac, without a card. When the trial ends, dictation requires a subscription at €9.99 per month, cancel anytime. Your settings and history are kept.</p>
+<h3>License</h3>
+<p>A subscription is personal and can be activated on up to 3 Macs. Payments, invoices, renewals and refunds are handled by Paddle, our reseller.</p>
+<h3>Cancellation and refunds</h3>
+<p>You can cancel anytime from Ramage or from your Paddle receipt; the subscription stays active until the end of the paid period. Your first payment is refunded on request within 14 days: see the <a href="#refunds">refund policy</a>.</p>
+<h3>Software</h3>
+<p>Ramage is provided as is. Transcription quality depends on the microphone, the environment and the language. Proofread important texts before sending them.</p>
+<h3>Third-party models</h3>
+<p>Ramage uses open models (NVIDIA Parakeet, Qwen) and the macOS translator, each under its own license.</p>
+<h3>Publisher and contact</h3>
+<p>Ramage is published by Lubin Danilo, sole proprietor (entrepreneur individuel), SIRET 935 377 812 00018 (<a href="#legal-notice">legal notice</a>). Questions: <a href="mailto:lubindanilo2@gmail.com">lubindanilo2@gmail.com</a>.</p>
+    <a class="legal-close" href="#">Close</a>
+  </section>
+  <section class="legal-panel" id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy</h2>
+    <p>Ramage is built so that your voice and your texts stay on your Mac.</p>
+<h3>What stays on your Mac</h3>
+<p>The audio you dictate, transcripts, texts rewritten by the local AI, your modes, your dictionary and your history. None of it is sent to us or to anyone else.</p>
+<h3>What Ramage sends</h3>
+<p>To manage the trial and the license, the app sends our server an anonymous identifier of your Mac (a fingerprint that cannot reveal the serial number), the app version and the date it was first opened. On first launch, it downloads its models from Hugging Face.</p>
+<p>To know whether Ramage is actually useful, the app also sends a few counters once a day: number of dictations, time spent dictating and number of words per day. Never the audio or the text. You can turn this off in Ramage, on the License page, with "Share usage statistics".</p>
+<h3>Website measurement</h3>
+<p>The website counts clicks on "Install on Mac": the button, the page language, your time zone and the site you came from. No cookies, no IP address stored; a fingerprint that changes every day is only used to avoid counting the same person twice.</p>
+<h3>Payment</h3>
+<p>Payments are processed by Paddle, Ramage's reseller, which collects your email address and payment details under its own privacy policy. We receive your email and your subscription status, never your bank details.</p>
+<h3>Your rights</h3>
+<p>You can ask for the deletion of the data linked to your Mac or your purchase by writing to the address shown on your Paddle receipt.</p>
+    <a class="legal-close" href="#">Close</a>
+  </section>
+  <section class="legal-panel" id="refunds" aria-labelledby="refunds-title">
+    <h2 id="refunds-title">Refunds</h2>
+    <h3>First payment</h3>
+<p>If Ramage isn't right for you, the first payment of your subscription is refunded in full, on request, within 14 days. No reason needed.</p>
+<h3>Later payments</h3>
+<p>You can cancel anytime. Cancellation takes effect at the end of the period already paid: Ramage stays active until then and you won't be charged again. The current month isn't refunded pro rata.</p>
+<h3>Request a refund</h3>
+<p>Reply to the payment receipt sent by Paddle, or write to <a href="mailto:lubindanilo2@gmail.com">lubindanilo2@gmail.com</a> with the email address used for the purchase. Paddle, our reseller, refunds the original payment method, usually within 5 to 10 business days.</p>
+<h3>Cancel</h3>
+<p>In Ramage, open the panel, then the license, and choose "Manage subscription". The link is also in every Paddle receipt.</p>
+    <a class="legal-close" href="#">Close</a>
+  </section>
+  <section class="legal-panel" id="legal-notice" aria-labelledby="legal-notice-title">
+    <h2 id="legal-notice-title">Legal notice</h2>
+    <h3>Publisher</h3>
+<p>Lubin Danilo, sole proprietor (entrepreneur individuel, EI)<br>SIRET 935 377 812 00018<br>8 bis B rue de l&#39;Entrepôt, 59800 Lille, France<br>Contact: <a href="mailto:lubindanilo2@gmail.com">lubindanilo2@gmail.com</a></p>
+<p>Publication director: Lubin Danilo.</p>
+<p>Ramage was previously called Murmure. Receipts issued before the name change still show that name.</p>
+<h3>Sales</h3>
+<p>Ramage subscriptions are sold by Paddle.com Market Limited, our reseller, which collects payments, issues invoices and handles taxes.</p>
+<h3>Hosting</h3>
+<p>Website hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States.</p>
+    <a class="legal-close" href="#">Close</a>
+  </section>
+</footer>
+
+<!-- Sur Mac : le DMG se télécharge et ce guide reste dans un coin pendant qu'on passe au Finder -->
+<aside class="guide" id="guide" aria-labelledby="guide-title" hidden>
+  <button class="sheet-close" type="button" data-guide-close aria-label="Close the guide"><i class="ph ph-x" aria-hidden="true"></i></button>
+  <h2 id="guide-title"><i class="ph-bold ph-check" aria-hidden="true"></i>Download started</h2>
+  <ol class="steps">
+    <li class="step" data-step="0">
+      <div class="art art-open" aria-hidden="true">
+        <span class="file"><img loading="lazy" src="/icon.png" alt="" width="28" height="28"><span>Ramage.dmg</span></span>
+        <i class="ph-fill ph-cursor cursor"></i>
+      </div>
+      <p><strong>Open Ramage.dmg</strong><span>In your Downloads</span></p>
+    </li>
+    <li class="step" data-step="1">
+      <div class="art art-drag" aria-hidden="true">
+        <img loading="lazy" class="app" src="/icon.png" alt="" width="24" height="24">
+        <i class="ph-fill ph-folder-simple folder"></i>
+      </div>
+      <p><strong>Drag it to Applications</strong><span>In the window that opens</span></p>
+    </li>
+    <li class="step" data-step="2">
+      <div class="art art-launch" aria-hidden="true">
+        <span class="spot"><i class="ph ph-magnifying-glass"></i><span class="typed">Ramage</span></span>
+        <img loading="lazy" class="hit" src="/icon.png" alt="" width="20" height="20">
+      </div>
+      <p><strong>Open Ramage</strong><span><kbd>⌘</kbd><kbd>Space</kbd>, type Ramage, Return</span></p>
+    </li>
+  </ol>
+  <p class="guide-retry">Nothing downloading? <a href="https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg">Try again</a></p>
+</aside>
+
+<!-- Sur téléphone : le DMG ne sert à rien, on propose de s'envoyer le lien -->
+<dialog class="sheet" id="install" aria-labelledby="install-title">
+  <button class="sheet-close" type="button" data-close aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
+  <div class="sheet-phone">
+    <img loading="lazy" src="/icon.png" srcset="/icon.png 1x, /icon@2x.png 2x" alt="" width="56" height="56">
+    <h2 id="install-title">Ramage installs on a Mac</h2>
+    <p>Open this page on your Mac. Send yourself the link so you don't forget.</p>
+    <button class="button" type="button" id="share"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>Send me the link</button>
+    <p class="sheet-status" id="share-status" hidden><i class="ph-bold ph-check" aria-hidden="true"></i>Link copied</p>
+  </div>
+</dialog>
+
+<!-- Icônes : seulement les graisses utilisées, chargées sans bloquer l'affichage. -->
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css"></noscript>
+<script src="/main.js?v=en1" defer></script>
+</body>
+</html>

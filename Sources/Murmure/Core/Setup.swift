@@ -110,26 +110,26 @@ final class Setup: ObservableObject {
         }
         if settings.aiEnabled {
             if let p = ai.downloadProgress[cleanup.id] {
-                list.append(Item(id: "cleanup", title: cleanup.name, detail: "Nettoyage de la dictée, \(cleanup.sizeLabel)", progress: p, error: nil))
+                list.append(Item(id: "cleanup", title: cleanup.name, detail: tr("Nettoyage de la dictée, \(cleanup.sizeLabel)", "Dictation cleanup, \(cleanup.sizeLabel)"), progress: p, error: nil))
             } else if cleanupQueued {
-                list.append(Item(id: "cleanup", title: cleanup.name, detail: "En attente de la transcription", progress: 0, error: nil))
+                list.append(Item(id: "cleanup", title: cleanup.name, detail: tr("En attente de la transcription", "Waiting for transcription"), progress: 0, error: nil))
             } else if ai.installed.contains(cleanup.id) {
-                list.append(Item(id: "cleanup", title: cleanup.name, detail: "Nettoyage de la dictée", progress: nil, error: nil))
+                list.append(Item(id: "cleanup", title: cleanup.name, detail: tr("Nettoyage de la dictée", "Dictation cleanup"), progress: nil, error: nil))
             } else {
-                list.append(Item(id: "cleanup", title: cleanup.name, detail: "Nettoyage de la dictée", progress: nil,
-                                 error: ai.lastError ?? "Pas encore téléchargé"))
+                list.append(Item(id: "cleanup", title: cleanup.name, detail: tr("Nettoyage de la dictée", "Dictation cleanup"), progress: nil,
+                                 error: ai.lastError ?? tr("Pas encore téléchargé", "Not downloaded yet")))
             }
         }
         if settings.aiEnabled, settings.aiBackend == .embedded, let llm = LocalLLM.model(settings.aiLocalModelID) {
             if let p = ai.downloadProgress[llm.id] {
-                list.append(Item(id: "llm", title: llm.name, detail: "Modes avec consignes, \(llm.sizeLabel)", progress: p, error: nil))
+                list.append(Item(id: "llm", title: llm.name, detail: tr("Modes avec consignes, \(llm.sizeLabel)", "Modes with instructions, \(llm.sizeLabel)"), progress: p, error: nil))
             } else if llmQueued {
-                list.append(Item(id: "llm", title: llm.name, detail: "En attente", progress: 0, error: nil))
+                list.append(Item(id: "llm", title: llm.name, detail: tr("En attente", "Waiting"), progress: 0, error: nil))
             } else if ai.installed.contains(llm.id) {
-                list.append(Item(id: "llm", title: llm.name, detail: "Modes avec consignes", progress: nil, error: nil))
+                list.append(Item(id: "llm", title: llm.name, detail: tr("Modes avec consignes", "Modes with instructions"), progress: nil, error: nil))
             } else {
-                list.append(Item(id: "llm", title: llm.name, detail: "Modes avec consignes", progress: nil,
-                                 error: ai.lastError ?? "Pas encore téléchargé"))
+                list.append(Item(id: "llm", title: llm.name, detail: tr("Modes avec consignes", "Modes with instructions"), progress: nil,
+                                 error: ai.lastError ?? tr("Pas encore téléchargé", "Not downloaded yet")))
             }
         }
         items = list

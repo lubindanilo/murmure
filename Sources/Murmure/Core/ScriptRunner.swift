@@ -63,12 +63,12 @@ enum ScriptRunner {
                 killer.cancel()
 
                 if process.terminationReason == .uncaughtSignal {
-                    cont.resume(throwing: MurmureError.unsupported("Le script a dépassé \(Int(timeout)) secondes."))
+                    cont.resume(throwing: MurmureError.unsupported(tr("Le script a dépassé \(Int(timeout)) secondes.", "The script ran longer than \(Int(timeout)) seconds.")))
                     return
                 }
                 if process.terminationStatus != 0 {
                     let message = String(data: err, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                    cont.resume(throwing: MurmureError.unsupported("Script : \(message.isEmpty ? "code \(process.terminationStatus)" : message)"))
+                    cont.resume(throwing: MurmureError.unsupported(tr("Script : \(message.isEmpty ? "code \(process.terminationStatus)" : message)", "Script: \(message.isEmpty ? "code \(process.terminationStatus)" : message)")))
                     return
                 }
                 var result = Result(output: String(data: out, encoding: .utf8)?

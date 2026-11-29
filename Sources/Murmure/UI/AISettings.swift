@@ -16,7 +16,7 @@ struct LicenseView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PanelSubpageBar(title: "Licence", back: { PanelController.shared.router.path.removeAll() }) { EmptyView() }
+            PanelSubpageBar(title: tr("Licence", "License"), back: { PanelController.shared.router.path.removeAll() }) { EmptyView() }
             VStack(spacing: 14) {
                 RibbonLogo(height: 26)
                     .frame(width: 52, height: 48)
@@ -31,12 +31,12 @@ struct LicenseView: View {
                     }
                 }
                 if isLicensed {
-                    Button("Gérer mon abonnement") { license.openCustomerPortal() }
+                    Button(tr("Gérer mon abonnement", "Manage subscription")) { license.openCustomerPortal() }
                         .buttonStyle(.plain)
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(Theme.voice)
                 } else {
-                    Button("Acheter Ramage") { license.buy() }
+                    Button(tr("Acheter Ramage", "Buy Ramage")) { license.buy() }
                         .buttonStyle(AccentButtonStyle())
                     restore
                 }
@@ -52,9 +52,9 @@ struct LicenseView: View {
     private var restore: some View {
         if showRestore {
             VStack(spacing: 8) {
-                TextField("Numéro de transaction (txn_…)", text: $transactionID)
+                TextField(tr("Numéro de transaction (txn_…)", "Transaction ID (txn_…)"), text: $transactionID)
                     .textFieldStyle(.roundedBorder)
-                TextField("E-mail d'achat", text: $email)
+                TextField(tr("E-mail d'achat", "Purchase email"), text: $email)
                     .textFieldStyle(.roundedBorder)
                 HStack {
                     if let error = license.lastError {
@@ -62,7 +62,7 @@ struct LicenseView: View {
                     }
                     Spacer()
                     if license.isWorking { ProgressView().controlSize(.small) }
-                    Button("Activer") {
+                    Button(tr("Activer", "Activate")) {
                         Task { await license.restore(transactionID: transactionID, email: email) }
                     }
                     .disabled(transactionID.isEmpty || email.isEmpty || license.isWorking)
@@ -70,7 +70,7 @@ struct LicenseView: View {
             }
             .transition(.opacity)
         } else {
-            Button("Déjà acheté ?") { showRestore = true }
+            Button(tr("Déjà acheté ?", "Already purchased?")) { showRestore = true }
                 .buttonStyle(.plain)
                 .font(.system(size: 12))
                 .foregroundStyle(Theme.voice)
@@ -79,21 +79,21 @@ struct LicenseView: View {
 
     private var title: String {
         switch license.state {
-        case .licensed: return "Ramage est activé"
-        case .trial(let days, _): return days > 1 ? "\(days) jours d'essai restants" : "Dernier jour d'essai"
-        case .expired: return "L'essai est terminé"
+        case .licensed: return tr("Ramage est activé", "Ramage is activated")
+        case .trial(let days, _): return days > 1 ? tr("\(days) jours d'essai restants", "\(days) days left in your trial") : tr("Dernier jour d'essai", "Last day of your trial")
+        case .expired: return tr("L'essai est terminé", "Your trial has ended")
         }
     }
 
     private var detail: String {
         switch license.state {
         case .licensed(let expires):
-            if let expires { return "Renouvelé le \(expires.formatted(.dateTime.day().month(.wide)))." }
-            return "Merci."
+            if let expires { return tr("Renouvelé le \(expires.formatted(.dateTime.day().month(.wide))).", "Renews on \(expires.formatted(.dateTime.day().month(.wide))).") }
+            return tr("Merci.", "Thank you.")
         case .trial:
             return ""
         case .expired:
-            return "Vos corrections et votre historique sont conservés."
+            return tr("Vos corrections et votre historique sont conservés.", "Your corrections and history are kept.")
         }
     }
 }

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ramage-ai.com/</loc><lastmod>2026-11-29</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ramage-ai.com/</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ramage-ai.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramage-ai.com/en"/>
+  </url>
+  <url><loc>https://ramage-ai.com/en</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ramage-ai.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramage-ai.com/en"/>
+  </url>
   <url><loc>https://ramage-ai.com/dictee-vocale-mac</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://ramage-ai.com/alternative-wispr-flow</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

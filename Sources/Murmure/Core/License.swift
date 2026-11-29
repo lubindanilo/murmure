@@ -123,7 +123,7 @@ final class LicenseManager: ObservableObject {
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         guard (200..<300).contains(code) else {
-            throw MurmureError.unsupported(json["error"] as? String ?? "Le serveur de licences a répondu \(code).")
+            throw MurmureError.unsupported(json["error"] as? String ?? tr("Le serveur de licences a répondu \(code).", "The license server responded with \(code)."))
         }
         return json
     }
@@ -132,7 +132,7 @@ final class LicenseManager: ObservableObject {
     private func accept(_ json: [String: Any]) throws {
         guard let payload = json["token"] as? String, let signature = json["signature"] as? String,
               let token = Self.verify(payload: payload, signature: signature), token.device == deviceID else {
-            throw MurmureError.unsupported("Réponse du serveur de licences invalide.")
+            throw MurmureError.unsupported(tr("Réponse du serveur de licences invalide.", "Invalid response from the license server."))
         }
         Keychain.set(payload + "." + signature, for: "licenseToken")
         self.token = token

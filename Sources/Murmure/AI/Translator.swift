@@ -29,7 +29,7 @@ final class Translator: ObservableObject {
         if status != .installed {
             let settings = Settings.shared
             guard PostProcessor.shared.canComplete(settings: settings) else {
-                throw MurmureError.unsupported("La traduction attend la fin de l'installation du modèle de langage.")
+                throw MurmureError.unsupported(tr("La traduction attend la fin de l'installation du modèle de langage.", "Translation will work once the language model finishes installing."))
             }
             return try await PostProcessor.shared.translate(text, to: target, settings: settings)
         }

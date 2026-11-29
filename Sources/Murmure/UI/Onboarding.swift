@@ -171,29 +171,29 @@ struct OnboardingView: View {
 
     private var title: String {
         switch step {
-        case .welcome: return "Bienvenue dans Ramage"
-        case .microphone: return "Le micro"
-        case .accessibility: return "L'accès au clavier"
-        case .key: return "Votre touche"
-        case .tryIt: return asrReady ? "Essayez" : ""  // pendant le téléchargement, la barre suffit
-        case .done: return "C'est prêt"
+        case .welcome: return tr("Bienvenue dans Ramage", "Welcome to Ramage")
+        case .microphone: return tr("Le micro", "Microphone")
+        case .accessibility: return tr("L'accès au clavier", "Keyboard access")
+        case .key: return tr("Votre touche", "Your key")
+        case .tryIt: return asrReady ? tr("Essayez", "Try it") : ""  // pendant le téléchargement, la barre suffit
+        case .done: return tr("C'est prêt", "You're all set")
         }
     }
 
     private var message: String {
         switch step {
         case .welcome:
-            return "Maintenez une touche, parlez, relâchez."
+            return tr("Maintenez une touche, parlez, relâchez.", "Hold a key, speak, let go.")
         case .microphone:
-            return "Cliquez sur « Autoriser »."
+            return tr("Cliquez sur « Autoriser ».", "Click “Allow”.")
         case .accessibility:
-            return "Activez Ramage dans la liste. On revient ici tout seuls."
+            return tr("Activez Ramage dans la liste. On revient ici tout seuls.", "Turn on Ramage in the list. You'll come right back here.")
         case .key:
-            return "Appuyez sur la touche de votre choix."
+            return tr("Appuyez sur la touche de votre choix.", "Press the key you want to use.")
         case .tryIt:
-            return asrReady ? "Maintenez \(settings.triggerKey.label) et parlez." : ""
+            return asrReady ? tr("Maintenez \(settings.triggerKey.label) et parlez.", "Hold \(settings.triggerKey.label) and speak.") : ""
         case .done:
-            return "Ramage vit dans la barre des menus."
+            return tr("Ramage vit dans la barre des menus.", "Ramage lives in the menu bar.")
         }
     }
 
@@ -202,7 +202,7 @@ struct OnboardingView: View {
         switch step {
         case .microphone:
             if AudioRecorder.permission == .denied {
-                Caption("Refusé : activez-le dans les Réglages.", accent: true)
+                Caption(tr("Refusé : activez-le dans les Réglages.", "Denied: turn it on in System Settings."), accent: true)
             }
         case .tryIt:
             if asrReady { tryStatus } else { ModelDownload() }
@@ -214,11 +214,11 @@ struct OnboardingView: View {
     @ViewBuilder
     private var tryStatus: some View {
         switch app.phase {
-        case .recording: Caption("J'écoute… relâchez.", accent: true)
-        case .transcribing, .polishing, .translating: Caption("Mise au propre…")
+        case .recording: Caption(tr("J'écoute… relâchez.", "Listening… let go when you're done."), accent: true)
+        case .transcribing, .polishing, .translating: Caption(tr("Mise au propre…", "Cleaning up…"))
         case .failed(let message): Caption(message, accent: true)
         default:
-            if !tryText.isEmpty { Caption("Parfait. Pareil dans toutes vos apps.") }
+            if !tryText.isEmpty { Caption(tr("Parfait. Pareil dans toutes vos apps.", "Perfect. It works the same in all your apps.")) }
         }
     }
 
@@ -241,7 +241,7 @@ struct OnboardingView: View {
             progressDots
             Spacer()
             if canGoBack {
-                Button("Retour", action: back)
+                Button(tr("Retour", "Back"), action: back)
                     .buttonStyle(.plain)
                     .font(.system(size: 13))
                     .foregroundStyle(Palette.muted)
@@ -256,23 +256,23 @@ struct OnboardingView: View {
     private var primaryButton: some View {
         switch step {
         case .welcome:
-            PrimaryButton("Commencer", action: advance)
+            PrimaryButton(tr("Commencer", "Get started"), action: advance)
         case .microphone:
             if AudioRecorder.permission == .denied {
-                PrimaryButton("Ouvrir les réglages") { PermissionGuide.shared.start(.microphone) }
+                PrimaryButton(tr("Ouvrir les réglages", "Open System Settings")) { PermissionGuide.shared.start(.microphone) }
             } else {
-                PrimaryButton("Autoriser le micro") {
+                PrimaryButton(tr("Autoriser le micro", "Allow microphone")) {
                     Task { micGranted = await AudioRecorder.requestPermission() }
                 }
             }
         case .accessibility:
-            PrimaryButton("Ouvrir les réglages") { PermissionGuide.shared.start(.accessibility) }
+            PrimaryButton(tr("Ouvrir les réglages", "Open System Settings")) { PermissionGuide.shared.start(.accessibility) }
         case .key:
-            PrimaryButton("Continuer", action: advance)
+            PrimaryButton(tr("Continuer", "Continue"), action: advance)
         case .tryIt:
-            PrimaryButton(tryText.isEmpty ? "Passer" : "Continuer", prominent: !tryText.isEmpty, action: advance)
+            PrimaryButton(tryText.isEmpty ? tr("Passer", "Skip") : tr("Continuer", "Continue"), prominent: !tryText.isEmpty, action: advance)
         case .done:
-            PrimaryButton("Terminer", action: onFinish)
+            PrimaryButton(tr("Terminer", "Done"), action: onFinish)
         }
     }
 
@@ -285,7 +285,7 @@ struct OnboardingView: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("Étape \(step.rawValue + 1) sur \(OnboardingStep.allCases.count)")
+        .accessibilityLabel(tr("Étape \(step.rawValue + 1) sur \(OnboardingStep.allCases.count)", "Step \(step.rawValue + 1) of \(OnboardingStep.allCases.count)"))
     }
 }
 
@@ -315,9 +315,9 @@ private struct KeyboardArt: View {
     }
 
     private let rows: [[K]] = [
-        row(0, "AZERTYUIOP"),
-        row(20, "QSDFGHJKLM"),
-        [K(id: 40, label: "⇧", width: 1.3)] + row(41, "WXCVBN.;")
+        row(0, tr("AZERTYUIOP", "QWERTYUIOP")),
+        row(20, tr("QSDFGHJKLM", "ASDFGHJKL;")),
+        [K(id: 40, label: "⇧", width: 1.3)] + row(41, tr("WXCVBN.;", "ZXCVBNM,"))
             + [K(id: 60, label: "⇧", width: 1.3, trigger: .rightShift)],
         [K(id: 70, label: "fn", trigger: .fn), K(id: 71, label: "⌃"), K(id: 72, label: "⌥", trigger: .leftOption),
          K(id: 73, label: "⌘", width: 1.2), K(id: 74, label: "", width: 4.6),
@@ -364,7 +364,7 @@ private struct NoteArt: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Ma première note").font(.system(size: 11)).foregroundStyle(Palette.muted)
+            Text(tr("Ma première note", "My first note")).font(.system(size: 11)).foregroundStyle(Palette.muted)
             if ready {
                 ZStack(alignment: .topLeading) {
                     TextEditor(text: $text)
@@ -375,14 +375,14 @@ private struct NoteArt: View {
                         .onAppear { focused = true }
                         .padding(.leading, -5)
                     if text.isEmpty {
-                        Text("Votre dictée s'écrira ici.")
+                        Text(tr("Votre dictée s'écrira ici.", "Your dictation will appear here."))
                             .font(.system(size: 17))
                             .foregroundStyle(Palette.muted.opacity(0.6))
                             .allowsHitTesting(false)
                     }
                 }
             } else {
-                Text("Votre dictée s'écrira ici.")
+                Text(tr("Votre dictée s'écrira ici.", "Your dictation will appear here."))
                     .font(.system(size: 17))
                     .foregroundStyle(Palette.muted.opacity(0.6))
             }
@@ -412,7 +412,7 @@ private struct ScreenArt: View {
                     .background(RoundedRectangle(cornerRadius: 3).fill(Theme.voice))
                 Image(systemName: "wifi").font(.system(size: 8, weight: .semibold))
                 Image(systemName: "battery.75percent").font(.system(size: 9))
-                Text("Jeu. 26 nov.  09:41").font(.system(size: 7, weight: .medium))
+                Text(tr("Jeu. 26 nov.  09:41", "Thu Nov 26  9:41 AM")).font(.system(size: 7, weight: .medium))
             }
             .foregroundStyle(Color(red: 0.118, green: 0.141, blue: 0.2))
             .padding(.horizontal, 8)
@@ -463,7 +463,7 @@ private struct ModelDownload: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Téléchargement du modèle de transcription")
+                Text(tr("Téléchargement du modèle de transcription", "Downloading the transcription model"))
                     .font(.system(size: 13, weight: .medium))
                 Spacer()
                 if let p = asr?.progress {
@@ -482,16 +482,16 @@ private struct ModelDownload: View {
             }
             .frame(height: 6)
             .accessibilityElement()
-            .accessibilityLabel("Téléchargement du modèle de transcription")
+            .accessibilityLabel(tr("Téléchargement du modèle de transcription", "Downloading the transcription model"))
             .accessibilityValue((asr?.progress ?? 0).formatted(.percent.precision(.fractionLength(0))))
             if let error = asr?.error {
                 HStack {
                     Text(error).font(.system(size: 12)).foregroundStyle(Theme.warn).lineLimit(2)
                     Spacer()
-                    Button("Réessayer") { setup.install() }.controlSize(.small)
+                    Button(tr("Réessayer", "Try again")) { setup.install() }.controlSize(.small)
                 }
             } else {
-                Text("Cela peut prendre jusqu'à 5 minutes.")
+                Text(tr("Cela peut prendre jusqu'à 5 minutes.", "This can take up to 5 minutes."))
                     .font(.system(size: 12))
                     .foregroundStyle(Palette.muted)
             }

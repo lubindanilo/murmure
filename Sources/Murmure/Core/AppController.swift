@@ -141,17 +141,17 @@ final class AppController: ObservableObject {
 
     private func beginRecording(handsFree: Bool = false) {
         guard Setup.shared.isReady(selectedModel) else {
-            fail("Ramage termine son installation. Réessayez dans un instant.")
+            fail(tr("Ramage termine son installation. Réessayez dans un instant.", "Ramage is finishing setup. Try again in a moment."))
             PanelController.shared.show(.general)
             return
         }
         guard license.canDictate else {
-            fail("Votre essai gratuit est terminé. Activez Ramage pour continuer à dicter.")
+            fail(tr("Votre essai gratuit est terminé. Activez Ramage pour continuer à dicter.", "Your free trial has ended. Activate Ramage to keep dictating."))
             PanelController.shared.show(.license)
             return
         }
         guard AudioRecorder.permission != .denied else {
-            fail("Ramage n'a pas accès au micro. Autorisez-le dans Réglages Système > Confidentialité > Micro.")
+            fail(tr("Ramage n'a pas accès au micro. Autorisez-le dans Réglages Système > Confidentialité > Micro.", "Ramage can't access the microphone. Allow it in System Settings > Privacy & Security > Microphone."))
             return
         }
         DropCardController.shared.dismiss()
@@ -347,7 +347,7 @@ final class AppController: ObservableObject {
                                      modelName: model.name, modeName: mode.isMain ? nil : mode.name,
                                      duration: duration, processingTime: Date().timeIntervalSince(started)),
                         limit: settings.historyLimit)
-            phase = .done(nowhere ? "À glisser" : output == .copy ? "Copié" : output == .historyOnly ? "Enregistré" : "Collé")
+            phase = .done(nowhere ? tr("À glisser", "Ready to drag") : output == .copy ? tr("Copié", "Copied") : output == .historyOnly ? tr("Enregistré", "Saved") : tr("Collé", "Pasted"))
             hud.hide(after: nowhere ? 0.5 : output == .copy || output == .historyOnly ? 1.4 : 0.5)
         } catch {
             fail(error.localizedDescription)
@@ -374,13 +374,13 @@ final class AppController: ObservableObject {
     /// Captures d'écran en CI : affiche l'indicateur dans un état donné, sans enregistrer.
     func showDemoHUD(_ state: String) {
         if state == "drop" {
-            DropCardController.shared.show("Salut Léa, je t'envoie les photos ce soir. On se cale un appel demain, ça te va ?")
+            DropCardController.shared.show(tr("Salut Léa, je t'envoie les photos ce soir. On se cale un appel demain, ça te va ?", "Hi Lea, I'll send you the photos tonight. Can we set up a call tomorrow?"))
             return
         }
         switch state {
-        case "polishing": phase = .polishing("Ton soigné")
-        case "done": phase = .done("Collé")
-        case "failed": phase = .failed("Micro indisponible")
+        case "polishing": phase = .polishing(tr("Ton soigné", "Polished tone"))
+        case "done": phase = .done(tr("Collé", "Pasted"))
+        case "failed": phase = .failed(tr("Micro indisponible", "Microphone unavailable"))
         default: phase = .recording(handsFree: false); level = 0.7
         }
         hud.show()

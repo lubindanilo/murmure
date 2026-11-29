@@ -13,6 +13,15 @@ KC_ARGS=()
 [ -n "${MURMURE_KEYCHAIN:-}" ] && KC_ARGS=(--keychain "$MURMURE_KEYCHAIN")
 
 cd "$ROOT"
+# Command Line Tools 27.2 : le SDK 27 fait de @State une macro dont le plugin (SwiftUIMacros) n'est livré
+# qu'avec Xcode. Sans Xcode, on compile avec le SDK 26 s'il est là. La CI (Xcode) n'est pas concernée.
+CLT=/Library/Developer/CommandLineTools
+if [ -z "${SDKROOT:-}" ] && [ "$(xcode-select -p 2>/dev/null)" = "$CLT" ] \
+   && ! ls "$CLT/usr/lib/swift/host/plugins" 2>/dev/null | grep -q SwiftUIMacros \
+   && [ -d "$CLT/SDKs/MacOSX26.sdk" ]; then
+  export SDKROOT="$CLT/SDKs/MacOSX26.sdk"
+  echo "SDK : $SDKROOT (plugin SwiftUIMacros absent des Command Line Tools)"
+fi
 swift build -c "$CONFIG" --arch arm64
 BIN="$(swift build -c "$CONFIG" --arch arm64 --show-bin-path)"
 
@@ -31,6 +40,8 @@ install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/Mac
 cp "$ROOT/Resources/Ribbon.png" "$APP/Contents/Resources/Ribbon.png"
 cp "$ROOT/Resources/RibbonMotion.webp" "$APP/Contents/Resources/RibbonMotion.webp"
 cp -R "$ROOT/Resources/Sounds" "$APP/Contents/Resources/"
+# Textes des autorisations macOS en français et en anglais.
+cp -R "$ROOT/Resources/fr.lproj" "$ROOT/Resources/en.lproj" "$APP/Contents/Resources/"
 
 if [ -f "$ROOT/Resources/AppIcon.png" ] && command -v iconutil >/dev/null; then
   ICONSET="$ROOT/build/AppIcon.iconset"; rm -rf "$ICONSET"; mkdir -p "$ICONSET"
@@ -55,6 +66,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleVersion</key><string>${VERSION}</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleDevelopmentRegion</key><string>fr</string>
+  <key>CFBundleLocalizations</key><array><string>fr</string><string>en</string></array>
   <key>LSMinimumSystemVersion</key><string>15.0</string>
   <key>LSUIElement</key><true/>
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>

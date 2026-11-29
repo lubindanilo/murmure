@@ -19,10 +19,10 @@ enum SettingsSection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: return "Général"
-        case .modes: return "Modes"
-        case .dictionary: return "Corrections"
-        case .license: return "Licence"
+        case .general: return tr("Général", "General")
+        case .modes: return tr("Modes", "Modes")
+        case .dictionary: return tr("Corrections", "Corrections")
+        case .license: return tr("Licence", "License")
         }
     }
 
@@ -88,8 +88,8 @@ struct SubpageBar<Title: View>: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(Theme.voice)
                 .keyboardShortcut("[", modifiers: .command)
-                .help("Retour (⌘[)")
-                .accessibilityLabel(back.isEmpty ? "Retour" : back)
+                .help(tr("Retour (⌘[)", "Back (⌘[)"))
+                .accessibilityLabel(back.isEmpty ? tr("Retour", "Back") : back)
                 Spacer()
             }
         }

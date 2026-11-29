@@ -145,13 +145,13 @@ enum MurmureError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noMicrophone: return "Aucun micro disponible."
-        case .modelNotInstalled(let name): return "\(name) n'est pas téléchargé. Ouvrez Réglages > Modèles."
-        case .missingAPIKey(let provider): return "Clé API \(provider) manquante. Ajoutez-la dans Réglages > Modèles."
-        case .http(let code, let body): return "Erreur du service (\(code)) : \(body.prefix(200))"
-        case .emptyAudio: return "Enregistrement trop court."
+        case .noMicrophone: return tr("Aucun micro disponible.", "No microphone available.")
+        case .modelNotInstalled(let name): return tr("\(name) n'est pas téléchargé. Ouvrez Réglages > Modèles.", "\(name) isn't downloaded. Open Settings > Models.")
+        case .missingAPIKey(let provider): return tr("Clé API \(provider) manquante. Ajoutez-la dans Réglages > Modèles.", "Missing \(provider) API key. Add it in Settings > Models.")
+        case .http(let code, let body): return tr("Erreur du service (\(code)) : \(body.prefix(200))", "Service error (\(code)): \(body.prefix(200))")
+        case .emptyAudio: return tr("Enregistrement trop court.", "Recording too short.")
         case .unsupported(let reason): return reason
-        case .llm(let reason): return "Post-traitement IA : \(reason)"
+        case .llm(let reason): return tr("Post-traitement IA : \(reason)", "AI processing: \(reason)")
         }
     }
 }

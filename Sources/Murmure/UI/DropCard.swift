@@ -98,10 +98,10 @@ private struct DropCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Aucun champ de texte actif")
+                    Text(tr("Aucun champ de texte actif", "No active text field"))
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Theme.hudText)
-                    Text("Glissez le texte où vous voulez, ou collez-le avec ⌘V.")
+                    Text(tr("Glissez le texte où vous voulez, ou collez-le avec ⌘V.", "Drag the text anywhere, or paste it with ⌘V."))
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.hudSecondary)
                 }
@@ -115,8 +115,8 @@ private struct DropCard: View {
                         .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .help("Fermer (Échap)")
-                .accessibilityLabel("Fermer")
+                .help(tr("Fermer (Échap)", "Close (Esc)"))
+                .accessibilityLabel(tr("Fermer", "Close"))
             }
 
             HStack(alignment: .top, spacing: 10) {
@@ -137,7 +137,7 @@ private struct DropCard: View {
                 .strokeBorder(Theme.wave.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
             .overlay(DragSource(text: text, onDrop: close))
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Texte dicté, à glisser : \(text)")
+            .accessibilityLabel(tr("Texte dicté, à glisser : \(text)", "Dictated text, ready to drag: \(text)"))
         }
         .padding(14)
         .frame(width: 360)

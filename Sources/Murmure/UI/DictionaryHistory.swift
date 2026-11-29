@@ -18,7 +18,7 @@ struct CorrectionsSettings: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PanelSubpageBar(title: "Corrections", back: { PanelController.shared.router.path.removeAll() }) {
+            PanelSubpageBar(title: tr("Corrections", "Corrections"), back: { PanelController.shared.router.path.removeAll() }) {
                 Button {
                     adding.toggle()
                     if adding { focus = .heard }
@@ -27,14 +27,14 @@ struct CorrectionsSettings: View {
                         .frame(width: 28, height: 28).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(adding ? "Annuler" : "Ajouter une correction")
+                .help(adding ? tr("Annuler", "Cancel") : tr("Ajouter une correction", "Add a correction"))
             }
             VStack(spacing: 0) {
                 // Titres de colonnes seulement quand il y a quelque chose à aligner dessous.
                 if !settings.replacements.isEmpty || adding {
                     HStack {
-                        Text("Entendu").frame(maxWidth: .infinity, alignment: .leading)
-                        Text("Écrit").frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 30)
+                        Text(tr("Entendu", "Heard")).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(tr("Écrit", "Written")).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 30)
                     }
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Palette.muted)
@@ -60,7 +60,7 @@ struct CorrectionsSettings: View {
                 }
 
                 if settings.replacements.isEmpty && !adding {
-                    Text("Ajoutez les mots que Ramage écrit de travers : noms propres, marques, jargon.")
+                    Text(tr("Ajoutez les mots que Ramage écrit de travers : noms propres, marques, jargon.", "Add the words Ramage gets wrong: names, brands, jargon."))
                         .font(.system(size: 12))
                         .foregroundStyle(Palette.muted)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -71,7 +71,7 @@ struct CorrectionsSettings: View {
                     HStack(spacing: 8) {
                         Text(r.from).frame(maxWidth: .infinity, alignment: .leading)
                         Image(systemName: "arrow.right").font(.system(size: 11)).foregroundStyle(Palette.muted)
-                        Text(r.to.isEmpty ? "(supprimé)" : r.to).fontWeight(.medium)
+                        Text(r.to.isEmpty ? tr("(supprimé)", "(removed)") : r.to).fontWeight(.medium)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Button {
                             settings.replacements.removeAll { $0.id == r.id }
@@ -80,14 +80,14 @@ struct CorrectionsSettings: View {
                         }
                         .buttonStyle(.plain)
                         .opacity(hovered == r.id ? 1 : 0)
-                        .help("Supprimer")
-                        .accessibilityLabel("Supprimer \(r.from)")
+                        .help(tr("Supprimer", "Delete"))
+                        .accessibilityLabel(tr("Supprimer \(r.from)", "Delete \(r.from)"))
                     }
                     .font(.system(size: 13))
                     .frame(height: 40)
                     .contentShape(Rectangle())
                     .onHover { hovered = $0 ? r.id : (hovered == r.id ? nil : hovered) }
-                    .contextMenu { Button("Supprimer", role: .destructive) { settings.replacements.removeAll { $0.id == r.id } } }
+                    .contextMenu { Button(tr("Supprimer", "Delete"), role: .destructive) { settings.replacements.removeAll { $0.id == r.id } } }
                     .overlay(alignment: .top) { Divider().overlay(Palette.hairline) }
                 }
             }

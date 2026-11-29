@@ -74,7 +74,7 @@ struct RatingBar: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(label) \(value.formatted()) sur 5")
+        .accessibilityLabel(tr("\(label) \(value.formatted()) sur 5", "\(label) \(value.formatted()) out of 5"))
     }
 }
 
@@ -88,6 +88,6 @@ struct SelectionMark: View {
             if selected { Circle().fill(Theme.voice).padding(4) }
         }
         .frame(width: 16, height: 16)
-        .accessibilityLabel(selected ? "Sélectionné" : "Non sélectionné")
+        .accessibilityLabel(selected ? tr("Sélectionné", "Selected") : tr("Non sélectionné", "Not selected"))
     }
 }

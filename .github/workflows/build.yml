@@ -24,6 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Langue des bancs
+        # Les bancs (--selftest, --llmtest, --cleanuptest) cherchent les modes par leur nom français.
+        run: defaults write app.murmure.Murmure appLanguage fr
+
       - name: Environnement
         run: |
           sw_vers; uname -m; swift --version; xcodebuild -version

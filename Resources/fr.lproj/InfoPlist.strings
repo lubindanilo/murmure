@@ -1,0 +1,4 @@
+/* Textes des demandes d'autorisation de macOS, en français (identiques à Info.plist). */
+"NSMicrophoneUsageDescription" = "Ramage écoute votre voix pendant que vous maintenez la touche de dictée.";
+"NSAppleEventsUsageDescription" = "Ramage lit l'adresse de l'onglet actif pour activer le mode associé à un site.";
+"NSSpeechRecognitionUsageDescription" = "Ramage utilise la reconnaissance vocale d'Apple si vous choisissez ce modèle.";

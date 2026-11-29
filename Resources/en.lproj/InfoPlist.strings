@@ -1,0 +1,4 @@
+/* Textes des demandes d'autorisation de macOS, en anglais. */
+"NSMicrophoneUsageDescription" = "Ramage listens to your voice while you hold the dictation key.";
+"NSAppleEventsUsageDescription" = "Ramage reads the active tab's address to switch to the mode set for a website.";
+"NSSpeechRecognitionUsageDescription" = "Ramage uses Apple speech recognition if you choose that model.";

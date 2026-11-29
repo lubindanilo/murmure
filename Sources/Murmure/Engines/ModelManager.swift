@@ -132,7 +132,7 @@ final class ModelManager: ObservableObject {
         case .parakeetUnified:
             return try await ParakeetUnifiedEngine(directory: dir, progress: progress)
         case .nemotronLite:
-            guard #available(macOS 15, *) else { throw MurmureError.unsupported("Nemotron demande macOS 15.") }
+            guard #available(macOS 15, *) else { throw MurmureError.unsupported(tr("Nemotron demande macOS 15.", "Nemotron requires macOS 15.")) }
             return try await NemotronEngine(progress: progress)
         case .appleSpeech:
             return AppleSpeechEngine()

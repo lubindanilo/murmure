@@ -284,7 +284,7 @@ private final class HUDRow {
         guard case .recording = shown else { return }
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        setTitle(name ?? "J'écoute")
+        setTitle(name ?? tr("J'écoute", "Listening"))
         CATransaction.commit()
     }
 
@@ -330,18 +330,18 @@ private final class HUDRow {
                 RunLoop.main.add(timer, forMode: .common)
                 self.timer = timer
             }
-            label = modeName ?? "J'écoute"
+            label = modeName ?? tr("J'écoute", "Listening")
         case .transcribing:
             showDots()
             titleInset = 27
-            label = "Mise au propre"
+            label = tr("Mise au propre", "Cleaning up")
         case .polishing:
             showDots()
             titleInset = 27
-            label = modeName.map { "\($0)…" } ?? "Mise au propre"
+            label = modeName.map { "\($0)…" } ?? tr("Mise au propre", "Cleaning up")
         case .translating:
             showSymbol("globe", color: .white)
-            label = "Traduction"
+            label = tr("Traduction", "Translating")
         case .done(let message):
             showSymbol("checkmark.circle.fill", color: NSColor(srgbRed: 0.42, green: 0.84, blue: 0.57, alpha: 1),
                        filled: true)
