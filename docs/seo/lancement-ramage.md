@@ -13,9 +13,9 @@ Textes à relire avant publication. Rien n'est publié ni envoyé sans ton accor
 | Docstring (support@docstring.fr) | E-mail envoyé |
 | IT-Connect (administrateur@it-connect.fr) | E-mail envoyé |
 | MacGeneration | Formulaire envoyé, sujet « Suggestion d'article » (confirmé par le site) |
-| AlternativeTo | Compte créé (Lubin-Danilo, lubindanilo2@gmail.com). Fiche non soumise : AlternativeTo n'accepte que les apps qui gèrent l'anglais, et l'interface de Ramage est en français |
-| Product Hunt | En attente d'une version anglaise (public anglophone) |
-| r/macapps | En attente d'une version anglaise ; à publier par Lubin (Reddit bloqué dans le navigateur) |
+| AlternativeTo | Compte créé (Lubin-Danilo, lubindanilo2@gmail.com). Fiche à soumettre dès la publication de la 0.9.1 (première version en anglais) |
+| Product Hunt | Version anglaise prête ; lancement à programmer avec Lubin (une seule chance) |
+| r/macapps | Texte prêt (section 3) ; à publier par Lubin après la 0.9.1 (Reddit bloqué dans le navigateur) |
 
 Relancer les médias sans réponse vers le 6 décembre 2026.
 Faits utilisés : ceux de la landing (ramage-ai.com) au 29 novembre 2026.
@@ -25,7 +25,7 @@ Faits utilisés : ceux de la landing (ramage-ai.com) au 29 novembre 2026.
 ## 1. AlternativeTo
 
 - **Nom** : Ramage
-- **Site** : https://ramage-ai.com
+- **Site** : https://ramage-ai.com/en
 - **Plateforme** : Mac
 - **Licence** : propriétaire, essai gratuit puis abonnement
 - **Alternative à** : Wispr Flow, Superwhisper, MacWhisper, Apple Dictation (Dictée de macOS)
@@ -43,7 +43,7 @@ Faits utilisés : ceux de la landing (ramage-ai.com) au 29 novembre 2026.
 >
 > Everything runs on your Mac: speech recognition and text cleanup work offline, and your voice never leaves your computer. No account needed.
 >
-> 25 languages, built French-first. Requires a Mac with Apple silicon (M1 or later) and macOS 15 or later. Free for 14 days without a card, then €9.99 per month.
+> 25 languages; the app is available in English and French. Requires a Mac with Apple silicon (M1 or later) and macOS 15 or later. Free for 14 days without a card, then €9.99 per month.
 
 ---
 
@@ -54,7 +54,7 @@ Faits utilisés : ceux de la landing (ramage-ai.com) au 29 novembre 2026.
 - **Nom** : Ramage
 - **Tagline (60 caractères max)** : Private voice dictation for Mac, works offline
 - **Topics** : Mac, Productivity, Artificial Intelligence, Privacy
-- **Lien** : https://ramage-ai.com
+- **Lien** : https://ramage-ai.com/en
 
 **Description (260 caractères max)**
 
@@ -66,7 +66,7 @@ Faits utilisés : ceux de la landing (ramage-ai.com) au 29 novembre 2026.
 >
 > I dictate most of my emails and AI prompts, and I wanted something that writes like I write, not like I speak, without sending my voice to a server. So Ramage runs entirely on your Mac: speech recognition and cleanup happen locally, it works offline, and there's no account to create.
 >
-> It's built French-first (the interface is in French today) and understands 25 languages. Free for 14 days, then €9.99/month.
+> The app is available in English and French and understands 25 languages. Free for 14 days, then €9.99/month.
 >
 > I'd love your feedback, especially on accuracy in your language and on the tone presets.
 
@@ -88,11 +88,11 @@ Règles : je n'ai pas pu lire la page des règles à jour. D'après des sources 
 >
 > Everything runs on the Mac (Parakeet for speech recognition, a fine-tuned small Qwen model for cleanup). It works offline and there's no account.
 >
-> Honest caveats: the interface is in French for now (dictation works in 25 languages), it needs macOS 15+ and an M1 or later, and it isn't notarized yet, so macOS asks you to confirm on first launch.
+> Honest caveats: it needs macOS 15+ and an M1 or later, and it isn't notarized yet, so macOS asks you to confirm on first launch.
 >
 > Pricing: 14-day free trial without a card, then €9.99/month.
 >
-> https://ramage-ai.com
+> https://ramage-ai.com/en
 >
 > Happy to answer questions, and I'd love feedback on accuracy in your language.
 
