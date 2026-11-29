@@ -17,15 +17,41 @@ async function copyText(text, fallbackNode) {
   }
 }
 
+// Mesure : chaque bouton « Installer » passe par /api/download, qui compte le clic (sans cookie)
+// puis renvoie vers le DMG. Le lien GitHub direct reste dans le HTML pour qui n'a pas JavaScript.
+const pageLang = document.documentElement.lang.slice(0, 2) || "fr";
+const origin = (() => {
+  const q = new URLSearchParams(location.search);
+  const tagged = q.get("utm_source") || q.get("ref");
+  if (tagged) return tagged.slice(0, 80);
+  try {
+    const r = new URL(document.referrer);
+    return r.hostname === location.hostname ? "" : r.hostname;
+  } catch { return ""; }
+})();
+function downloadURL(from) {
+  const q = new URLSearchParams({ from, lang: pageLang });
+  if (origin) q.set("ref", origin);
+  return "/api/download?" + q;
+}
+function countTap(from) {
+  try {
+    navigator.sendBeacon("/api/v1/click", JSON.stringify({ platform: "mobile", source: from, lang: pageLang, referrer: origin }));
+  } catch { /* la mesure ne doit jamais gêner la page */ }
+}
+
 // Installation : sur Mac, le bouton télécharge directement le DMG (c'est un lien).
 // Sur téléphone, il ouvre une fenêtre pour s'envoyer le lien de la page.
 const sheet = $("install");
-document.querySelectorAll("[data-install]").forEach((btn) =>
+document.querySelectorAll("[data-install]").forEach((btn, i) => {
+  const from = btn.dataset.install || (i === 0 ? "hero" : "final");
+  btn.href = downloadURL(from);
   btn.addEventListener("click", (e) => {
-    if (touch) { e.preventDefault(); sheet.showModal(); return; }
+    if (touch) { e.preventDefault(); countTap(from); sheet.showModal(); return; }
     showGuide();
-  }),
-);
+  });
+});
+document.querySelectorAll(".guide-retry a").forEach((a) => { a.href = downloadURL("retry"); });
 
 // Guide d'installation : trois gestes, chacun s'anime à son tour.
 const guide = $("guide");

@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectStats, renderStats } from './stats.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const env = (name, fallback) => {
@@ -28,6 +29,9 @@ const config = {
   paddlePriceID: env('PADDLE_PRICE_ID', ''),
   paddleWebhookSecret: env('PADDLE_WEBHOOK_SECRET', ''),
   paddleAPIKey: env('PADDLE_API_KEY', ''),
+  // Tableau de bord /stats : fermé tant que ce mot de passe n'est pas défini.
+  statsPassword: env('STATS_PASSWORD', ''),
+  dmgURL: env('DMG_URL', 'https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg'),
 };
 const privateKey = createPrivateKey({
   key: Buffer.from(env('LICENSE_PRIVATE_KEY'), 'base64'),
@@ -69,6 +73,30 @@ db.exec(`
     type TEXT NOT NULL,
     received_at TEXT NOT NULL
   );
+  -- Clics sur « Installer sur Mac ». Aucune IP : un visiteur est une empreinte qui change chaque jour.
+  CREATE TABLE IF NOT EXISTS downloads (
+    id INTEGER PRIMARY KEY,
+    at TEXT NOT NULL,
+    day TEXT NOT NULL,
+    platform TEXT NOT NULL,           -- mac (le DMG part) | mobile (on propose de s'envoyer le lien)
+    source TEXT,                      -- bouton : hero, final, retry, guide…
+    lang TEXT,
+    referrer TEXT,                    -- domaine d'où vient le visiteur
+    country TEXT,
+    visitor TEXT
+  );
+  CREATE INDEX IF NOT EXISTS downloads_day ON downloads(day);
+  -- Résumé quotidien envoyé par l'app : des compteurs, jamais le texte dicté.
+  CREATE TABLE IF NOT EXISTS usage_days (
+    device_id TEXT NOT NULL,
+    day TEXT NOT NULL,                -- jour local du Mac
+    dictations INTEGER NOT NULL DEFAULT 0,
+    seconds REAL NOT NULL DEFAULT 0,
+    words INTEGER NOT NULL DEFAULT 0,
+    app_version TEXT,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (device_id, day)
+  );
 `);
 
 const q = {
@@ -91,7 +119,92 @@ const q = {
   insertTransaction: db.prepare('INSERT OR IGNORE INTO transactions (id, license_id, created_at) VALUES (?, ?, ?)'),
   event: db.prepare('SELECT id FROM webhook_events WHERE id = ?'),
   insertEvent: db.prepare('INSERT INTO webhook_events (id, type, received_at) VALUES (?, ?, ?)'),
+  insertDownload: db.prepare(`INSERT INTO downloads (at, day, platform, source, lang, referrer, country, visitor)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`),
+  upsertUsage: db.prepare(`
+    INSERT INTO usage_days (device_id, day, dictations, seconds, words, app_version, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(device_id, day) DO UPDATE SET
+      dictations = MAX(usage_days.dictations, excluded.dictations),
+      seconds = MAX(usage_days.seconds, excluded.seconds),
+      words = MAX(usage_days.words, excluded.words),
+      app_version = excluded.app_version,
+      updated_at = excluded.updated_at`),
 };
+
+// ---------- Mesure ----------
+
+// Empreinte d'un visiteur pour compter les personnes et pas les clics : jour + IP + navigateur,
+// passés dans un HMAC secret. On ne garde ni l'IP ni le navigateur, et l'empreinte change chaque jour.
+const visitorSalt = createHmac('sha256', env('LICENSE_PRIVATE_KEY')).update('ramage-visiteurs').digest();
+const visitorOf = (day, ip, ua) => createHmac('sha256', visitorSalt).update(`${day}|${ip}|${ua}`).digest('hex').slice(0, 16);
+const isBot = (ua) => !ua || /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|python|headless|lighthouse/i.test(ua);
+const clip = (s, n = 40) => (typeof s === 'string' && s.trim() ? s.trim().slice(0, n) : null);
+const clientIP = (req) =>
+  (req.headers['x-vercel-forwarded-for'] ?? req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? '')
+    .split(',')[0].trim() || req.socket.remoteAddress;
+
+function recordDownload(req, platform, { source, lang, referrer } = {}) {
+  const ua = req.headers['user-agent'] ?? '';
+  if (isBot(ua)) return;
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10);
+  // Provenance : celle que la page a transmise (document.referrer ou utm_source), sinon l'en-tête Referer.
+  let refHost = null;
+  const ref = referrer || req.headers.referer || '';
+  try {
+    refHost = new URL(ref).hostname.replace(/^www\./, '') || null;
+  } catch {
+    refHost = /^[\w.-]+$/.test(ref) ? ref.toLowerCase() : null;
+  }
+  // Notre propre site n'est pas une provenance : c'est un accès direct.
+  if (refHost && /(^|\.)(ramage-ai\.com|murmure-ai\.com|vercel\.app)$/.test(refHost)) refHost = null;
+  q.insertDownload.run(iso(now), day, platform, clip(source), clip(lang, 5), clip(refHost, 80),
+    clip(req.headers['x-vercel-ip-country'], 2), visitorOf(day, clientIP(req), ua));
+}
+
+// Jours envoyés par l'app : on garde les valeurs les plus hautes reçues (l'app renvoie le total du jour).
+function recordUsage(deviceID, version, usage) {
+  if (!Array.isArray(usage)) return;
+  const now = Date.now();
+  const num = (v, max) => (Number.isFinite(Number(v)) ? Math.min(Math.max(Number(v), 0), max) : 0);
+  for (const d of usage.slice(0, 62)) {
+    const day = typeof d?.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.day) ? d.day : null;
+    const t = day && Date.parse(day + 'T12:00:00Z');
+    if (!t || t > now + 2 * 86_400_000 || t < now - 62 * 86_400_000) continue;
+    q.upsertUsage.run(deviceID, day, Math.round(num(d.dictations, 10_000)), num(d.seconds, 86_400),
+      Math.round(num(d.words, 1_000_000)), version ?? null, iso(now));
+  }
+}
+
+// Total des DMG téléchargés depuis GitHub, avant même que les clics soient comptés ici (cache 15 min).
+let githubCache = { at: 0, value: null };
+async function githubDownloads() {
+  if (Date.now() - githubCache.at < 15 * 60_000) return githubCache.value;
+  try {
+    const res = await fetch('https://api.github.com/repos/lubindanilo/murmure-releases/releases?per_page=100', {
+      headers: { 'User-Agent': 'ramage-stats', Accept: 'application/vnd.github+json' },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (res.ok) {
+      const releases = await res.json();
+      const assets = releases.flatMap((r) => r.assets ?? []);
+      const sum = (re) => assets.filter((a) => re.test(a.name)).reduce((n, a) => n + a.download_count, 0);
+      githubCache = { at: Date.now(), value: { dmg: sum(/\.dmg$/), zip: sum(/\.zip$/) } };
+    }
+  } catch { /* GitHub injoignable : on garde l'ancienne valeur */ }
+  return githubCache.value;
+}
+
+function authorizedForStats(req) {
+  if (!config.statsPassword) return false;
+  const [scheme, value] = (req.headers.authorization ?? '').split(' ');
+  if (scheme !== 'Basic' || !value) return false;
+  const password = Buffer.from(value, 'base64').toString('utf8').split(':').slice(1).join(':');
+  const a = createHmac('sha256', visitorSalt).update(password).digest();
+  const b = createHmac('sha256', visitorSalt).update(config.statsPassword).digest();
+  return timingSafeEqual(a, b);
+}
 
 // ---------- Jetons ----------
 
@@ -247,7 +360,7 @@ const routes = {
   'GET /health': () => ({ status: 200, body: { ok: true } }),
 
   'POST /v1/device': async (req, body) => {
-    const { device_id: id, app_version: version, trial_start: trialStart } = JSON.parse(body || '{}');
+    const { device_id: id, app_version: version, trial_start: trialStart, usage } = JSON.parse(body || '{}');
     if (!validDevice(id)) return { status: 400, body: { error: 'Identifiant de Mac invalide.' } };
     const now = iso(Date.now());
     let device = q.device.get(id);
@@ -259,8 +372,38 @@ const routes = {
     } else {
       q.touchDevice.run(now, version ?? null, earliest(device.first_seen), id);
     }
+    recordUsage(id, version, usage);
     device = q.device.get(id);
     return { status: 200, body: tokenFor(device) };
+  },
+
+  // Bouton « Installer sur Mac » : on note le clic, puis le DMG part depuis GitHub.
+  'GET /download': (req, _body, url) => {
+    recordDownload(req, 'mac', {
+      source: url.searchParams.get('from'), lang: url.searchParams.get('lang'), referrer: url.searchParams.get('ref'),
+    });
+    return { status: 302, body: '', headers: { Location: config.dmgURL } };
+  },
+
+  // Même bouton sur téléphone : pas de DMG, la page propose de s'envoyer le lien.
+  'POST /v1/click': (req, body) => {
+    let data = {};
+    try { data = JSON.parse(body || '{}'); } catch { /* corps vide ou texte */ }
+    recordDownload(req, data.platform === 'mac' ? 'mac' : 'mobile', data);
+    return { status: 204, body: '' };
+  },
+
+  'GET /stats': async (req) => {
+    if (!config.statsPassword) return { status: 404, body: { error: 'Introuvable.' } };
+    if (!authorizedForStats(req)) {
+      return { status: 401, body: 'Mot de passe requis.', headers: { 'WWW-Authenticate': 'Basic realm="Ramage", charset="UTF-8"' } };
+    }
+    return { status: 200, body: renderStats(collectStats(db, { isLicenseActive, github: await githubDownloads() })) };
+  },
+
+  'GET /stats.json': async (req) => {
+    if (!config.statsPassword || !authorizedForStats(req)) return { status: 404, body: { error: 'Introuvable.' } };
+    return { status: 200, body: collectStats(db, { isLicenseActive, github: await githubDownloads() }) };
   },
 
   'POST /v1/restore': async (req, body) => {
@@ -350,7 +493,9 @@ const server = createServer(async (req, res) => {
   const handler = routes[`${req.method} ${url.pathname}`];
   const ip = req.headers['x-forwarded-for']?.split(',')[0].trim() ?? req.socket.remoteAddress;
   if (!handler) return send(res, 404, { error: 'Introuvable.' });
-  if (!url.pathname.includes('webhook') && rateLimited(ip)) return send(res, 429, { error: 'Trop de requêtes.' });
+  // Le téléchargement ne doit jamais être refusé (les visiteurs arrivent par les mêmes IP de Vercel).
+  const exempt = url.pathname.includes('webhook') || url.pathname === '/download';
+  if (!exempt && rateLimited(ip)) return send(res, 429, { error: 'Trop de requêtes.' });
   try {
     const body = req.method === 'POST' ? await readBody(req) : '';
     const result = await handler(req, body, url);
