@@ -354,13 +354,13 @@ kbd {
 .page thead th { color: var(--fg); font-weight: 500; }
 .page tbody th { color: var(--muted); font-weight: 400; width: 30%; }
 .page td { color: var(--fg); }
-.page .note { margin-top: 12px; font-size: 13px; line-height: 20px; color: var(--faint); }
+.page .note { margin-top: 12px; font-size: 13px; line-height: 20px; color: var(--muted); }
 .page .try { margin-top: 56px; padding: 32px; border-radius: 16px; background: var(--card); }
 .page .try h2 { margin-top: 0; }
 .page .try .button { margin-top: 20px; color: var(--on-voice); }
 .page .faq { max-width: none; padding: 0; }
 .page .faq h2 { text-align: left; margin-bottom: 8px; }
-.page .sources { margin-top: 56px; font-size: 13px; line-height: 20px; color: var(--faint); }
+.page .sources { margin-top: 56px; font-size: 13px; line-height: 20px; color: var(--muted); }
 .page .sources a { color: inherit; }
 .footer .guides a { white-space: nowrap; }
 @media (max-width: 640px) {
