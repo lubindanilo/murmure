@@ -105,6 +105,8 @@ final class Settings: ObservableObject {
     @Published var playSounds: Bool { didSet { save(playSounds, "playSounds") } }
     @Published var restoreClipboard: Bool { didSet { save(restoreClipboard, "restoreClipboard") } }
     @Published var historyLimit: Int { didSet { save(historyLimit, "historyLimit") } }
+    /// Compteurs d'usage quotidiens envoyés au serveur (dictées, durée, mots ; jamais le texte).
+    @Published var shareUsage: Bool { didSet { save(shareUsage, "shareUsage") } }
 
     @Published var dictionary: [String] { didSet { saveCodable(dictionary, "dictionary") } }
     @Published var replacements: [WordReplacement] { didSet { saveCodable(replacements, "replacements") } }
@@ -126,6 +128,7 @@ final class Settings: ObservableObject {
         playSounds = d.object(forKey: "playSounds") as? Bool ?? true
         restoreClipboard = d.object(forKey: "restoreClipboard") as? Bool ?? true
         historyLimit = d.object(forKey: "historyLimit") as? Int ?? 500
+        shareUsage = d.object(forKey: "shareUsage") as? Bool ?? true
         dictionary = Self.loadCodable([String].self, "dictionary", d) ?? []
         replacements = Self.loadCodable([WordReplacement].self, "replacements", d) ?? []
         // Le nettoyage est toujours actif : ce n'est plus une option.

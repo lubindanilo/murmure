@@ -2,6 +2,28 @@ import SwiftUI
 
 // MARK: - Licence
 
+/// Le seul réglage de confidentialité : couper l'envoi des compteurs d'usage quotidiens.
+struct UsageSharingRow: View {
+    @ObservedObject private var settings = Settings.shared
+
+    var body: some View {
+        Toggle(isOn: $settings.shareUsage) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(tr("Partager les statistiques d'usage", "Share usage statistics")).font(.system(size: 13))
+                Text(tr("Chaque jour, le nombre de dictées, leur durée et le nombre de mots. Jamais l'audio ni le texte.",
+                        "Each day, the number of dictations, their length and the word count. Never the audio or the text."))
+                    .font(.system(size: 11)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .toggleStyle(.switch)
+        .controlSize(.small)
+        .tint(Theme.voice)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+    }
+}
+
 /// Une phrase, un bouton. La restauration d'un achat reste à un lien discret.
 struct LicenseView: View {
     @ObservedObject private var license = LicenseManager.shared
@@ -43,6 +65,8 @@ struct LicenseView: View {
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 18)
+            Divider().overlay(Palette.hairline).padding(.horizontal, 16)
+            UsageSharingRow()
         }
         .animation(Theme.quick, value: showRestore)
         .onAppear { license.refresh() }

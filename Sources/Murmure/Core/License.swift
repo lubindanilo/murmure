@@ -42,6 +42,7 @@ final class LicenseManager: ObservableObject {
 
     let deviceID: String = LicenseManager.makeDeviceID()
     private var pollTask: Task<Void, Never>?
+    private var heartbeat: Timer?
 
     private init() {
         if Keychain.get("trialStart") == nil {
@@ -50,6 +51,11 @@ final class LicenseManager: ObservableObject {
         token = loadToken()
         recompute()
         secondsToday = usage[Self.today] ?? 0
+        // Ramage reste ouvert des jours dans la barre des menus : on revérifie la licence
+        // (et on envoie les compteurs du jour) toutes les 3 heures, pas seulement au lancement.
+        heartbeat = Timer.scheduledTimer(withTimeInterval: 3 * 3600, repeats: true) { _ in
+            Task { @MainActor in LicenseManager.shared.refresh() }
+        }
     }
 
     var canDictate: Bool {
@@ -63,12 +69,15 @@ final class LicenseManager: ObservableObject {
 
     // MARK: Serveur
 
-    /// Récupère le statut signé du Mac auprès du serveur (au lancement, puis une fois par jour).
+    /// Récupère le statut signé du Mac auprès du serveur (au lancement, puis toutes les 3 heures).
+    /// Si l'utilisateur ne l'a pas coupé, y joint les compteurs d'usage des 30 derniers jours.
     func refresh() {
         Task {
             do {
-                let json = try await post("/v1/device", ["device_id": deviceID, "app_version": Self.appVersion,
-                                                         "trial_start": ISO8601DateFormatter().string(from: localTrialStart)])
+                var body: [String: Any] = ["device_id": deviceID, "app_version": Self.appVersion,
+                                           "trial_start": ISO8601DateFormatter().string(from: localTrialStart)]
+                if Settings.shared.shareUsage { body["usage"] = usageReport() }
+                let json = try await post("/v1/device", body)
                 try accept(json)
                 lastError = nil
             } catch {
@@ -113,7 +122,7 @@ final class LicenseManager: ObservableObject {
         if let url = comps.url { NSWorkspace.shared.open(url) }
     }
 
-    private func post(_ path: String, _ body: [String: String]) async throws -> [String: Any] {
+    private func post(_ path: String, _ body: [String: Any]) async throws -> [String: Any] {
         var req = URLRequest(url: Self.server.appendingPathComponent(path))
         req.httpMethod = "POST"
         req.timeoutInterval = 10
@@ -193,12 +202,42 @@ final class LicenseManager: ObservableObject {
         set { UserDefaults.standard.set(newValue, forKey: "usage") }
     }
 
+    /// Nombre de dictées et de mots par jour, à côté des secondes. Des compteurs, jamais de texte.
+    private var counts: [String: [String: Int]] {
+        get { (UserDefaults.standard.dictionary(forKey: "usageCounts") as? [String: [String: Int]]) ?? [:] }
+        set { UserDefaults.standard.set(newValue, forKey: "usageCounts") }
+    }
+
     func recordUsage(seconds: TimeInterval) {
         var u = usage
         u[Self.today, default: 0] += seconds
         usage = u
         secondsToday = u[Self.today] ?? 0
+        var c = counts
+        c[Self.today, default: [:]]["dictations", default: 0] += 1
+        counts = c
         recompute()
+    }
+
+    func recordWords(_ words: Int) {
+        guard words > 0 else { return }
+        var c = counts
+        c[Self.today, default: [:]]["words", default: 0] += words
+        counts = c
+    }
+
+    /// Les 30 derniers jours (aujourd'hui compris, même vide : le Mac a l'app ouverte).
+    private func usageReport() -> [[String: Any]] {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        let u = usage, c = counts
+        return (0..<30).compactMap { offset -> [String: Any]? in
+            guard let date = Calendar.current.date(byAdding: .day, value: -offset, to: Date()) else { return nil }
+            let day = f.string(from: date)
+            let seconds = u[day] ?? 0, dictations = c[day]?["dictations"] ?? 0, words = c[day]?["words"] ?? 0
+            if offset > 0 && seconds == 0 && dictations == 0 { return nil }
+            return ["day": day, "seconds": (seconds * 10).rounded() / 10, "dictations": dictations, "words": words]
+        }
     }
 
     // MARK: Identité du Mac

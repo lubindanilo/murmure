@@ -343,6 +343,7 @@ final class AppController: ObservableObject {
             TextInserter.insert(text, mode: output, restoreClipboard: settings.restoreClipboard)
             if nowhere { DropCardController.shared.show(text) }
             lastText = text
+            license.recordWords(TextProcessing.wordCount(text))
             history.add(HistoryEntry(date: Date(), text: text, rawText: text == rawText ? nil : rawText,
                                      modelName: model.name, modeName: mode.isMain ? nil : mode.name,
                                      duration: duration, processingTime: Date().timeIntervalSince(started)),
