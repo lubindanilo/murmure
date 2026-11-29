@@ -2,6 +2,9 @@
 // Les chiffres viennent de la base du serveur de licences ; aucune donnée ne sort d'ici.
 
 const DAYS = 30;
+// Les Mac de test : l'autotest de la CI enregistre un nouveau « Mac » à chaque compilation.
+const TEST_DEVICES = `(SELECT id FROM devices WHERE app_version IN ('selftest', 'test', 'dev') OR id GLOB 'aaaaaaaa*')`;
+const isTestDevice = (d) => ['selftest', 'test', 'dev'].includes(d.app_version) || d.id.startsWith('aaaaaaaa');
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 export function collectStats(db, { isLicenseActive, github = null, now = Date.now() }) {
@@ -25,12 +28,12 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
     if (byDay[r.day]) Object.assign(byDay[r.day], { downloads: r.downloads, downloaders: r.downloaders, mobile: r.mobile });
   }
   for (const r of all(`SELECT substr(first_seen, 1, 10) AS day, COUNT(*) AS n FROM devices
-    WHERE substr(first_seen, 1, 10) >= ? GROUP BY day`, since)) {
+    WHERE substr(first_seen, 1, 10) >= ? AND id NOT IN ${TEST_DEVICES} GROUP BY day`, since)) {
     if (byDay[r.day]) byDay[r.day].newMacs = r.n;
   }
   for (const r of all(`SELECT day, COUNT(*) AS open, SUM(seconds > 0) AS active,
       SUM(dictations) AS dictations, SUM(seconds) AS seconds, SUM(words) AS words
-    FROM usage_days WHERE day >= ? GROUP BY day`, since)) {
+    FROM usage_days WHERE day >= ? AND device_id NOT IN ${TEST_DEVICES} GROUP BY day`, since)) {
     if (byDay[r.day]) Object.assign(byDay[r.day], {
       openMacs: r.open, activeMacs: r.active, dictations: r.dictations, minutes: r.seconds / 60, words: r.words,
     });
@@ -38,13 +41,17 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
   const series = days.map((d) => byDay[d]);
 
   // ---- Chiffres clés ----
-  const devices = all('SELECT * FROM devices');
+  const allDevices = all('SELECT * FROM devices');
+  const devices = allDevices.filter((d) => !isTestDevice(d));
+  const testDevices = allDevices.length - devices.length;
   const licenses = Object.fromEntries(all('SELECT * FROM licenses').map((l) => [l.id, l]));
   const subscribers = Object.values(licenses).filter(isLicenseActive).length;
-  const activeIn = (from) => one(`SELECT COUNT(DISTINCT device_id) AS n FROM usage_days WHERE day >= ? AND seconds > 0`, from).n;
+  const activeIn = (from) => one(`SELECT COUNT(DISTINCT device_id) AS n FROM usage_days WHERE day >= ? AND seconds > 0
+    AND device_id NOT IN ${TEST_DEVICES}`, from).n;
   const usageTotals = one(`SELECT COUNT(DISTINCT device_id) AS macs, SUM(dictations) AS dictations, SUM(seconds) AS seconds,
-    SUM(words) AS words FROM usage_days`);
-  const week7 = one(`SELECT SUM(seconds) AS seconds, SUM(dictations) AS dictations FROM usage_days WHERE day >= ?`, week);
+    SUM(words) AS words FROM usage_days WHERE device_id NOT IN ${TEST_DEVICES}`);
+  const week7 = one(`SELECT SUM(seconds) AS seconds, SUM(dictations) AS dictations FROM usage_days WHERE day >= ?
+    AND device_id NOT IN ${TEST_DEVICES}`, week);
   const downloads = one(`SELECT COUNT(*) AS clicks, MIN(day) AS first FROM downloads WHERE platform = 'mac'`);
   const downloadsWeek = one(`SELECT COUNT(*) AS n FROM downloads WHERE platform = 'mac' AND day >= ?`, week).n;
   const mobileTotal = one(`SELECT COUNT(*) AS n FROM downloads WHERE platform = 'mobile'`).n;
@@ -97,6 +104,7 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
       downloadsWeek,
       mobileTaps: mobileTotal,
       macs: devices.length,
+      testDevices,
       newMacsWeek: newWeek,
       reportingMacs: usageTotals.macs ?? 0,
       everDictated,

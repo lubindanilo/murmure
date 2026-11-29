@@ -261,7 +261,7 @@ code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; }
 
   <section>
     <h2>Mac un par un</h2>
-    <p class="lede">${n(t.macs)} Mac ont ouvert Ramage au moins une fois. L'identifiant est une empreinte anonyme du Mac.</p>
+    <p class="lede">${n(t.macs)} Mac ont ouvert Ramage au moins une fois. L'identifiant est une empreinte anonyme du Mac.${t.testDevices ? ` Les ${n(t.testDevices)} Mac de test (autotest de la CI à chaque compilation) sont exclus de tous les chiffres.` : ''}</p>
     <div class="table">
       <table>
         <thead><tr>
