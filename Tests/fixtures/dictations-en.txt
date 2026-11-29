@@ -1,0 +1,12 @@
+um so I think we should move the meeting to thursday uh because half the team is out on wednesday
+hey can you send me the slides from yesterday's call when you get a chance thanks
+so basically the quote is approved uh we can we can start on monday
+I wanted to follow up on the invoice um it's been thirty days and we haven't received the payment yet
+like the new design looks great but you know the button is a bit too small on mobile
+uh write a python function that takes a list of numbers and returns the median and add some tests
+we grew like fifteen percent last month which is great but churn is still around four percent
+I'll be there at uh three thirty or maybe four depending on traffic
+okay so first open the settings then go to privacy and then turn off location services
+thanks for the update I'll take a look tomorrow morning and get back to you
+can you remind me what the uh the password policy is for the new hires
+so the main issue is that the API times out after thirty seconds when the payload is over ten megabytes

@@ -15,7 +15,7 @@ Textes à relire avant publication. Rien n'est publié ni envoyé sans ton accor
 | IT-Connect (administrateur@it-connect.fr) | E-mail envoyé |
 | MacGeneration | Formulaire envoyé, sujet « Suggestion d'article » (confirmé par le site) |
 | AlternativeTo | Fiche soumise le 29/11 (file gratuite, sans revue payante) : https://alternativeto.net/software/ramage/ ; alternatives liées : Wispr Flow, Superwhisper, MacWhisper, VoiceInk, Spokenly. Compte Lubin-Danilo (lubindanilo2@gmail.com) |
-| Product Hunt | Version anglaise prête ; lancement à programmer avec Lubin (une seule chance) |
+| Product Hunt | Lancement programmé le mardi 8 décembre 2026, 00:01 PT (9 h 01 à Paris). Brouillon : https://www.producthunt.com/posts/new/UHQYR3MV4RSJD6RNYQTZT5QZJAQCK4RPZT (4 images, logo, prix « Free Options », tags Mac / Productivity / Artificial Intelligence, premier commentaire en place, rôle maker). Modifiable jusqu'au jour J. Plan du jour J : section 5 |
 | r/macapps | Texte prêt (section 3) ; à publier par Lubin après la 0.9.1 (Reddit bloqué dans le navigateur) |
 
 Relancer les médias sans réponse vers le 6 décembre 2026. Visuels anglais pour les fiches : docs/seo/visuels/.
@@ -150,3 +150,28 @@ Règles : je n'ai pas pu lire la page des règles à jour. D'après des sources 
 >
 > Merci,
 > Lubin Danilo
+
+---
+
+## 5. Plan du jour J, Product Hunt (mardi 8 décembre 2026)
+
+Product Hunt classe sur les 24 heures du jour (heure du Pacifique) et pénalise les votes sollicités : on demande des retours, jamais des votes.
+
+**D'ici le 7 décembre**
+
+- Faire une liste de 20 à 30 personnes qui utiliseraient vraiment Ramage (Mac, dictée, IA) avec un compte Product Hunt ou prêtes à en créer un.
+- Facultatif mais utile : une vidéo de 30 à 60 s (Loom ou YouTube) à ajouter au brouillon, case « Video or demo » encore vide.
+- Vérifier la veille : téléchargement depuis /en, premier lancement, essai, paiement Paddle, tableau de bord /api/stats.
+- Relancer les médias sans réponse le 6 décembre.
+
+**Mardi 8 décembre**
+
+- 9 h 05 : vérifier que la page est en ligne et que le premier commentaire est épinglé.
+- 9 h 15 : message perso à la liste : « Ramage est sur Product Hunt aujourd'hui, j'aimerais ton avis » + lien. Post LinkedIn et X dans la foulée.
+- 15 h (matin aux États-Unis) : publier le post r/macapps (section 3), en ajoutant le lien Product Hunt en fin de texte.
+- Toute la journée, jusque vers minuit (fin d'après-midi en Californie) : répondre à chaque commentaire dans l'heure, en anglais, en remerciant et en répondant précisément (précision par langue, confidentialité, prix, Intel non pris en charge).
+- Suivre les téléchargements sur ramage-ai.com/api/stats.
+
+**Mercredi 9 décembre**
+
+- Remercier les commentateurs, noter le classement final, les retours récurrents et les chiffres (visites, téléchargements, essais) dans ce document.
