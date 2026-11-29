@@ -253,7 +253,7 @@ code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; }
       <div class="sources">
         <div><h3>Bouton</h3>${list(s.sources.button, 'Aucun clic encore.')}</div>
         <div><h3>Site précédent</h3>${list(s.sources.referrer, 'Aucun clic encore.', 'accès direct')}</div>
-        <div><h3>Pays</h3>${list(s.sources.country, 'Aucun clic encore.')}</div>
+        <div><h3>Pays ou fuseau horaire</h3>${list(s.sources.country.map((r) => ({ ...r, key: r.key.replace(/_/g, ' ') })), 'Aucun clic encore.')}</div>
         <div><h3>Langue de la page</h3>${list(s.sources.lang, 'Aucun clic encore.')}</div>
       </div>
     </div>

@@ -29,14 +29,16 @@ const origin = (() => {
     return r.hostname === location.hostname ? "" : r.hostname;
   } catch { return ""; }
 })();
+// Le fuseau horaire situe la région du visiteur sans adresse IP (Vercel ne transmet pas le pays).
+const timeZone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
 function downloadURL(from) {
-  const q = new URLSearchParams({ from, lang: pageLang });
+  const q = new URLSearchParams({ from, lang: pageLang, tz: timeZone });
   if (origin) q.set("ref", origin);
   return "/api/download?" + q;
 }
 function countTap(from) {
   try {
-    navigator.sendBeacon("/api/v1/click", JSON.stringify({ platform: "mobile", source: from, lang: pageLang, referrer: origin }));
+    navigator.sendBeacon("/api/v1/click", JSON.stringify({ platform: "mobile", source: from, lang: pageLang, referrer: origin, tz: timeZone }));
   } catch { /* la mesure ne doit jamais gêner la page */ }
 }
 

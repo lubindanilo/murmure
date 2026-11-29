@@ -144,9 +144,13 @@ const clientIP = (req) =>
   (req.headers['x-vercel-forwarded-for'] ?? req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? '')
     .split(',')[0].trim() || req.socket.remoteAddress;
 
-function recordDownload(req, platform, { source, lang, referrer } = {}) {
+// Diagnostic : noms des en-têtes de relais reçus au dernier clic (sans leurs valeurs), lisibles dans /stats.json.
+let lastForwarding = null;
+
+function recordDownload(req, platform, { source, lang, referrer, tz } = {}) {
   const ua = req.headers['user-agent'] ?? '';
   if (isBot(ua)) return;
+  lastForwarding = Object.keys(req.headers).filter((h) => /^(x-|forwarded|via|cf-)/.test(h)).sort();
   const now = new Date();
   const day = now.toISOString().slice(0, 10);
   // Provenance : celle que la page a transmise (document.referrer ou utm_source), sinon l'en-tête Referer.
@@ -160,7 +164,9 @@ function recordDownload(req, platform, { source, lang, referrer } = {}) {
   // Notre propre site n'est pas une provenance : c'est un accès direct.
   if (refHost && /(^|\.)(ramage-ai\.com|murmure-ai\.com|vercel\.app)$/.test(refHost)) refHost = null;
   q.insertDownload.run(iso(now), day, platform, clip(source), clip(lang, 5), clip(refHost, 80),
-    clip(req.headers['x-vercel-ip-country'], 2), visitorOf(day, clientIP(req), ua));
+    // Vercel ne transmet pas le pays aux serveurs externes : à défaut, le fuseau horaire du navigateur.
+    clip(req.headers['x-vercel-ip-country'], 2) ?? (/^[A-Za-z_]+\/[A-Za-z_\/-]+$/.test(tz ?? '') ? clip(tz, 40) : null),
+    visitorOf(day, clientIP(req), ua));
 }
 
 // Jours envoyés par l'app : on garde les valeurs les plus hautes reçues (l'app renvoie le total du jour).
@@ -381,6 +387,7 @@ const routes = {
   'GET /download': (req, _body, url) => {
     recordDownload(req, 'mac', {
       source: url.searchParams.get('from'), lang: url.searchParams.get('lang'), referrer: url.searchParams.get('ref'),
+      tz: url.searchParams.get('tz'),
     });
     return { status: 302, body: '', headers: { Location: config.dmgURL } };
   },
@@ -403,7 +410,7 @@ const routes = {
 
   'GET /stats.json': async (req) => {
     if (!config.statsPassword || !authorizedForStats(req)) return { status: 404, body: { error: 'Introuvable.' } };
-    return { status: 200, body: collectStats(db, { isLicenseActive, github: await githubDownloads() }) };
+    return { status: 200, body: { ...collectStats(db, { isLicenseActive, github: await githubDownloads() }), lastForwarding } };
   },
 
   'POST /v1/restore': async (req, body) => {
