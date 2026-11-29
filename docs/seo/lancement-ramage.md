@@ -6,18 +6,19 @@ Textes à relire avant publication. Rien n'est publié ni envoyé sans ton accor
 
 | Canal | État |
 |---|---|
-| Bing Webmaster Tools | Site importé depuis la Search Console, sitemap lu (3 adresses) |
+| Bing Webmaster Tools | Site importé depuis la Search Console, sitemap lu |
+| Version anglaise | 0.9.1 publiée le 29/11 (app en anglais et français), /en, /en/mac-dictation, /en/wispr-flow-alternative en ligne et soumis à Google et IndexNow |
 | Korben (korben@korben.info) | E-mail envoyé depuis lubindanilo2@gmail.com |
 | Transkriptor (customer@transkriptor.com) | E-mail envoyé |
 | LumeVoice (hello@lumevoice.com) | E-mail envoyé |
 | Docstring (support@docstring.fr) | E-mail envoyé |
 | IT-Connect (administrateur@it-connect.fr) | E-mail envoyé |
 | MacGeneration | Formulaire envoyé, sujet « Suggestion d'article » (confirmé par le site) |
-| AlternativeTo | Compte créé (Lubin-Danilo, lubindanilo2@gmail.com). Fiche à soumettre dès la publication de la 0.9.1 (première version en anglais) |
+| AlternativeTo | Fiche soumise le 29/11 (file gratuite, sans revue payante) : https://alternativeto.net/software/ramage/ ; alternatives liées : Wispr Flow, Superwhisper, MacWhisper, VoiceInk, Spokenly. Compte Lubin-Danilo (lubindanilo2@gmail.com) |
 | Product Hunt | Version anglaise prête ; lancement à programmer avec Lubin (une seule chance) |
 | r/macapps | Texte prêt (section 3) ; à publier par Lubin après la 0.9.1 (Reddit bloqué dans le navigateur) |
 
-Relancer les médias sans réponse vers le 6 décembre 2026.
+Relancer les médias sans réponse vers le 6 décembre 2026. Visuels anglais pour les fiches : docs/seo/visuels/.
 Faits utilisés : ceux de la landing (ramage-ai.com) au 29 novembre 2026.
 
 ---
