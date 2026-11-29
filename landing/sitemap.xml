@@ -8,6 +8,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ramage-ai.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ramage-ai.com/en"/>
   </url>
-  <url><loc>https://ramage-ai.com/dictee-vocale-mac</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://ramage-ai.com/alternative-wispr-flow</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://ramage-ai.com/dictee-vocale-mac</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ramage-ai.com/dictee-vocale-mac"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramage-ai.com/en/mac-dictation"/>
+  </url>
+  <url><loc>https://ramage-ai.com/en/mac-dictation</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ramage-ai.com/dictee-vocale-mac"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramage-ai.com/en/mac-dictation"/>
+  </url>
+  <url><loc>https://ramage-ai.com/alternative-wispr-flow</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ramage-ai.com/alternative-wispr-flow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramage-ai.com/en/wispr-flow-alternative"/>
+  </url>
+  <url><loc>https://ramage-ai.com/en/wispr-flow-alternative</loc><lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ramage-ai.com/alternative-wispr-flow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramage-ai.com/en/wispr-flow-alternative"/>
+  </url>
 </urlset>
