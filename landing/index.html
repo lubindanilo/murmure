@@ -26,10 +26,8 @@
 <link rel="icon" href="/favicon-32.png?v=ruban" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon.svg?v=ruban" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=legal1">
+<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=perf1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -420,14 +418,14 @@
   <ol class="steps">
     <li class="step" data-step="0">
       <div class="art art-open" aria-hidden="true">
-        <span class="file"><img src="/icon.png" alt="" width="28" height="28"><span>Ramage.dmg</span></span>
+        <span class="file"><img loading="lazy" src="/icon.png" alt="" width="28" height="28"><span>Ramage.dmg</span></span>
         <i class="ph-fill ph-cursor cursor"></i>
       </div>
       <p><strong>Ouvrez Ramage.dmg</strong><span>Dans vos téléchargements</span></p>
     </li>
     <li class="step" data-step="1">
       <div class="art art-drag" aria-hidden="true">
-        <img class="app" src="/icon.png" alt="" width="24" height="24">
+        <img loading="lazy" class="app" src="/icon.png" alt="" width="24" height="24">
         <i class="ph-fill ph-folder-simple folder"></i>
       </div>
       <p><strong>Glissez-le dans Applications</strong><span>Dans la fenêtre qui s'ouvre</span></p>
@@ -435,7 +433,7 @@
     <li class="step" data-step="2">
       <div class="art art-launch" aria-hidden="true">
         <span class="spot"><i class="ph ph-magnifying-glass"></i><span class="typed">Ramage</span></span>
-        <img class="hit" src="/icon.png" alt="" width="20" height="20">
+        <img loading="lazy" class="hit" src="/icon.png" alt="" width="20" height="20">
       </div>
       <p><strong>Ouvrez Ramage</strong><span><kbd>⌘</kbd><kbd>Espace</kbd>, tapez Ramage, Entrée</span></p>
     </li>
@@ -447,7 +445,7 @@
 <dialog class="sheet" id="install" aria-labelledby="install-title">
   <button class="sheet-close" type="button" data-close aria-label="Fermer"><i class="ph ph-x" aria-hidden="true"></i></button>
   <div class="sheet-phone">
-    <img src="/icon.png" srcset="/icon.png 1x, /icon@2x.png 2x" alt="" width="56" height="56">
+    <img loading="lazy" src="/icon.png" srcset="/icon.png 1x, /icon@2x.png 2x" alt="" width="56" height="56">
     <h2 id="install-title">Ramage s'installe sur Mac</h2>
     <p>Ouvrez cette page sur votre Mac. Envoyez-vous le lien pour ne pas l'oublier.</p>
     <button class="button" type="button" id="share"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>M'envoyer le lien</button>
@@ -455,7 +453,11 @@
   </div>
 </dialog>
 
-<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<!-- Icônes : seulement les graisses utilisées, chargées sans bloquer l'affichage. -->
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css"></noscript>
 <script src="/main.js" defer></script>
 </body>
 </html>

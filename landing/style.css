@@ -1,3 +1,7 @@
+/* Polices servies par le site (OFL), sous-ensemble latin. */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/dmsans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("/fonts/geistmono-latin.woff2") format("woff2"); }
+
 /* Direction « Sillage » : verre dépoli bleuté, encre marine, accent bleu iris. */
 :root {
   color-scheme: light dark;
@@ -341,6 +345,9 @@ kbd {
 @media (prefers-reduced-motion: no-preference) {
   .enter { animation: enter 800ms var(--ease) both; animation-delay: calc(var(--i) * 100ms); }
   @keyframes enter { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
+  /* Titre et texte du hero : visibles dès le premier rendu (LCP), ils glissent seulement. */
+  .hero-copy .enter { animation-name: enter-rise; }
+  @keyframes enter-rise { from { transform: translateY(12px); } }
   .reveal { opacity: 0; transform: translateY(32px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
 }
