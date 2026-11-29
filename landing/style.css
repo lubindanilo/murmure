@@ -180,7 +180,7 @@ img { display: block; }
 .lights i:nth-child(3) { background: #28c840; }
 .win-title { margin-left: 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: #5b6478; }
 .win-body { padding: 12px 24px 40px; min-height: 196px; }
-.win-meta { text-align: center; font-size: 10px; line-height: 16px; color: #8a93a6; margin-bottom: 16px; }
+.win-meta { text-align: center; font-size: 10px; line-height: 16px; color: #697287; margin-bottom: 16px; }
 .win-h { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
 .win-text { font-size: 14px; line-height: 20px; }
 #typed { border-radius: 3px; transition: background-color 1400ms var(--ease-ui); }
@@ -340,6 +340,34 @@ kbd {
 .page h2 { font-size: 20px; line-height: 28px; font-weight: 500; margin: 40px 0 8px; }
 .page p, .page li { color: var(--muted); }
 .page p + p { margin-top: 12px; }
+
+/* Guides : lecture longue, façon pages d'aide */
+.page .lede { font-size: 19px; line-height: 30px; color: var(--fg); }
+.page a { color: var(--voice); }
+.page strong { color: var(--fg); font-weight: 500; }
+.page ol, .page ul { margin-top: 12px; padding-left: 22px; }
+.page li + li { margin-top: 8px; }
+.page li::marker { color: var(--faint); }
+.page .table-wrap { margin-top: 16px; overflow-x: auto; }
+.page table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.page th, .page td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+.page thead th { color: var(--fg); font-weight: 500; }
+.page tbody th { color: var(--muted); font-weight: 400; width: 30%; }
+.page td { color: var(--fg); }
+.page .note { margin-top: 12px; font-size: 13px; line-height: 20px; color: var(--faint); }
+.page .try { margin-top: 56px; padding: 32px; border-radius: 16px; background: var(--card); }
+.page .try h2 { margin-top: 0; }
+.page .try .button { margin-top: 20px; color: var(--on-voice); }
+.page .faq { max-width: none; padding: 0; }
+.page .faq h2 { text-align: left; margin-bottom: 8px; }
+.page .sources { margin-top: 56px; font-size: 13px; line-height: 20px; color: var(--faint); }
+.page .sources a { color: inherit; }
+.footer .guides a { white-space: nowrap; }
+@media (max-width: 640px) {
+  .page { padding: 64px 16px; }
+  .page h1 { font-size: 36px; }
+  .page .try { padding: 24px; }
+}
 
 /* Apparitions */
 @media (prefers-reduced-motion: no-preference) {

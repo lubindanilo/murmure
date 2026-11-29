@@ -13,6 +13,8 @@
 ## Pages
 
 - [Accueil](https://ramage-ai.com/) : présentation, questions fréquentes et installation
+- [Dictée vocale sur Mac](https://ramage-ai.com/dictee-vocale-mac) : activer la dictée de macOS, raccourci, ponctuation, hors ligne, dépannage, et ce que Ramage ajoute
+- [Alternative à Wispr Flow](https://ramage-ai.com/alternative-wispr-flow) : comparatif Ramage et Wispr Flow (transcription locale ou cloud, hors ligne, prix, appareils)
 - [Conditions](https://ramage-ai.com/#conditions) : essai, licence, paiement
 - [Confidentialité](https://ramage-ai.com/#confidentialite) : ce qui reste sur le Mac et ce qui est envoyé
 - [Remboursement](https://ramage-ai.com/#remboursement) : premier paiement remboursé sur demande sous 14 jours
