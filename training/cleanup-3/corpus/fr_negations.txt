@@ -1,0 +1,150 @@
+Ouais, mais non modifiable après envoi, c'est ça le souci.
+Non, c'est bon, laisse comme ça.
+Non, ça marche pas, le bouton reste gris.
+Bon, pour la présentation de jeudi, je veux qu'on reste simple. Pas de graphiques compliqués, pas de jargon, juste trois chiffres qui parlent à tout le monde. Mets en avant les clients non satisfaits, parce que c'est là qu'on peut progresser, et garde les bonnes nouvelles pour la fin. Envoie-moi le plan avant midi, je le relirai dans le train.
+Range les avoirs non remboursables dans un dossier à part.
+Moi non plus, je n'ai pas reçu le lien.
+Je sais pas si c'est voulu ou non, mais ça me gêne.
+Je viens d'avoir le comptable au téléphone, et il y a un problème avec les notes de frais. Cinq justificatifs sont non lisibles, scannés trop vite, avec le ticket coupé en deux. Il refuse de les valider tels quels. Peux-tu les reprendre en photo, bien à plat, et me les renvoyer avant lundi 3 novembre ?
+On s'en fout du PDF, ce qu'on veut c'est le lien Figma.
+Ce n'est pas pour les clients, c'est pour l'équipe.
+C'est pas le prix qui bloque, c'est le délai de livraison.
+Alors je réfléchis à voix haute, mais je crois qu'on se trompe de cible. On vend pas à des directeurs, on vend à ceux qui font le travail tous les jours. Le directeur signe, mais c'est l'équipe qui décide vraiment. Donc le message du site doit parler de leur quotidien, pas du retour sur investissement.
+Je veux pas un tableau, je veux une liste.
+On ne se voit ni lundi ni mardi, je suis chez le client.
+Dis-lui que le devis est non contractuel, juste une estimation.
+Pour la nouvelle équipe, je veux un onboarding qui tienne sur une page. Qui contacter, où sont les fichiers, ce qui est non négociable côté qualité, et le premier projet à prendre. Pas de manuel de 40 pages que personne lit. Tu me fais un premier jet, et on le teste avec Manon la semaine prochaine.
+Ça, c'est un lot non conforme, on le renvoie au fournisseur.
+Que ce soit validé ou non, je veux le voir avant midi.
+Le champ reste non renseigné, donc le formulaire passe quand même.
+Ce que j'attends du stagiaire, c'est pas qu'il sache tout, c'est qu'il pose des questions. S'il bloque plus d'une heure, il vient me voir, et s'il a une idée, il la propose sans attendre qu'on lui demande. Les tâches non prioritaires, il peut les faire seul. Pour le reste, on valide ensemble avant d'envoyer au client.
+Les mails non lus de la semaine dernière, tu me les résumes en cinq lignes ?
+Ce créneau est non disponible, propose-lui plutôt jeudi à 14h.
+Un ticket non bloquant, on le met dans le prochain sprint.
+Dis-moi franchement, tu penses qu'on devrait garder l'abonnement ? Il coûte 79 € par mois, on s'en sert une fois par semaine, et la moitié des fonctions sont non utilisées. Ce n'est pas une question d'argent, c'est une question de principe, on paie pour des choses dont on a pas besoin. Je serais tenté de résilier.
+Pas ça non plus, c'est encore pire que la version d'avant.
+Non, je veux pas qu'on passe par Zapier, c'est trop lent.
+Tu as des commits non poussés sur la branche de Julien.
+J'ai regardé les retours des utilisateurs, et c'est assez clair. Les gens se plaignent pas du prix, ils se plaignent du support. Ils attendent trois jours pour une réponse, et quand elle arrive, elle est non adaptée à leur question. On ne manque pas de fonctionnalités, on manque d'une vraie personne qui répond vite.
+L'app est non signée, du coup macOS râle à l'ouverture.
+Non seulement le prix a augmenté, mais en plus le service est moins bon.
+Sinon, je peux faire la démo demain à 10h, ça marche pour toi ?
+Écoute, pour les vacances, on a deux options. Soit on part en Bretagne la première semaine d'août, soit on va chez tes parents. Ce n'est pas le budget qui m'embête, c'est le trajet. Avec les enfants, six heures de route, non merci. Je préférerais qu'on prenne le train, même si les billets sont non échangeables.
+Pas pour les vendeurs, pour les acheteurs, c'est eux qui reçoivent le mail.
+Alors Claude, sur la page de facturation, je veux que les factures non payées apparaissent en rouge tout en haut, et les payées en gris tout en bas. Pour les factures non émises, tu mets une petite icône, pas un badge. Je veux pas un nouveau filtre, je veux juste un tri par défaut. Montre-moi d'abord une capture avant de coder quoi que ce soit.
+Écoute, pour le dossier de Manon, il y a trois pièces non conformes, la pièce d'identité, le justificatif de domicile et l'avis d'imposition. Je lui ai écrit hier, elle a pas répondu. Si elle revient pas vers nous avant vendredi, on suspend le dossier, et on lui explique que c'est pas de notre faute mais de celle du notaire.
+Dans le cahier des charges, il faut que tu précises que la plateforme doit rester utilisable hors connexion. Ce n'est pas une option, c'est une condition. Les équipes sur le terrain n'ont pas toujours du réseau, et un outil non disponible dans un entrepôt, ça sert à rien. Je veux ça écrit noir sur blanc.
+Je viens de tester le parcours d'inscription sur mon iPhone, et c'est pas terrible. Le champ téléphone est non obligatoire, mais le bouton reste gris tant qu'il est vide, donc on peut pas continuer. C'est pas un problème de design, c'est un bug. Tu peux regarder ça en priorité, avant les histoires de couleurs ?
+Non, je pense pas qu'on doive relancer Camille maintenant. Elle a dit qu'elle reviendrait vers nous après les vacances, et si on lui écrit trop tôt, on va la braquer. On attend le 15 janvier, et si elle a toujours rien dit, là je l'appelle moi-même, ça sera plus naturel qu'un énième mail.
+Moi non plus, je comprends pas pourquoi le client a refusé, le devis était clair et le prix correct. Je pense que c'est pas une question d'argent, c'est une question de confiance. Il connaît pas encore l'équipe, et il a eu peur de confier un projet à 25 000 € à des gens qu'il a vus deux fois.
+Il faut qu'on parle du dossier Delaunay. Ils ont signé le devis, mais ils n'ont pas envoyé l'acompte, donc techniquement le projet est non démarré. Ce n'est pas à nous de les relancer cinq fois. Écris-leur un dernier mail, clair, en disant qu'on bloque le planning tant que le paiement n'est pas arrivé.
+Pour la réunion de demain, prépare-moi juste un résumé des points non traités depuis le dernier comité. Pas besoin de slides, pas besoin de tableau, une page suffit. Je veux voir ce qui traîne depuis trois semaines et qui devrait déjà être réglé. Si tu veux, tu le classes par personne, comme ça chacun voit ce qui le concerne.
+Le fournisseur nous a envoyé une version non officielle du contrat, sans signature, sans tampon, avec des clauses qui ont pas été validées par notre juriste. Je veux pas qu'on la signe, je veux qu'on demande l'original. Écris-lui un mail poli mais ferme, et mets Hugo en copie.
+Je veux que tu refasses la liste des clients non facturés ce mois-ci. Pas ceux qui ont pas payé, ceux à qui on n'a même pas encore envoyé de facture. Il y en a une douzaine d'après moi, et je suis sûr qu'on en oublie. Mets-les dans un tableau avec le montant estimé à côté de chaque nom.
+Cet après-midi, j'ai vu le prototype, et il y a deux choses à corriger. D'abord, le menu du haut est non cliquable sur mobile, on peut pas ouvrir la navigation. Ensuite, le texte est trop petit sur l'écran de connexion. Le reste me va très bien, c'est propre, on dirait vraiment un produit fini.
+On a un souci avec les notifications. Les messages non lus ne s'affichent plus dans la pastille rouge, mais seulement dans la liste. C'est pas ce qu'on avait décidé. Je veux que le compteur remonte tout de suite, et pas au rechargement de la page. Regarde si c'est un problème de cache ou de socket.
+Dis à Inès que non, on ne peut pas décaler la livraison, mais qu'on peut livrer en deux fois. Une première partie lundi avec les écrans les plus importants, et le reste en fin de semaine. Elle a pas besoin de tout d'un coup, elle a surtout besoin de pouvoir montrer quelque chose à son patron.
+Franchement, j'ai pas envie d'une grosse refonte, j'ai envie d'un petit correctif qui marche. Ce qui compte, c'est pas que le code soit propre, c'est que le client puisse payer ce soir. Après, on nettoiera calmement la semaine prochaine, et là tu auras tout le temps de tout reprendre depuis zéro si tu veux.
+Je voudrais comprendre pourquoi on a perdu l'appel d'offres. Ce n'est pas la qualité de notre dossier, je l'ai relu et il est bon. Ce n'est pas non plus le prix, on était dans la moyenne. Je pense que c'est la référence client qui manquait, et ça, on peut le corriger pour le prochain.
+Pour le déménagement, on a gardé les cartons non ouverts dans la chambre du fond, ceux avec les livres et les vieux câbles. Les autres sont déjà dans le salon. Si tu passes samedi, tu peux en prendre trois ou quatre dans ta voiture, ça nous ferait gagner une heure de rangement.
+Tu peux me préparer un message pour les participants non inscrits à l'atelier ? Ils ont reçu l'invitation mais ils ont jamais confirmé. Je veux rester sympa, sans les harceler. Dis-leur simplement qu'il reste cinq places, que c'est gratuit, et qu'ils ont jusqu'à mercredi soir pour répondre.
+Non, le problème vient pas du serveur. J'ai vérifié, il répond en 200 millisecondes, donc c'est pas ça. Le problème, c'est que l'application attend la fin de la requête avant d'afficher quoi que ce soit. Il faut afficher le squelette tout de suite et charger les données ensuite, comme sur Linear.
+Tu peux ouvrir le fichier de Sarah et me dire quelles lignes sont non validées ? Je crois qu'il y en a une vingtaine, surtout dans la partie logistique. Mets-les en jaune, pas en rouge, parce que c'est pas grave, c'est juste en attente. Et envoie-moi le total des montants concernés, que je prévienne la direction.
+Les heures non facturées sur le projet de Léa, il y en a 35 d'après le suivi, mais je crois que certaines sont des réunions internes. Je voudrais qu'on trie ce qui est vraiment refacturable de ce qui est notre travail. Sinon, on va se retrouver à envoyer une facture que le client va contester ligne par ligne.
+Hier soir, j'ai regardé le plan de la nouvelle salle, et je suis pas convaincu. Ce n'est pas la taille le problème, c'est l'emplacement des sorties. Avec une seule porte non prioritaire côté cour, en cas d'évacuation, on perd trop de temps. Je veux qu'on demande un deuxième avis avant de signer.
+Mets la facture de la plomberie, qui est non réglée, dans le dossier de Louis.
+Hier soir, on a fini la première version du site, et franchement, je suis content. Ce n'est pas parfait, mais ça tient la route. La seule chose qui m'embête, c'est que les formulaires non testés sur Safari risquent de poser problème. Peux-tu demander à Yanis de faire un tour dessus demain matin ?
+Mets les commandes non expédiées dans l'onglet du mardi.
+Envoie à Karim la liste des clients non relancés, avant vendredi.
+Rendez-vous à 15h30 avec Inès pour passer en revue les devis non signés.
+Je ne veux pas qu'on parle de réduction dans le mail, je veux qu'on parle de valeur. Ce qu'on offre, c'est du temps gagné, pas de l'argent économisé. Et surtout, on ne promet rien de non vérifié, aucun chiffre qu'on ne peut pas prouver. Si tu as un doute, tu me demandes avant d'écrire.
+Le virement de 1 200 € est parti, mais le colis reste non réceptionné.
+Prends les tickets non assignés et mets-les à Thomas, ça lui fera du travail pour lundi.
+Pour l'événement du 12 mars, je veux les inscrits non confirmés dans un onglet à part.
+Le problème avec les rapports, c'est qu'ils sont non exploitables en l'état. Le fichier est trop lourd, les colonnes sont mal nommées, et personne sait vraiment ce que chaque chiffre représente. Je voudrais une version nettoyée, avec dix colonnes maximum et une légende en haut. Pas plus, sinon on va encore se perdre.
+Je les rappelle demain matin, ceux qui ont un abonnement non résilié depuis janvier.
+Ma réservation pour deux personnes à 20h est non remboursable, donc on y va quoi qu'il arrive.
+Archive les mails non lus de Sarah avant midi, ils sont tous liés à l'ancien projet.
+Quand je dis que je veux un truc simple, je veux pas dire un truc moche. Ce que j'attends, c'est une interface où on comprend tout en cinq secondes. Pas besoin d'animations, pas besoin d'effets. Les éléments non essentiels, tu les enlèves, et tu gardes uniquement ce qui sert à valider la commande.
+Il faut absolument que le tarif de 49 € reste non modifiable pour les anciens clients.
+La salle est réservée mardi, mais la caution de 300 € est non restituable en cas d'annulation.
+Dis à Nathan que la réunion est à 11h, et que le point sur les budgets non validés vient en premier.
+Franchement, je suis pas sûr qu'on doive embaucher maintenant. Non pas que le budget soit un problème, mais le poste est mal défini. On cherche un développeur, un chef de projet ou un peu des deux ? Tant que c'est non tranché, toute offre qu'on publie va attirer les mauvais profils.
+Mets le lot non conforme dans la zone rouge, et préviens Mehdi avant le départ du camion.
+Le paiement de 850 € est en attente, donc la mission reste non facturée jusqu'à vendredi.
+Je veux que la commande 4521 passe en non prioritaire, et que celle de Chloé soit traitée avant.
+Pour la réunion avec le fournisseur, prépare trois questions. Une sur les délais, une sur les pièces non conformes du dernier envoi, et une sur les prix pour l'an prochain. Ce n'est pas un rendez-vous pour se plaindre, c'est un rendez-vous pour trouver une solution. Reste calme, et prends des notes.
+J'ai laissé le colis non ouvert sur ton bureau, c'est celui de Zoé, il est arrivé jeudi.
+Il m'a dit non au téléphone, mais je pense qu'il a juste besoin d'un peu de temps.
+Tu peux me dire oui ou non avant ce soir, que je prévienne le traiteur ?
+Je suis allé voir l'appartement hier à 18h, et il est pas mal. Il est lumineux, il est calme, il est proche du métro. Le seul défaut, c'est que la cuisine est non équipée, même pas un frigo. Du coup, il faut compter 1 500 € de plus pour s'installer. À toi de me dire si ça passe.
+La demande est non recevable tant que le dossier reste non signé.
+Je ne te demande ni un devis ni un planning, juste un ordre de grandeur.
+Non, je veux pas de la version en pièce jointe, envoie-moi directement le lien.
+Dans Notion, je veux deux espaces séparés. Un pour les projets en cours, un pour les projets terminés, et rien au milieu. Les pages non rattachées à un projet, tu les ranges dans un espace archives. Ce n'est pas pour les supprimer, c'est pour que personne les retrouve par erreur dans les recherches.
+Non, c'est pas le bon fichier, celui-là est de l'année dernière.
+Non, laisse tomber, je vais le faire moi-même ce soir.
+Ce que je veux, c'est pas une alerte par mail, c'est une notification dans l'app.
+Écris un message à Chloé pour lui dire que sa demande est non éligible cette année, mais qu'on peut la repasser en mars. Reste gentil, elle est déjà stressée. Dis-lui que ce n'est pas lié à son travail, c'est juste une règle de budget, et que je serai content de la soutenir au prochain tour.
+On a besoin d'une version courte, pas d'une version complète, c'est pour LinkedIn.
+Le souci, c'est pas la vitesse du site, c'est le fait qu'on comprend pas quoi cliquer.
+Je cherche pas un développeur, je cherche quelqu'un qui sait cadrer un projet.
+J'ai relu ton texte, et il y a un truc qui me chiffonne. Ce n'est pas le fond, le fond est bien. C'est la forme, tu fais des phrases trop longues, et des paragraphes non aérés. Coupe en deux chaque phrase de plus de vingt mots, et mets un saut de ligne tous les trois ou quatre paragraphes.
+C'est pas Marie qui a oublié, c'est Axel qui a jamais reçu le message.
+Ni Yanis ni Emma ne sont disponibles jeudi, donc on décale la réunion à la semaine d'après.
+Ce n'est pas un bug, c'est le comportement voulu, et on va juste mieux l'expliquer.
+Pour le test de ce soir, il y a deux cas à vérifier. Le premier, c'est quand le client est connecté, le deuxième quand il l'est pas. Dans les deux cas, le panier doit rester, mais pas la réduction. Si tu vois une version non sauvegardée du panier après la déconnexion, c'est un bug, tu me le notes.
+Mibba, c'est pas pour remplacer l'avocat, c'est pour lui faire gagner du temps sur les recherches.
+On ne vend pas un outil, on vend un résultat, et c'est ça qu'il faut montrer sur la page.
+Je suis pas contre le changement, je suis contre le fait de le faire sans prévenir personne.
+J'ai vérifié le contrat de location, et la clause sur les travaux est étrange. Elle dit que les modifications non autorisées sont à la charge du locataire, mais elle ne dit pas qui autorise. Pour moi, c'est un vrai flou. Je veux qu'on pose la question à l'agence avant de signer, par écrit, pas au téléphone.
+Non seulement l'export marche pas, mais il efface aussi la sélection de départ.
+Non seulement c'est cher, mais en plus c'est non remboursable.
+Sinon, tu peux aussi le faire à la main, mais ça va prendre trois heures.
+Écoute, je sais que tu veux avancer, mais on peut pas lancer la campagne maintenant. Ce n'est pas que le message soit mauvais, c'est que la page d'atterrissage n'est pas prête. Si on envoie 5 000 personnes sur une page non terminée, on gaspille le budget. On attend lundi, et on lance proprement.
+Elle ne vient pas samedi, et lui non plus, donc on est que quatre.
+Je veux pas de pub dans l'app, et pas de popup non plus.
+Ce n'est pas faux, mais ce n'est pas non plus ce que je voulais dire.
+On a reçu 12 réclamations cette semaine, dont trois sont non justifiées d'après moi, mais il faut quand même répondre à toutes. Je voudrais un modèle de réponse poli, qui reconnaît le problème sans s'excuser pour des choses qu'on a pas faites. Tu me proposes deux versions, une courte et une un peu plus chaleureuse.
+Le premier lien marche pas, et le deuxième non plus, regarde ce qui se passe côté Vercel.
+Pour les clients non inscrits à la newsletter, tu m'extrais la liste depuis HubSpot et tu me l'envoies avant ce soir. Je veux surtout ceux qui ont acheté au moins deux fois, parce que ce sont eux qu'on veut convertir. Pour les autres, on verra plus tard, c'est pas la priorité.
+Je suis en train de revoir le contrat du freelance, et il y a un truc qui me gêne. La clause de non concurrence dure deux ans, ce qui est énorme, et surtout elle est non limitée géographiquement. Franchement, je la signerais pas. Je vais lui proposer six mois, et uniquement sur la France.
+Hier, on a eu le retour du client sur la maquette, et honnêtement, c'est pas ce que j'attendais. Il ne veut pas plus de couleurs, il veut moins de texte. Il ne veut pas un autre logo, il veut le même, mais plus gros. Je te transfère son mail, regarde les captures qu'il a annotées.
+Alors pour le planning, c'est un peu serré. Ce n'est pas le développement qui est long, c'est la validation côté client, qui prend toujours une semaine entière. Si on veut livrer le 20, il faut qu'ils valident avant le 10. Je vais leur écrire pour fixer une date ferme, et si c'est non négociable de leur côté, on le dit tout de suite.
+Il y a une erreur sur la facture de novembre, le montant affiché est de 1 800 € alors que le devis disait 1 500 €. Je pense pas que ce soit une erreur de saisie, je pense que le module a ajouté une option non demandée. Tu peux vérifier dans Pennylane et corriger avant que le client la reçoive ?
+Pendant la visite, la propriétaire m'a dit que le loyer était non négociable, mais que les charges pouvaient être revues. C'est pas idéal, mais c'est mieux que rien. Je lui ai dit qu'on réfléchissait et qu'on la rappelait lundi. Qu'est-ce que t'en penses, on fonce ou on cherche encore ?
+Pour le chantier, il reste des travaux non terminés dans la cuisine, la hotte et le plan de travail, et la salle de bain attend toujours son carrelage. Ce n'est pas qu'ils ont arrêté, c'est qu'ils attendent la livraison. Je veux une date précise de leur part, pas encore un vague bientôt.
+Dans la table des tâches, je voudrais qu'on ajoute une colonne pour les éléments non assignés. Pas un filtre, pas une vue, une vraie colonne, visible directement. Comme ça, quand on ouvre le tableau, on voit tout de suite ce qui traîne sans responsable, et on évite de passer dix minutes à chercher.
+Tu sais quoi, je pense qu'on devrait pas chercher une solution parfaite. Ce n'est pas la meilleure qui compte, c'est celle qu'on peut lancer lundi. Si on attend d'avoir un outil non limité en fonctionnalités, on va y passer trois mois et personne ne s'en servira. Commençons petit, on verra après.
+Merci pour ton retour, mais je suis pas d'accord sur un point. Ce n'est pas le design qui fait fuir les gens, c'est le temps de chargement. J'ai regardé les stats, 40 % des visiteurs partent avant que la page s'affiche. Je veux qu'on règle ça d'abord, et qu'on rediscute des couleurs ensuite.
+Je voudrais que tu écrives un mail à l'école pour les frais non remboursés. Mon fils a annulé le stage en septembre, et ils ont gardé 250 € sans explication. Reste poli, mais ferme. Dis que sans réponse sous dix jours, on saisit la médiatrice. Et mets le numéro de dossier en objet.
+Le bilan de la semaine : trois clients signés, deux devis non signés, et un contrat qui traîne depuis un mois chez le juridique. Rien de dramatique, mais on a pris du retard sur la proposition de Thomas. Je veux la relancer lundi matin, avec un rappel clair de ce qu'on peut faire d'ici fin janvier.
+Dans le brief, je veux qu'on précise bien que les images non libres de droits sont à exclure. C'est arrivé deux fois cette année, et à chaque fois on a perdu une journée pour tout remplacer. Ce n'est pas un détail, c'est un vrai risque, donc on l'écrit en haut du document, en gras.
+Dans le dossier de Julien, mets les photos non retouchées dans un dossier à part, et garde les retouchées pour jeudi.
+Écris un mail à Mehdi sur les virements non reçus, et décale la relance à lundi, pas à vendredi.
+Appelle Zoé pour le devis non validé, et prends rendez-vous à 14h plutôt qu'à 9h.
+Je voudrais le rapport sur les comptes non rapprochés dans Qonto, avec le total à 12 000 €.
+Planifie la relance des factures non payées à 10h30, et envoie-moi une copie de chaque message.
+Mets les prospects non qualifiés dans une liste à part, pas dans celle de Camille.
+Note que le fichier non chiffré est sur le serveur de Hugo, pas sur celui d'Arthur.
+Sur la page tarifs, mets le plan à 29 € en premier, et dis bien que l'essai gratuit est non engageant.
+Corrige le formulaire pour que les champs non valides passent en rouge, comme sur Stripe, mais en plus discret.
+Je veux deux colonnes, les tâches faites à gauche, les non faites à droite, et rien d'autre.
+Pour la photo de Léa, garde la version non recadrée, celle avec le fond bleu.
+Non, il est pas là, il revient mardi et il m'a dit de rien signer.
+No, leave it, I'll fix it tonight.
+The contract is non-binding, so we can walk away any time.
+It's not the price, it's the delay that's killing the deal.
+Keep the non-blocking issues for the next sprint, and fix the crash first.
+I don't want a dashboard, I want a simple list.
+Neither Monday nor Tuesday works for me, I'm with the client.
+Not only is it late, but it's also non-refundable, which is ridiculous.
+Is the invoice paid or unpaid? I can't tell from the screenshot.
+Honestly, no, I don't think we should send the unsigned version to Karim.
+Mark the non-urgent tickets as low priority, and put the unassigned ones in Thomas's column.
+We don't need an email alert, we need an in-app notification, and the unread counter has to update instantly.
+It's not a bug, it's expected, but we should explain it better. Whether it's intended or not, users are confused, and I'd rather change the wording than the behavior.
+Tell Inès that no, we can't move the deadline, but we can ship in two parts. The first half goes out on Monday with the most important screens, and the rest comes at the end of the week. She doesn't need everything at once, she needs something to show her boss.
+I reviewed the freelancer's contract, and the non-compete clause bothers me. Two years is huge, and it isn't limited to one country. I wouldn't sign it as is. Let's propose six months, France only, and see how he reacts before we push anything further.
+Please list all the unbilled hours on the Mibba project. Not the ones that weren't paid, the ones we never invoiced at all. There should be about 35 of them, and I'm sure some are internal meetings that we can't charge back to the client.
+Meet me at 3 pm, and bring the unsigned quotes, not the signed ones.

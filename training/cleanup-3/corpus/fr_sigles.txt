@@ -1,0 +1,150 @@
+Le BE a validé les plans hier soir, on peut lancer la commande des menuiseries.
+On attend le retour du BE avant de signer quoi que ce soit.
+Tu peux mettre à jour le DU avant la visite de l'inspecteur du travail ?
+Le DU date de 2022, il faut le refaire en entier.
+Envoie-moi le PV.
+C'est le BE.
+Le CA du trimestre est en hausse de 8 %, mais la marge baisse.
+On parle du CA de mars, pas de celui de février.
+La mise à jour du SI est prévue samedi à 6h.
+Il a un DU de droit de la santé, ça pourrait nous servir pour le poste.
+Le marquage CE est obligatoire sur ce modèle, vérifie la fiche produit.
+Le CE se réunit jeudi à 14h, prépare le point sur les horaires.
+Relis l'AO avant qu'on le dépose, il manque peut-être une pièce.
+L'OS est arrivé ce matin, les travaux démarrent le 12 janvier.
+Le DO a été souscrit, tu as l'attestation dans le dossier.
+Le MOA a refusé l'avenant, donc on reste sur le devis initial.
+Le MOE nous a demandé trois jours de plus pour le lot plomberie.
+Pour la RE2020, le BE refait le calcul thermique cette semaine.
+La DA du site est trop chargée, on simplifie tout.
+Le PO a changé la priorité du ticket, regarde sur Linear.
+Colle l'URL dans le message et envoie-le à Karim.
+Ajoute la clé API dans les variables d'environnement sur Vercel.
+Le CRM et l'ERP ne se parlent toujours pas, c'est ça le vrai problème.
+Le VPS est plein, je supprime les vieux logs ce soir.
+La PR est prête, tu peux la relire quand tu veux.
+La CI est rouge depuis ce matin, regarde le test sur les paiements.
+Les KPI du mois sont dans Notion, j'ai mis le SEO à part.
+Je t'envoie le PDF des CGV tout à l'heure.
+La TVA à 20 % est déjà incluse dans le prix affiché.
+Il faut vérifier le SIRET et l'IBAN avant de valider le fournisseur.
+Le DPE est en cours, le diagnostiqueur passe mardi.
+Le PLU interdit la surélévation dans cette zone.
+Il me faut un KBIS de moins de trois mois pour le dossier de la banque.
+La SCI a acheté l'appartement en 2019, avant le divorce.
+Le SSO ne marche plus depuis le changement de DNS.
+Le LLM invente des champs dans la requête SQL, corrige le prompt.
+Notre offre SaaS vise surtout le B2B, pas les particuliers.
+Le CTO veut une revue de l'UX avant de toucher à l'UI.
+On est une PME de 25 personnes, le RGPD nous concerne aussi.
+Au CA, on a validé le budget de 120 000 €.
+Quelle est la version du DU qu'on a envoyée à l'assurance ?
+Je voudrais le DU de l'an dernier et le DU de cette année, côte à côte.
+Il faut faire signer le PV de réception par le MOA avant vendredi.
+Le BE n'a pas répondu, relance-le demain matin.
+Dis à Inès que le DU est dans le dossier partagé sur Google Drive.
+C'est le CA de Mehdi qui a plombé la moyenne, pas le nôtre.
+Je pense que le DU est incomplet, il manque tout le risque chimique.
+Le SI de la mairie est vieux, du coup l'API ne répond pas.
+Ça dépend du BE, pas de nous.
+Tu as le PV de la dernière AG ?
+Le retour du MOE sur le planning, c'est pour quand ?
+On a perdu l'AO de Lyon, mais le CA reste correct.
+Le RH veut le DU à jour avant l'audit de mars.
+Je dois envoyer le KBIS et le RIB à la comptable.
+Ajoute le SEO dans les KPI du CRM.
+Tu peux me dire si le CE valide la prime de fin d'année ?
+Le DA a refait le logo en trois versions, je te les envoie.
+Au retour du BE, on fait la synthèse pour le MOA.
+Fais-moi un résumé du PV en cinq lignes.
+Je veux le CA par client, pas le CA global.
+On passe par le CRM de Zoé, l'ERP viendra plus tard.
+Le DU doit être revu à chaque changement d'organisation, c'est la loi.
+Le PO dit que l'UX du formulaire est confuse, on le refait.
+Je t'ai transféré l'OS par mail, regarde la date de démarrage.
+Le SI ne reconnaît pas le SIRET, c'est bizarre.
+Quand le BE aura fini la note de calcul, on envoie tout au MOA.
+Le DPE est classé D, il faut corriger avant la mise en vente.
+Vérifie dans le PLU si on peut construire un garage.
+La SCI doit déposer ses comptes avant le 30 juin.
+Le DO couvre combien de temps déjà ? Dix ans ?
+Le CTO a validé la migration du VPS pour lundi.
+Le LLM répond bien, mais l'URL de la source est fausse.
+On a un souci de DNS sur le domaine du client, je regarde.
+Le CA de Camille a doublé, elle va signer deux gros comptes en B2B.
+Le DU actuel est trop vague, on l'écrit par poste de travail.
+J'ai besoin des CGV et de la politique RGPD en PDF.
+La PME de Nathan cherche un ERP simple, pas un truc énorme.
+C'est quoi la date de l'OS ?
+Le MOE a demandé le PV de chantier de la semaine dernière.
+Je m'occupe du SI, toi tu t'occupes du CA.
+Alors, pour la réunion de demain, je voudrais que tu prépares le point sur le DU. Il date de 2021, il n'a jamais été mis à jour après le déménagement, et l'inspecteur peut le demander à tout moment. Fais la liste des postes de travail, des risques par poste, et propose-moi un plan d'action chiffré. Je le présente à Thomas à 9h30.
+Bon, le BE a rendu ses plans pour le lot structure, mais il manque le calcul de la dalle du premier étage. Du coup on peut pas lancer la commande de béton. Appelle le BE aujourd'hui, demande-leur une date ferme, et préviens le MOE qu'on risque de perdre une semaine. Si ça dérape encore, on en parle avec le MOA vendredi.
+Je suis en train de relire le CA du trimestre et il y a un truc qui cloche. Le CA de février a été compté deux fois dans le tableau, je crois, une fois dans le CRM et une fois dans l'ERP. Peux-tu vérifier les deux exports, comparer les montants ligne par ligne et me dire d'où vient l'écart de 42 000 € ? C'est urgent, le conseil d'administration est lundi.
+Alors voilà, on a un nouveau client dans le BTP, il veut un outil pour suivre ses chantiers. En gros, il veut les PV, les OS et les avenants au même endroit, avec un accès pour le MOA et le MOE. Je pense qu'on peut faire ça avec Airtable et une petite API. Je veux que tu me chiffres une première version, sans les relances automatiques.
+La mise à jour du SI est reportée, parce que le prestataire n'a pas fini la migration du VPS. Du coup, on garde l'ancien CRM jusqu'à fin janvier. Préviens l'équipe commerciale que rien ne change pour eux cette semaine, et dis à Julien de sauvegarder le CRM en entier avant vendredi. On ne prend aucun risque sur les données clients.
+Écoute, je suis en train de regarder le dossier de Sarah pour son DU de droit des affaires. Elle a validé ses deux premiers semestres, mais il lui manque l'attestation de stage. Est-ce que tu peux demander à l'université de nous renvoyer le document ? Sans ça, on ne peut pas finaliser son contrat, et la RH attend ça depuis deux semaines.
+Pour le site de la boulangerie, je voudrais revoir la DA complètement. Le logo est bien, mais les couleurs sont tristes et la typo est trop fine sur mobile. Fais-moi trois pistes, avec les mêmes contenus, pour que je puisse comparer. Et regarde si l'UX du bouton commander est assez claire, parce que le CA en ligne est très bas depuis janvier.
+Il faut que je dépose l'AO de la commune avant jeudi midi. Le dossier est presque prêt, mais il manque le KBIS, l'attestation d'assurance et le DU de l'entreprise. Peux-tu me les récupérer et les mettre dans un dossier partagé ? Et rappelle-moi de vérifier le SIRET sur tous les documents, parce que la dernière fois, on s'est trompé d'un chiffre.
+Je viens d'avoir le MOA au téléphone, il est pas content. Il dit que le PV de réception n'a jamais été signé et que le DO n'a pas été déclaré à temps. Moi je pense qu'on a tout envoyé dans les délais. Cherche-moi les mails avec les dates, regarde si l'OS mentionne bien le démarrage au 3 mars, et prépare une réponse claire.
+Cursor, je voudrais que tu ajoutes un champ SIRET dans le formulaire d'inscription, avec une vérification de format sur 14 chiffres. Si le SIRET est invalide, tu affiches un message d'erreur sous le champ. Ensuite, tu enregistres la valeur dans la base, et tu l'envoies aussi au CRM via l'API. Fais une PR séparée, et vérifie que la CI passe avant de me la montrer.
+Ce matin, le CTO m'a demandé pourquoi le LLM coûtait aussi cher. J'ai regardé : on envoie tout l'historique à chaque requête, même quand l'URL de la page n'a pas changé. Je pense qu'on peut diviser la facture par trois avec du cache. Peux-tu me faire un petit comparatif de coûts, avant et après, avec les chiffres de novembre ?
+Je voudrais que tu m'écrives un mail pour le comité d'entreprise. Le CE doit être informé de la mise à jour du DU, parce qu'on a changé l'organisation de l'atelier. Reste simple, sans jargon, dis que la réunion est le 14 décembre à 10h, et demande-leur d'envoyer leurs questions avant. Mets Marie en copie, elle gère la RH.
+Le client de Lyon veut savoir pourquoi le CA a baissé de 15 % en octobre. Franchement, c'est surtout le retard du BE sur le dernier chantier, qui a décalé la facturation à novembre. Prépare-moi un petit tableau avec le CA mois par mois, et une phrase d'explication par ligne. Je l'envoie à Axel ce soir, pour qu'il le relise avant moi.
+Alors pour le DPE de l'immeuble, il faut d'abord regarder le PLU, parce qu'on envisage une isolation par l'extérieur. Après, on appelle le BE pour savoir si la RE2020 s'applique à cette rénovation. Je crois que non, mais je préfère en être sûr. Et dis à la SCI qu'on attend leur accord avant de lancer le moindre devis.
+On a un problème avec le SSO du client. Quand un utilisateur se connecte avec son compte Microsoft, il arrive sur une page blanche. Je pense que c'est l'URL de redirection qui est mal configurée, ou alors le DNS. Regarde les logs sur le VPS, teste avec un compte de test, et dis-moi si le souci vient de nous ou du SI du client.
+Ils veulent une facture avec la TVA à 5,5 %, mais je pense que c'est du 10 % pour ce type de travaux. Vérifie ça avec la comptable, regarde les CGV et le devis signé, et si on s'est trompé, on fait un avoir. Il faut aussi que le SIRET et l'IBAN soient corrects sur la nouvelle facture, sinon la banque va la rejeter.
+Je veux faire un point sur nos KPI. Le SEO nous amène 40 % du trafic, mais le CA vient surtout du B2B, par les recommandations. Du coup, je me demande si on met trop d'énergie sur le blog. Fais-moi une analyse rapide du CRM, par source de contact, et dis-moi quelle source rapporte le plus de CA par client.
+Pour la rentrée, il me faut le DU de chaque agence, mis à jour. Aujourd'hui je n'ai que celui du siège, et il est incomplet. Écris un message à tous les responsables d'agence, demande-leur de m'envoyer leur DU avant le 15 septembre, et précise que ça concerne aussi le risque routier. Mets un ton ferme, mais pas agressif.
+Bon, la PME de Camille veut passer sur un ERP en SaaS, mais elle ne sait pas lequel choisir. Je pense qu'il faut d'abord lister ses besoins, la facturation, le stock, et la connexion avec son CRM. Prépare-moi trois questions à poser au CTO, et un tableau de comparaison très simple, sans trop de lignes, que je puisse lui montrer jeudi.
+L'assurance me demande un justificatif pour le DO, et le PV de réception avec les réserves levées. Je les ai quelque part dans le Drive, mais je ne retrouve pas la dernière version. Peux-tu chercher ça dans le dossier du chantier de Nantes, me renvoyer les deux PDF, et me dire si le MOE a bien signé la levée des réserves ?
+Je voudrais comprendre pourquoi la PR de Hugo a cassé la CI. Regarde le dernier commit, repère le test qui échoue, et dis-moi si ça vient de l'API ou de la base. Si c'est simple, corrige directement dans la PR. Sinon, laisse un commentaire clair pour Hugo, parce qu'il part en congé demain et je ne veux pas le bloquer.
+En réunion, le PO a dit qu'on ne livre pas l'UI avant d'avoir validé l'UX avec trois vrais utilisateurs. Je suis d'accord, mais ça va décaler la sortie de deux semaines. Écris un résumé de la réunion pour l'équipe, mets en avant la décision, les dates et les responsables, et n'oublie pas de dire que la DA reste inchangée.
+Mon avocat m'a dit que la SCI devait modifier ses statuts, et qu'il faudrait un nouveau KBIS après l'assemblée générale. Je dois donc envoyer le PV de l'AG au greffe, avec les statuts à jour, avant fin décembre. Peux-tu me préparer la liste des pièces à fournir, et une date de rappel dans mon agenda ?
+Le BE thermique nous a envoyé la note pour la RE2020, et franchement, elle est bizarre. Le calcul dit que le bâtiment est conforme, mais le DPE de l'existant est en F. Je veux que tu relises la note, que tu repères ce qui ne colle pas, et que tu prépares trois questions précises pour le BE. On ne signe rien avant d'avoir compris.
+Je commence un DU de gestion de projet en septembre, un jour par semaine, et mon employeur prend en charge 4 500 €. Écris-moi un mail pour la RH qui demande la validation officielle, rappelle le montant et les dates, et propose d'organiser mon planning pour que ça n'impacte pas l'équipe. Reste poli, mais direct.
+Le CRM est en train de saturer, et le SI du client est trop lent pour les exports. Je pense qu'il faut déplacer la base sur un VPS plus gros, et couper les anciennes API qu'on utilise plus. Fais-moi une liste des API encore appelées, avec la date du dernier appel, et un conseil pour chacune : garder ou supprimer.
+Pour l'AO de la métropole, on doit chiffrer le lot gros œuvre avec les ETP prévus et un planning réaliste. Le BE a donné ses quantités, mais le MOE veut qu'on révise les délais. Prépare une première version du mémoire technique, sans oublier le DU et les certifications, et on la relit ensemble demain à 11h.
+Hier, le MOA a envoyé un OS pour les fondations, alors que le BE n'a pas fini son étude de sol. Honnêtement, c'est un risque. Si on démarre et qu'on découvre un problème, c'est nous qui payons. Écris-leur un mail poli pour demander un report de l'OS de dix jours, et mets la raison technique en premier paragraphe.
+Peux-tu relire la page des CGV du site ? Je veux être sûr que le prix affiché est TTC, que la TVA est bien mentionnée, et que le SIRET et l'adresse de la société sont en bas. Ajoute aussi une phrase sur le RGPD, avec un mail de contact. Ne change pas le ton, juste les infos manquantes, et envoie-moi le texte propre.
+J'ai fait un tour des données de la boîte. Le CA par employé est correct, mais le coût du SI explose depuis deux ans, surtout les licences SaaS qu'on n'utilise plus. Fais-moi la liste des outils, avec le prix par mois, la dernière connexion et un avis : garder, fusionner, ou arrêter. On en discute avec le CTO vendredi.
+Je prépare un entretien avec un candidat qui a un DU de data science. Il a l'air solide sur le SQL et les API, mais il n'a jamais travaillé sur un vrai CRM. Écris-moi huit questions pour tester ses réflexes, quatre techniques, quatre sur la façon de travailler en équipe, et ajoute un petit cas pratique de trente minutes.
+Le DO, le DU et le PV de réception, il me faut les trois pour clôturer le dossier du chantier. Je les ai demandés au MOE lundi, mais rien n'est arrivé. Écris-lui un mail de relance, court et poli, avec la liste des trois documents, et dis qu'on bloque la facture finale tant qu'on n'a pas tout reçu.
+Le DU de l'an dernier parlait des échafaudages, mais pas du risque de chute depuis la toiture, et c'est ce que l'inspecteur a relevé. Je veux qu'on refasse le DU avec une grille simple, par zone du chantier. Commence par la liste des tâches à risque, et pour chacune, une mesure de prévention concrète et un responsable.
+Je suis chez le client, et il veut absolument savoir si le SSO marche avec son SI. Pour l'instant, je lui ai dit que oui, mais je suis pas sûr à cent pour cent. Teste vite avec le compte de démo, regarde les logs, et envoie-moi un message de trois lignes que je peux lire à voix haute. Je suis en visio dans dix minutes.
+La mairie nous a envoyé l'AO ce matin, et le délai est très court, onze jours. Le BE ne sera pas dispo avant lundi. Je propose qu'on réponde seulement si le MOA accepte de décaler la date limite. Sinon, on passe. Prépare un mail pour le MOA, et préviens Louis, parce que ça change son planning.
+On a lancé l'ERP, mais personne dans l'équipe n'ose l'utiliser. Je pense que c'est l'UX qui est trop lourde, et que le SI de départ n'était pas assez clair sur les données. Écris-moi un plan en trois étapes pour former l'équipe, avec une session courte de 45 minutes chaque semaine, et un document d'une page pour les nouveaux.
+Le BE m'a dit qu'il faudrait un avenant, parce que le MOA a changé la hauteur du plafond au dernier moment. Du coup, le calcul des poutres est à refaire, et ça coûte environ 3 800 €. Rédige-moi un mail pour le MOA, avec une explication simple, et mets le BE en copie pour qu'il confirme le prix.
+Hier soir, j'ai regardé les chiffres du CA de la boutique en ligne, et c'est la première fois qu'on dépasse 60 000 € dans un mois. Le SEO y est pour beaucoup, mais l'UX du panier aussi. Écris-moi un message pour l'équipe, avec des remerciements sincères, sans en faire trop, et mentionne le travail de Léa et de Yanis.
+Je veux que tu fasses un audit rapide de notre API publique. Regarde comment on gère les erreurs, si l'URL des endpoints est cohérente, et si on documente bien les codes de retour. Ensuite, compare avec ce que fait Stripe. Je veux une liste de dix points maximum, classés par priorité, pour que le CTO puisse décider vite.
+Ma SCI veut acheter un local commercial, mais le PLU limite la surface et le DPE est mauvais. Avant d'aller plus loin, il faut un avis du BE sur le coût des travaux. Écris-moi un mail pour un bureau d'études que je connais, demande un devis pour un diagnostic complet, et dis que la visite peut se faire mardi après 16h.
+On parle du CRM depuis des semaines, mais personne ne décide. Je propose qu'on tranche jeudi : HubSpot ou Pipedrive. Prépare un comparatif d'une page, avec le prix pour 12 utilisateurs, la connexion avec l'ERP et la qualité de l'API. Et ajoute ce que ça change pour le CA, concrètement, pas juste des promesses de l'éditeur.
+Le PV de la dernière réunion de chantier dit que le BE devait rendre sa note avant le 10 novembre. On est le 2 décembre, et rien n'est arrivé. Peux-tu écrire un rappel ferme au BE, avec le PV en pièce jointe et la date en gras ? Et dis au MOE qu'on suspend la commande de l'acier tant que la note n'est pas là.
+Pour le prochain sprint, le PO veut intégrer le SSO, une page d'export PDF et un tableau de bord avec les KPI. Moi je pense que c'est trop. Le CTO est d'accord, mais il veut voir la charge estimée. Aide-moi à découper ça en tickets dans Linear, avec une estimation en jours pour chacun.
+Le DA de l'agence a envoyé trois maquettes, mais aucune ne respecte la charte du client. Le vert est trop vif, et la typo ne passe pas en petit. Réponds-lui poliment, avec des remarques précises, et demande une nouvelle version pour vendredi midi. Mets Chloé en copie, parce que c'est elle qui valide la DA côté client.
+Alors le DU, c'est pas juste un document à remplir une fois et à oublier. Il faut le relire tous les ans, le mettre à jour à chaque accident, et le tenir à disposition des salariés. Écris-moi une courte note interne, sur un ton simple, qui explique ça aux chefs d'équipe, avec deux exemples concrets, et une phrase pour dire qui garde le fichier.
+Le DU, tu l'as imprimé pour la visite de demain ?
+Mets le BE en copie du mail au MOA.
+On a signé l'OS, donc le CA de janvier est sécurisé.
+Le dernier DU a été validé par le médecin du travail.
+Dis à Manon que le SI sera coupé dimanche entre 2h et 4h.
+Fais une note sur le CA du BE et du MOE, rien de plus.
+Je n'ai pas reçu le PV du MOE, tu peux le relancer ?
+Le CRM de Hugo est lié au SI, il ne faut pas le toucher.
+Le BE a fini la note de calcul, mais le DU du chantier n'est toujours pas à jour. Du coup, l'inspecteur peut bloquer le démarrage lundi. Appelle le responsable sécurité, demande-lui de compléter le DU avant jeudi soir, et envoie-moi une copie du PV de la visite préalable. Je préviens le MOA de mon côté.
+Pour le DU de la nouvelle agence de Bordeaux, je pars du modèle du siège, mais je dois adapter les risques. Il y a un entrepôt, des chariots et du travail en hauteur. Fais-moi une première trame, avec un tableau simple, et n'oublie pas de laisser une colonne pour les mesures de prévention et le nom du responsable.
+Le CA de l'agence a baissé de 9 % ce trimestre, et je crois que c'est lié au changement du SI. Les devis partaient en retard, parce que le CRM ne se synchronisait plus avec l'ERP. Regarde combien de devis ont été envoyés après le 15 novembre, compare avec l'an dernier, et prépare trois lignes d'explication pour Axel.
+Dis au BE que la RE2020 impose un calcul plus fin que ce qu'ils ont fourni, et que le MOE ne peut pas valider le permis sans ça. Demande-leur une version corrigée avant mercredi 17h. Et préviens Arthur que, si le BE ne répond pas, on devra changer de prestataire, ce qui coûterait environ 6 000 € de plus.
+Please send me the PR link and tell me if the CI is green.
+I need the DU updated before the audit, can you check it today?
+Our CRM and our ERP still don't sync, so the CA numbers are off.
+The BE approved the plans, but the MOA hasn't signed the OS yet.
+Can you review the SOW and the DPA before our call at 3 pm?
+Please add the SSO setup to the API docs, and check that the URL is correct.
+Did the LLM answer the SQL question correctly, or did it make up the columns?
+Let's focus on the B2B KPI first, then we look at the SEO numbers in the CRM.
+Honestly, the SOW is too vague. We need clear deliverables, a fixed price and a start date, and the DPA must mention where the data is hosted. Can you rewrite the first two sections and send me a clean PDF? I'd like to share it with Sarah before our call on Thursday at 10 am.
+The PO wants the new UX live before the end of the month, but the CTO is worried about the API. Our CRM sync is still unstable, and the PR from last week broke the CI twice. Let's fix the sync first, then ship the UI, and I'll tell the team that the date may move.
+We reviewed the CA for the quarter, and it's up 12%, mostly because of two big B2B deals. The ERP shows a different number than the CRM, so I'd like you to check both exports, find the gap, and write a short note for the board. Keep it simple, no jargon, just the main reasons.
+Before we sign, the DPA needs to cover GDPR, subprocessors and the SSO logs. I also want the SOW to say clearly that the SaaS stays available 99.9% of the time. Can you highlight what's missing, suggest one sentence for each point, and send the draft to Emma and the CTO by tomorrow noon?
+The BE sent the calculations for the second floor, but I think the MOA changed the plans again. Please compare the new PDF with the old one, list every difference, and tell me if it affects the cost. We'll talk to the MOE on Monday at 9 am.

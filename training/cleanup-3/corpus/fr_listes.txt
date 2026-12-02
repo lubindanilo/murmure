@@ -1,0 +1,150 @@
+Je veux un onglet pour les factures, un onglet pour les devis, un onglet pour les relances.
+Dans le tableau, vert pour validé, orange pour en cours, rouge pour bloqué.
+Je fais le lundi pour l'admin, le mardi pour la prospection, le jeudi pour les rendez-vous clients.
+Je veux que tu corriges le header, que tu corriges le footer, que tu corriges la barre latérale.
+Il nous faut un bouton pour accepter, un bouton pour refuser.
+On garde une version mobile, une version desktop.
+Soit on appelle Thomas, soit on appelle Inès, mais faut décider aujourd'hui.
+Est-ce que c'est pour le client ou est-ce que c'est pour nous ?
+Tu ouvres le fichier, tu copies le tableau, tu colles dans Notion.
+Avant on avait trois clients, maintenant on a douze clients.
+Pour les nouveaux, un mail de bienvenue, pour les anciens, un mail de remerciement.
+Mets la colonne prix en gras, mets la colonne quantité en gris, mets la colonne total en bleu.
+Rouge urgent, orange important, vert tranquille.
+Le matin je réponds aux mails, l'après-midi je réponds aux appels, le soir je prépare le lendemain.
+On peut soit passer par Stripe, soit passer par Qonto, je sais pas ce qui est le plus simple.
+Tu veux que je le fasse maintenant ou tu veux que je le fasse après la réunion ?
+Je voudrais un graphique pour les ventes, un graphique pour les retours, un graphique pour les abonnements.
+Sur mobile on cache le menu, sur desktop on l'affiche.
+Chloé s'occupe du design, Karim s'occupe du code, Marie s'occupe des clients.
+Avant on payait 40 € par mois, maintenant on paie 120 € par mois.
+Il faut un champ pour le nom, un champ pour le mail, un champ pour le téléphone.
+Tu vérifies que le bouton est cliquable, tu vérifies que le lien marche, tu vérifies que la page se charge vite.
+Je veux une image pour la page d'accueil, une image pour la page contact.
+Le client veut un logo en couleur, un logo en noir et blanc, un logo en blanc sur fond sombre.
+Soit on lance en septembre, soit on lance en janvier, mais pas entre les deux.
+Le samedi on fait les courses, le dimanche on fait le ménage.
+Ajoute une règle pour les mails de Léa, une règle pour les mails de Hugo.
+Est-ce que tu veux le fichier en PDF ou est-ce que tu veux le fichier en Word ?
+Je mets les urgences en haut, les tâches de la semaine au milieu, les idées en bas.
+Cette semaine on avait 25 inscrits, la semaine dernière on en avait 8.
+Un dossier pour les contrats, un dossier pour les factures, un dossier pour les photos.
+Tu peux me faire une version courte, une version longue ?
+Pour Julien je prévois un rendez-vous mardi, pour Camille je prévois un rendez-vous jeudi.
+En entrée une salade, en plat des pâtes, en dessert un fondant au chocolat.
+Rouge bloquant, orange manquant, vert prêt.
+Le bouton principal en vert, le bouton secondaire en gris, le bouton de suppression en rouge.
+Tu me prépares le brief, tu l'envoies à Nathan, tu me mets en copie.
+Je veux savoir qui a payé, qui a pas payé, qui a payé en retard.
+On a un forfait à 29 €, un forfait à 59 €, un forfait à 99 €.
+Soit je viens chez toi, soit tu viens chez moi, ça m'est égal.
+Pour le tournage il faut une caméra, un micro, un trépied.
+Mets les photos de Zoé à gauche, mets les photos de Yanis à droite.
+Une notification pour les messages, une notification pour les rappels, une notification pour les mentions.
+Est-ce qu'on prend le plan à 15 € ou est-ce qu'on prend le plan à 30 € ?
+Avant c'était Mehdi qui validait, maintenant c'est Sarah qui valide.
+Je veux que le titre soit plus gros, que le sous-titre soit plus clair, que le texte soit plus aéré.
+Une ligne pour les entrées, une ligne pour les sorties.
+Le lundi on fait le point, le vendredi on fait le bilan.
+Tu crées la branche, tu fais les modifications, tu ouvres la pull request.
+On a une offre pour les étudiants, une offre pour les familles, une offre pour les entreprises.
+Je préfère soit le bleu, soit le vert, mais pas le jaune.
+Le premier mois c'est gratuit, le deuxième mois c'est à moitié prix, le troisième mois c'est plein tarif.
+Réponds à Emma que c'est ok, réponds à Arthur que c'est pas possible.
+Dans le menu il faut Accueil, Tarifs, Contact.
+Dans Airtable je veux une vue pour les clients actifs, une vue pour les prospects, une vue pour les anciens.
+Tu me fais un résumé pour la direction, un résumé pour l'équipe, un résumé pour le client.
+Ça coûte 200 € en voiture, ça coûte 90 € en train.
+Je vais te donner deux adresses, une adresse pour la livraison, une adresse pour la facturation.
+Le matin on a de la lumière, le soir on a de l'ombre.
+On a besoin d'un cadre pour Axel, d'un cadre pour Louis, d'un cadre pour Manon.
+Premier point, le budget. Deuxième point, le planning. Troisième point, l'équipe.
+Soit on garde le prestataire actuel, soit on change de prestataire, faut voir le prix.
+Le tarif du matin c'est 8 €, le tarif du soir c'est 12 €.
+Une page pour les offres, une page pour l'équipe, une page pour le blog.
+Tu supprimes les doublons, tu fusionnes les contacts, tu exportes en CSV.
+Est-ce que tu préfères qu'on se voie mardi ou est-ce que tu préfères qu'on se voie mercredi ?
+Pour la V1 on fait le paiement, pour la V2 on fait les abonnements, pour la V3 on fait les statistiques.
+Avant le site mettait six secondes à charger, maintenant il met deux secondes.
+Je veux la couleur de fond en beige, la couleur du texte en noir, la couleur des liens en vert foncé.
+Trois sections pour le haut de page, deux sections pour le bas.
+Ajoute un champ pour la date de début, ajoute un champ pour la date de fin.
+Le gros client veut un contrat annuel, le petit client veut un contrat mensuel.
+Tu relis le texte, tu corriges les fautes, tu me le renvoies.
+Je vais prendre soit le train de 8h, soit le train de 10h30.
+Il y a un onglet pour Paris, un onglet pour Lyon, un onglet pour Bordeaux.
+La version gratuite a trois projets, la version payante a des projets illimités.
+Tu lui dis bonjour de ma part, tu lui dis que je rappelle demain, tu lui demandes son numéro.
+Chez Marie c'est jeudi qu'ils livrent, chez Karim c'est vendredi.
+On fait une réunion pour le design, une réunion pour le code, une réunion pour les ventes.
+Un badge vert pour les clients à jour, un badge orange pour les paiements en attente, un badge rouge pour les impayés.
+Le lundi je dicte mes mails, le mardi je dicte mes comptes rendus.
+Alors pour le planning de la semaine, je te donne les créneaux. Le lundi matin c'est pour l'administratif, le lundi après-midi c'est pour les relances clients, le mardi je suis chez Hugo toute la journée, le mercredi c'est pour la prospection, et le jeudi c'est pour le code. Le vendredi je garde libre, tu vois, au cas où il y ait un imprévu. Tu me fais un agenda propre avec ça ?
+Pour la page de tarifs, je voudrais trois colonnes. Une colonne pour l'offre de base, une colonne pour l'offre pro, une colonne pour l'offre entreprise. Dans chaque colonne, le prix en haut, la liste des fonctionnalités au milieu, et le bouton en bas. Mets l'offre pro en avant, avec une bordure plus épaisse, parce que c'est celle qu'on veut vendre en priorité.
+Du coup pour le tableau de suivi, j'ai besoin que tu me fasses des statuts avec des couleurs. Vert pour livré, bleu pour expédié, jaune pour en préparation, gris pour annulé. Et je veux pouvoir filtrer par statut en un clic, sans recharger la page. Si c'est trop compliqué, on fait juste la version avec les couleurs et on verra pour les filtres plus tard.
+Voilà ce que je veux comme étapes pour le script. Tu lis le fichier Excel, tu nettoies les doublons, tu convertis les dates au format français, tu envoies le résultat sur Google Drive. Si une étape plante, tu t'arrêtes et tu me dis laquelle, tu continues pas. Et tu me mets un log à la fin, avec le nombre de lignes avant et le nombre de lignes après.
+Pour le mail à Sarah, je veux que tu sois clair sur trois points. D'abord le prix, qui reste à 4 500 €. Ensuite le délai, qui reste à six semaines. Et enfin les révisions, c'est deux allers-retours inclus, pas trois. Ne t'excuse pas, ne justifie pas trop, reste simple et poli.
+Je réfléchis à l'organisation de l'équipe. Soit on fait une équipe produit et une équipe commerciale, soit on fait une équipe par client, avec chacune un peu de tout. Pour l'instant on est cinq, donc la deuxième option est plus réaliste, mais dans un an si on est 15, il faudra repasser sur la première.
+Avant on avait un seul canal Slack pour tout, maintenant on a un canal pour les bugs, un canal pour les idées, un canal pour les annonces. Franchement c'est beaucoup mieux, mais Thomas dit qu'on rate des messages importants. Je pense qu'on garde ce découpage et qu'on ajoute juste un canal général pour les urgences.
+Pour le refactor, je veux que tu sépares bien les responsabilités. Un fichier pour les appels à l'API, un fichier pour les types, un fichier pour les composants, un fichier pour les utilitaires. Garde les mêmes noms de fonctions, ne renomme rien, parce que je dois pouvoir comparer avant et après dans Git sans me perdre.
+Le client veut deux choses pour la landing. Un titre qui dit ce qu'on vend, un sous-titre qui rassure, et un seul bouton. Pas de menu, pas de carrousel, pas de popup. Il veut que ce soit presque vide, tu vois, avec beaucoup d'air. Fais-moi une première version et on regarde ensemble.
+Pour les vacances, on hésite. Soit on part en Bretagne pour 10 jours, soit on part en Italie pour une semaine, soit on reste à la maison et on fait des petites sorties. Léa préfère l'Italie, moi je préfère la Bretagne, et Manon s'en fiche tant qu'il y a une piscine. Il faut qu'on décide avant le 15 mars, sinon les prix vont monter.
+Sur l'interface, j'ai plusieurs retours. Le bouton enregistrer est trop petit, le bouton annuler est trop proche, le message de confirmation disparaît trop vite. Et aussi le texte gris sur fond blanc, on le lit pas du tout sur mon écran. Corrige ces quatre points, et ne touche à rien d'autre.
+Pour ma routine, je me suis fixé quelque chose. Le matin, je fais 20 minutes de sport. À midi, je mange sans écran. Le soir, je coupe le téléphone à 22h. Et le dimanche, je prépare mes repas pour la semaine. Pour l'instant je tiens depuis trois semaines, donc c'est plutôt bon signe.
+J'aimerais que tu analyses nos chiffres. Le mois dernier on avait 40 clients actifs, ce mois-ci on en a 52 clients actifs. Le panier moyen était de 85 €, il est maintenant de 97 €. Dis-moi si la hausse vient plutôt du nombre de clients ou du panier moyen, et fais-moi un petit tableau.
+Pour la migration, voilà l'ordre. D'abord tu sauvegardes la base, ensuite tu copies les fichiers sur le nouveau serveur, ensuite tu changes le DNS, et enfin tu vérifies que tout répond. Si tu vois la moindre erreur 500, tu reviens en arrière tout de suite, tu me préviens, et tu ne cherches pas à corriger à chaud.
+Je voudrais deux vues dans l'application. Une vue liste pour ceux qui veulent tout voir d'un coup, une vue carte pour ceux qui veulent regarder un client à la fois. Et un bouton en haut pour passer de l'une à l'autre. Par défaut, on affiche la vue liste, parce que c'est ce que les commerciaux utilisent le plus.
+Pour la réunion de demain, il faut que je prépare trois choses. Un point sur le budget pour Louis, un point sur les délais pour Camille, un point sur les risques pour Axel. Je veux une page par personne, pas plus. Et tu mets les chiffres en premier, les commentaires après, pas l'inverse.
+Dans la boîte mail, j'aimerais des étiquettes. Une étiquette pour les clients, une étiquette pour les fournisseurs, une étiquette pour les newsletters, une étiquette pour le perso. Et tu classes automatiquement tout ce qui vient de Pennylane et de Qonto dans les fournisseurs. Le reste, tu me le laisses trier à la main pour l'instant.
+Pour le cahier des charges, il manque une partie. On a bien décrit ce que l'utilisateur voit, mais pas ce que l'administrateur voit. L'utilisateur peut créer un compte, modifier son profil, supprimer son compte. L'administrateur peut voir tous les comptes, bloquer un compte, exporter la liste. Ajoute ça proprement à la suite du document.
+Je veux que tu règles le problème d'affichage sur iPhone. Sur l'écran des commandes, la liste déborde à droite. Sur l'écran du panier, le total est coupé. Sur l'écran de paiement, le clavier cache le bouton. Trois problèmes, trois corrections séparées, et tu me montres les captures avant et après.
+Pour la soirée de samedi, on se répartit les courses. Julien prend les boissons, Emma prend le dessert, Nathan prend le pain et le fromage, et moi je m'occupe du plat principal. Si quelqu'un a des allergies, il faut me le dire avant jeudi. Sinon on fait comme prévu et on commence vers 20h.
+Sur le devis de la boulangerie, il y a un truc à clarifier. Le tarif de la maintenance, c'est 80 € par mois si on s'occupe des mises à jour, ou 150 € par mois si on s'occupe aussi des modifications de contenu. Il faut que le client choisisse, parce que ce n'est pas du tout le même travail pour nous.
+Dans le pipeline commercial, je veux trois colonnes simples. Une colonne pour les contacts à relancer, une colonne pour les devis envoyés, une colonne pour les affaires signées. Pas de colonne perdu, pas de colonne en pause, on garde ça dans les notes. Je veux que ce soit lisible en 10 secondes.
+Quand le client clique sur le bouton, il y a deux cas. Si le paiement passe, on affiche la page de confirmation et on envoie un mail. Si le paiement échoue, on affiche un message clair et on garde le panier. Dans les deux cas, on enregistre la tentative dans la base pour pouvoir débugger après.
+Je compare deux outils pour la facturation. Pennylane fait la compta et les factures au même endroit, mais c'est plus cher. Qonto fait les factures dans la banque, c'est moins complet, mais c'est déjà inclus dans l'abonnement. Pour l'instant je penche pour Qonto, mais je veux que tu me fasses un tableau.
+Pour les relances, voilà le principe. À 7 jours de retard, un mail gentil. À 15 jours de retard, un mail plus ferme. À 30 jours de retard, un appel de ma part, et je vois avec le client. Tu me génères les trois modèles de mail, avec le nom du client et le montant à remplir.
+Ce que je veux dans le rapport, c'est simple. Une partie pour ce qui a marché, une partie pour ce qui n'a pas marché, une partie pour ce qu'on change. Pas de blabla, pas d'introduction de trois pages. Une page par partie maximum, avec des phrases courtes, comme si je parlais à l'équipe autour d'un café.
+Pour le planning de la semaine prochaine, c'est un peu chargé. Lundi je suis en rendez-vous chez un client, mardi je finis la maquette, mercredi je livre, jeudi je fais la compta, vendredi je prends ma journée. Si un client appelle en urgence, je le prends jeudi, pas avant.
+Je veux ajouter trois raccourcis dans l'app. Un raccourci pour dicter, un raccourci pour corriger, un raccourci pour copier le dernier texte. Chaque raccourci doit pouvoir être changé dans les réglages, et il faut prévenir l'utilisateur si deux raccourcis sont en conflit. Garde les réglages actuels par défaut.
+Pour le logo de l'asso, ils veulent plusieurs formats. Un format carré pour les réseaux, un format horizontal pour le site, un format vertical pour les affiches. Et pour chacun, une version en couleur et une version en noir. Ça fait six fichiers, tu me les exportes en SVG et en PNG, et tu me les ranges dans un dossier.
+Dans mon équipe, chacun a son rôle. Marie fait les devis, Karim fait les maquettes, Chloé fait l'intégration, Yanis fait les tests. Quand un projet arrive, je le donne d'abord à Marie, elle le passe ensuite à Karim, et ainsi de suite. Le problème, c'est que personne ne sait ce que fait l'autre quand il est absent.
+Sur le dashboard, j'ai besoin de savoir trois choses d'un coup d'œil. Combien on a facturé ce mois-ci, combien il reste à encaisser, combien de projets sont en retard. Des gros chiffres, pas de graphique compliqué, et une couleur différente pour chacun des trois. Le reste, on le met dans une page de détails.
+Pour la présentation de vendredi, je vois deux parties. Une partie pour le constat, avec les chiffres de l'an dernier et les chiffres de cette année, et une partie pour les propositions, avec le coût de chaque option. Prévois 10 diapos au maximum, parce que le client n'a que 30 minutes pour nous écouter.
+Ma liste pour le déménagement est longue. Je dois résilier l'électricité, résilier internet, changer l'adresse à la banque, changer l'adresse à la CAF, prévenir le propriétaire. Et le plus important, je dois réserver le camion avant le 20 du mois. Rappelle-moi tout ça la veille du week-end.
+Pour le formulaire de contact, je veux deux cas. Si c'est une demande de devis, on envoie le mail à Louis. Si c'est une question de support, on envoie le mail à Inès. Dans les deux cas, le visiteur reçoit un accusé de réception tout de suite, avec un délai de réponse annoncé de 24 heures.
+Je vais te lister les pages à vérifier avant la mise en ligne. Tu vérifies la page d'accueil, tu vérifies la page tarifs, tu vérifies la page contact, tu vérifies les mentions légales. Pour chaque page, tu me dis si le titre est bon, si les liens marchent et si l'image se charge. Tu me fais un petit tableau avec des croix.
+On a trois fournisseurs pour le café. Un fournisseur à Lyon qui est cher mais régulier, un fournisseur à Marseille qui est moins cher mais qui livre en retard, un fournisseur en ligne qui est correct mais sans contact humain. Je penche pour Lyon, parce que le prix ne compte pas autant que la régularité.
+Pour la nouvelle charte, voilà ce que je demande. Une police pour les titres, une police pour le texte, une police pour les chiffres. Une couleur principale, une couleur secondaire, une couleur d'alerte. Et un guide d'une page qui explique quand utiliser quoi. Pas besoin de fioritures, il faut que ce soit utilisable dès lundi.
+Je veux que tu m'aides à choisir entre deux candidats. Le premier a cinq ans d'expérience, il veut 45 000 € et il est dispo dans un mois. La seconde a deux ans d'expérience, elle veut 38 000 € et elle est dispo tout de suite. Dis-moi ce que tu en penses, mais je déciderai moi-même.
+Dans l'app, il faut gérer trois états pour une commande. En attente quand le paiement n'est pas validé, en cours quand on prépare le colis, terminée quand le client a tout reçu. Pour chaque état, un texte différent dans le mail et une couleur différente dans la liste. Garde les noms exacts, parce qu'ils sont déjà dans la base.
+Ce week-end j'ai plusieurs choses à faire. Samedi matin je vais au marché, samedi après-midi je répare le vélo, dimanche matin je vais courir avec Hugo, dimanche après-midi je révise pour mon examen. S'il pleut, je décale le vélo au dimanche soir. Voilà, tu me mets ça dans mon calendrier.
+Pour le script de la vidéo, je voudrais trois moments. Un moment pour accrocher en cinq secondes, un moment pour expliquer le problème, un moment pour montrer la solution avec l'écran. Pas de musique au début, juste ma voix. Et à la fin, un seul appel à l'action, pas deux, pas trois, un seul.
+Sur le site de Mibba, il y a un souci de navigation. Sur la page d'accueil, le bouton connexion est en haut à droite. Sur la page tarifs, le bouton connexion est en bas. Sur la page contact, il y a pas de bouton connexion du tout. Mets-le au même endroit partout, en haut à droite.
+Pour le budget de l'année, je sépare tout en trois enveloppes. Une enveloppe pour les salaires, une enveloppe pour les outils, une enveloppe pour le marketing. Cette année on avait 20 000 € de marketing, l'an prochain on en prévoit 35 000 €. Il faut que tu me dises si c'est tenable avec le chiffre d'affaires actuel.
+Quand tu analyses le tableau, regarde bien les différences entre les deux onglets. Dans le premier onglet, les ventes sont en euros hors taxes. Dans le second onglet, les ventes sont en euros toutes taxes comprises. Du coup ne les compare pas directement, convertis d'abord, et dis-moi quel taux de TVA tu as pris.
+Pour la formation de Zoé, on a deux jours à remplir. Le premier jour, on voit les outils, on installe tout, on fait un exercice simple. Le deuxième jour, on passe aux cas réels, on regarde ses vrais dossiers, on corrige ensemble. Je veux qu'elle soit autonome le vendredi soir, pas qu'elle ait tout compris, juste qu'elle puisse avancer.
+Il faudrait que l'assistant fasse la différence entre trois types de messages. Les messages urgents, qu'il me montre tout de suite, les messages normaux, qu'il range pour le soir, les messages inutiles, qu'il archive sans me prévenir. En cas de doute, il me les montre, il n'archive jamais ce qu'il ne comprend pas.
+Pour le mariage de ma sœur, la liste est claire. Camille s'occupe de la musique, Nathan s'occupe des photos, moi je m'occupe du discours, et mes parents s'occupent des tables. Il reste le traiteur à trouver. On a trois devis, un à 3 500 €, un à 4 200 €, un à 5 000 €, mais je sais pas ce qui est compris dans chacun.
+Pour le nom du produit, on a deux pistes. Soit un nom court et inventé, facile à retenir mais sans sens, soit un nom descriptif, plus long mais qui dit ce qu'on fait. Mehdi aime le premier, Sarah aime le second. Je veux que tu me proposes cinq noms de chaque style, et on tranche vendredi.
+Dis à Hugo que la facture de mars est partie, dis à Manon que celle d'avril part demain.
+Pour Léa on garde le rouge, pour Yanis on passe au bleu.
+Tu me montres d'abord les erreurs, ensuite les avertissements, ensuite les infos.
+Soit on rembourse le client, soit on lui renvoie une pièce, il choisira.
+En haut le logo, au milieu le titre, en bas le bouton.
+One tab for invoices, one tab for quotes, one tab for reminders.
+Green for approved, orange for pending, red for blocked.
+I want you to fix the header, fix the footer, and fix the sidebar.
+Either we call Thomas, or we call Inès, but we need to decide today.
+Do you want it as a PDF or do you want it as a Word file?
+Before we had three clients, now we have twelve clients.
+You open the file, you copy the table, you paste it into Notion.
+One button to accept, one button to decline.
+Monday is for admin, Tuesday is for prospecting, Thursday is for client meetings.
+A mobile version, a desktop version.
+Here is what I want for the pricing page. One column for the basic plan, one column for the pro plan, one column for the enterprise plan. Put the price at the top, the feature list in the middle, and the button at the bottom. Highlight the pro plan with a thicker border, because that is the one we want to sell.
+For the script, here are the steps. You read the Excel file, you remove the duplicates, you convert the dates, you upload the result to Google Drive. If a step fails, stop and tell me which one, and do not keep going. At the end, add a log with the number of rows before and the number of rows after.
+We have two options for the launch. Either we ship in September with fewer features, or we ship in January with everything done. Karim wants September, Marie wants January, and I honestly do not know yet. Can you write down the pros and cons of each so we can decide on Friday?
+Here is the feedback on the interface. The save button is too small, the cancel button is too close, the confirmation message disappears too fast. Fix those three things and do not touch anything else. If you see other problems, just list them for me.
+Last month we had 40 active customers, this month we have 52 active customers. The average basket was $85, now it is $97. Tell me whether the growth comes from the number of customers or from the basket size, and give me a small table.
+For the meeting tomorrow I need three things ready. A budget update for Louis, a timeline update for Camille, a risk update for Axel. One page per person, numbers first, comments after. Keep it short, because we only have 30 minutes.

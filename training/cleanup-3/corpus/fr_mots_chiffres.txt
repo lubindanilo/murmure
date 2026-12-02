@@ -1,0 +1,150 @@
+Maëlle Ostrowski a mute tout le monde dans la réunion, du coup on entendait plus que le bruit de son clavier.
+Alors voilà, pour la mise en production de ce soir, je veux qu'on fasse un merge de la branche de Gwendal avant 18h, ensuite un deploy sur le serveur de test, et si tout est bon, on ship demain matin. S'il y a le moindre bug sur le paiement, on fait un rollback tout de suite, sans discuter.
+Tu cliques sur la croix en haut à droite, et la fenêtre se ferme toute seule.
+Il faut faire un rollback avant ce soir, la dernière version casse le paiement chez Dubreuil. J'ai prévenu Yoann, et il prépare déjà la version de mardi. Dès que c'est fait, on teste le paiement une première fois, puis une deuxième fois avec une carte étrangère, et on envoie un message aux clients touchés pour leur expliquer ce qui s'est passé.
+Pour changer ta photo, appuie sur le crayon à côté de ton nom, pas sur les trois petits points. Ensuite, choisis une image carrée, de préférence assez lumineuse, parce que sur fond sombre on ne voit presque rien. Quand c'est bon, tu valides avec la coche en haut à droite, et la photo se met à jour partout dans l'appli après quelques secondes.
+J'ai passé la matinée à relire le brief que Lenaïg Tanguy m'a envoyé pour la campagne de Plougastel. Franchement, le scope est beaucoup trop large pour un seul mois. Je propose qu'on garde seulement les trois premiers points, qu'on les ship vite, et qu'on regarde ensuite ce qui marche vraiment avant de s'engager sur le reste.
+On a ship la nouvelle page d'accueil ce matin, et déjà trois clients nous ont écrit pour dire qu'ils adorent.
+Le burger en haut à gauche ouvre le menu, mais sur Android il met deux secondes à réagir.
+Ça marche plus depuis la mise à jour, j'ai redémarré deux fois et rien ne change. J'ai aussi vidé le cache et changé de réseau, mais le problème revient dès que je lance l'appli. Je te transfère le message d'erreur qui s'affiche, avec la capture d'écran, pour que tu voies ce que je vois et que tu me dises si c'est un fix rapide ou pas.
+Ce mois-ci le churn est monté à 4 %, surtout chez les petits abonnés qui avaient pris l'offre à l'essai. Je pense qu'il faut vite appeler ceux qui sont partis pour comprendre pourquoi. Ensuite, on pourra ajuster le prix, ou ajouter un petit boost de fonctionnalités pour les retenir, parce que là on perd de l'argent tous les jours.
+Je suis juste passé voir si t'avais fini, mais apparemment t'es même pas arrivé au bureau.
+Soline Quéméner a pris un call avec le gars de la boîte Vizio, et il veut un deal avant la fin du mois. Il a dit que si on lui fait une remise, il signe pour un an. Je lui réponds quoi ? Je voudrais ton avis avant de lui renvoyer quoi que ce soit, parce que je sais pas si Louis est d'accord.
+Appuie sur la flèche du bas pour télécharger le fichier, il se sauvegarde directement dans tes documents.
+Faut que tu me fasses un fix rapide sur le bouton de connexion, il reste grisé sur Safari.
+Dis donc, tu fais quoi ce soir ? On se retrouve à Landerneau avec Erwan, il organise un petit truc chez lui. Si t'as pas envie de sortir, on peut aussi rester ici et se faire des pâtes devant un film. Dis-moi juste avant 19h, que je prévienne Erwan, parce qu'il doit savoir combien on sera pour acheter à manger.
+Le lead que Yanis a trouvé à Concarneau est tout chaud, il faut le rappeler demain sans faute. Il a déjà vu notre démo, il a posé trois questions précises sur la facturation, et il m'a dit qu'il décidait avant vendredi. Si on le relance trop tard, il ira chez le concurrent, c'est sûr.
+Ouvre le fichier, scroll jusqu'en bas, et clique sur le plus pour ajouter une ligne.
+Nolwenn Le Bihan s'est fait hack son compte Instagram, du coup elle a changé tous ses mots de passe.
+Le spam a recommencé ce matin, j'en ai reçu une vingtaine sur l'adresse de contact.
+Alors, pour le toggle dans les réglages, je voudrais qu'il soit désactivé par défaut. Si l'utilisateur veut l'activer, il le fait lui-même, et on lui affiche juste un petit message pour expliquer ce que ça change. Ensuite, tu me fais un check complet sur mobile, parce que sur l'iPhone de Camille le texte déborde encore.
+On a un slot libre jeudi à 14h, si ça te va je bloque le créneau pour la visite chez Quentin Rolland.
+Ce truc est un vrai flop, personne l'a utilisé en trois semaines, même pas les gens de l'équipe. On avait pourtant passé trois mois dessus, et tout le monde y croyait à fond. Il faut qu'on regarde pourquoi, sans chercher de coupable, et décider si on le corrige ou si on arrête tout pour passer à autre chose de plus utile.
+Fais un ping à Anaëlle quand tu as terminé, elle attend ton retour pour avancer sur le site. Dis-lui aussi que la maquette est prête et qu'elle peut la regarder sur Figma quand elle veut. Si elle a des retours, qu'elle les écrive directement dessus, ça m'évitera de chercher dans trois conversations différentes à la fin de la semaine.
+Tu glisses vers la gauche avec le doigt, c'est le swipe qui supprime le message, tu confirmes juste après.
+Il m'a dit qu'il faisait un genre de tableau de bord, mais en vrai c'est juste une page avec trois chiffres.
+Je vais drop le rendez-vous de lundi, j'ai plus le temps avec le déménagement à Quimperlé.
+L'appli Lydia a planté pendant que je payais, j'ai attendu cinq minutes avant de retenter. Je sais pas si l'argent est parti ou pas, donc je vérifie sur mon compte tout à l'heure. Si jamais il y a un double débit, je t'envoie une capture d'écran pour que tu puisses voir.
+Faut qu'on se parle de la réunion d'hier, j'ai l'impression que personne n'a rien compris et qu'on a tourné en rond pendant une heure. Du coup, je te propose un nouveau call demain avec Hélène Cadiou, qui connaît bien le dossier, et on essaie de trancher une bonne fois pour toutes.
+Il y a un bug quand on clique deux fois sur le bouton, ça envoie le formulaire en double. Ça arrive surtout sur les connexions lentes, quand la page met du temps à répondre et que l'utilisateur s'impatiente. Je propose de désactiver le bouton dès le premier clic, et d'afficher un petit message pour dire que ça charge, comme ça personne ne recommence.
+Mon père et ma mère se sont rencontrés à Douarnenez, ils se sont plu tout de suite et ils ne se sont plus quittés.
+Nous nous sommes vus hier avec Tanguy, et nous nous sommes dit qu'on allait arrêter là.
+Vous vous êtes déjà croisés tous les deux, non ? Je crois que vous étiez ensemble à la fête de Jules.
+Ils s'aident l'un l'autre depuis des années, c'est vraiment beau à voir.
+Petit à petit, l'équipe a repris confiance, et au fur et à mesure des semaines les ventes sont remontées.
+Les clients arrivent au fur et à mesure, donc je prépare les dossiers petit à petit pour pas être débordé.
+Pour la vidéo, j'aimerais qu'on utilise la musique de l'appli Kinetic, ou quelque chose de similaire. Je veux un rythme assez lent au début, puis un petit drop au bout de dix secondes pour relancer l'attention. Après, on enchaîne avec le logo et le lien, mais surtout pas de voix off trop longue.
+Tout le reste peut attendre lundi, mais le contrat de Mathis Guéguen doit partir aujourd'hui.
+Il en reste quasi plus, j'ai commandé une nouvelle caisse chez Penhoat hier soir.
+C'est limite impossible de finir avant vendredi, sauf si on prend Soazig en renfort.
+On a déjà essayé cette méthode l'année dernière, et encore, c'était avec une équipe deux fois plus grande.
+Tu veux manger quoi ce midi ? Je peux passer prendre des sushis chez Kaori si t'es d'accord.
+J'ai reçu un spam bizarre ce matin, avec un lien qui redirige vers un site à Rennes. Je l'ai pas ouvert, mais je préfère te prévenir. Si tu reçois le même, ne clique sur rien, et supprime-le direct. On en parlera à Ronan à la pause pour savoir s'il faut changer les accès.
+Le deal avec les Établissements Le Gall a capoté, ils ont préféré rester chez leur fournisseur habituel.
+Je mets un boost de 20 € sur la publication, comme ça elle sera vue par plus de monde dans le Finistère.
+Pour renommer la page, appuie sur les trois petits points à droite, puis sur renommer.
+Y a un type du nom de Corentin Mével qui a posé une question sur le forum, mais personne n'a répondu.
+Le bouton avec la petite étoile, c'est celui qui sert à mettre en favori, pas à partager. Pour partager, il faut utiliser la flèche en haut, juste à côté du crayon, et choisir ensuite si tu veux envoyer un lien ou une copie. Je préfère que tu envoies un lien, parce que comme ça tout le monde voit toujours la dernière version du document.
+Tu peux me dire où je dois appuyer ? Je vois la flèche du bas et le crayon, mais pas le plus que tu m'as dit. Je suis sur mon téléphone, pas sur l'ordinateur, donc l'écran est plus petit et je vois pas tout. Dis-moi aussi si je dois d'abord me connecter, parce que j'ai essayé hier et on m'a demandé un code que je n'ai jamais reçu par message.
+Dis à Erwan que le kick de la chaîne Discord, c'était pas moi, j'ai juste vu que le message avait disparu.
+Pour la prochaine fois, on met un brief clair dès le début, comme ça personne se perd en cours de route. Je te rédige ça ce week-end, avec les objectifs, les délais et les contacts, et je l'envoie à tout le monde le lundi matin. Si t'as des remarques, tu me les fais avant, que je modifie.
+Le lead vient de la boîte Armorik Conseil, mais le contact c'est Ysée Kervella, pas son patron. Elle nous a trouvés grâce à un article sur LinkedIn, et elle veut une démo pour toute son équipe. Il faudra préparer un exemple concret, avec leurs vrais chiffres, sinon elle va trouver ça trop théorique et le deal risque de s'arrêter là.
+Tu fais un check rapide sur la version mobile avant de publier ? Je suis presque sûr qu'il manque encore le bouton retour.
+Hier soir j'ai essayé de remettre mon vieux téléphone en route, mais il s'éteint sans prévenir. Je pense que c'est la batterie, donc je vais l'amener chez le gars de Brest qui répare ça. S'il me dit que c'est trop cher, je laisserai tomber et j'en rachèterai un d'occasion.
+Il a dit qu'il ferait le push ce soir, mais je vois rien dans le dépôt. Je lui ai écrit deux fois ce matin, mais il répond pas. Si tu le croises, demande-lui où il en est, parce que le client attend la nouvelle version pour demain et que sans ça on va devoir décaler la livraison encore une fois.
+Gaëtan Lemoine a fait un merge sans prévenir personne, et depuis la page de connexion est cassée. Il dit que c'est un petit détail, mais plus personne ne peut se connecter depuis midi. Je vais lui demander de faire un rollback tout de suite, et ensuite on regardera ensemble ce qui s'est passé, calmement, pour que ça se reproduise pas.
+La newsletter part demain à 8h, donc si tu veux ajouter quelque chose, c'est maintenant ou jamais.
+Même pas un merci, rien du tout, il est reparti sans dire un mot après tout ce qu'on avait fait pour lui.
+On a plus de slot avant le mois de mars, mais je peux te mettre sur la liste d'attente si tu veux.
+Je cherche un genre de tapis rond, pas trop épais, que je pourrais mettre devant la porte de la cuisine.
+Pour la fête de Mélaine, on prend le gâteau chez Le Roux, et tu t'occupes des boissons avec Ewen. Moi je gère la musique et les invitations. N'oublie pas d'acheter des bougies, parce que l'année dernière on en a pas trouvé au dernier moment et on a dû en emprunter chez les voisins.
+Je te laisse faire le call avec le fournisseur, moi je m'occupe de la partie contrat et de tout le reste.
+Ça sert à quoi, ce bouton ? Tu appuies dessus et il se passe rien, même pas un petit message d'erreur.
+Le soir, on se retrouvait sur la plage de Trégastel, et on parlait des heures sans voir le temps passer. On apportait des sandwichs, une grande couverture, et quelqu'un avait toujours une guitare. C'était l'été le plus long de ma vie, et j'y repense souvent, surtout quand il pleut sur Rennes et que tout paraît un peu gris et pressé.
+Alors le fix, c'est assez simple, il suffit de relancer le service, mais l'ennui c'est qu'on ne sait pas pourquoi ça plante. Je vais regarder les logs demain, avec Pierrick, et on essaiera de reproduire le problème en local. Si on y arrive pas, on fera un rollback sur la version d'avant.
+Je préfère un scope plus petit mais bien fait, plutôt qu'un truc énorme qui ne sort jamais. Quand on veut tout faire en même temps, on finit par ne rien livrer, et l'équipe se décourage. Je te propose qu'on découpe en trois étapes, qu'on ship la première dans deux semaines, et qu'on ajuste la suite en fonction des retours des premiers clients.
+Pense à faire un check sur l'orthographe avant d'envoyer, il y avait deux fautes dans le dernier mail. Relis aussi le nom du destinataire, on a déjà envoyé une fois un mail à la mauvaise personne. Et vérifie que la pièce jointe est bien la bonne version, celle avec les chiffres de septembre, pas l'ancienne qui traîne encore sur le bureau.
+Le churn est élevé chez les clients de moins de six mois, donc c'est l'onboarding qu'il faut revoir.
+Nous nous sommes trompés sur toute la ligne, il faut tout reprendre depuis le début.
+Pour la page de paiement, je voudrais qu'on enlève le bouton secondaire, parce que les gens cliquent dessus par erreur. Garde seulement le gros bouton vert, et mets un petit lien discret en dessous pour annuler. Ensuite, fais un check sur mobile, parce que sur le téléphone de Gaëlle le bouton sortait de l'écran et elle n'arrivait plus à valider.
+Écoute, j'ai parlé avec Tiphaine Sérandour ce matin, et elle est d'accord pour faire un call avec nous mardi. Elle a un slot à 11h, mais elle préfère le début d'après-midi. Je lui ai dit qu'on verrait ça ensemble, donc dis-moi vite ce qui t'arrange, que je lui réponde avant qu'elle ne parte en vacances.
+Le scope du projet a encore changé, et cette fois c'est le client qui a demandé d'ajouter une application mobile. Je lui ai répondu que ça ferait un deal complètement différent, avec un autre prix et un autre délai. Il doit y réfléchir, mais je pense qu'il va dire non, parce que son budget est déjà serré.
+Si tu veux ajouter une ligne dans le tableau, tu cliques sur le plus en bas à gauche, puis tu tapes le nom du produit. Pour supprimer une ligne, tu passes la souris dessus et tu cliques sur la croix qui apparaît à droite. Et si tu te trompes, tu peux toujours annuler avec le raccourci habituel.
+La semaine dernière on a eu un vrai souci de spam sur le formulaire de contact, des centaines de messages en quelques heures. J'ai ajouté un petit champ caché pour bloquer les robots, et depuis plus rien n'arrive. Je te conseille de faire pareil sur l'autre site, celui de la boulangerie de Pont-Aven, avant qu'ils aient le même problème.
+Je cherche un genre de gestionnaire de tâches très simple, sans tous les trucs inutiles qu'on trouve partout. Juste une liste, un bouton pour cocher, et un petit rappel le matin. J'ai essayé l'appli Todoist, mais c'est déjà trop compliqué pour moi, donc je me demande si je devrais pas me faire ça tout seul dans Notion.
+Alors pour le rollback, voilà ce qu'il faut faire : tu reviens à la version de mardi, tu relances le deploy, et tu préviens Yoann dès que c'est terminé. Ne touche pas à la base de données, on s'en occupera plus tard, quand tout sera stable. Et surtout, fais un check sur la page de paiement avant de dire que c'est bon.
+Mon fils a perdu son premier match hier, mais il s'est quand même bien amusé, et ce qui compte c'est ça. L'entraîneur, Bastien Quiniou, lui a dit qu'il avait fait un super match dans les buts. On l'a emmené manger une glace à Roscoff pour fêter ça, et il est reparti avec un énorme sourire.
+Quand tu ouvres l'appli, tu vois d'abord la page d'accueil, avec les trois petits points en haut à droite. Si tu appuies dessus, un menu s'ouvre, et tu peux choisir de partager ou d'archiver la conversation. Pour revenir en arrière, tu utilises la flèche à gauche, ou alors tu fais un swipe depuis le bord de l'écran.
+Je voudrais que tu me rédiges un mail pour Anne-Gaëlle Trémeur, la nouvelle responsable de la boîte Optimar, pour me présenter. Reste simple, dis juste qu'on s'est croisés au salon de Nantes et que je souhaite organiser un call la semaine prochaine. Termine en proposant deux créneaux, et ne mets pas trop de formules compliquées.
+Le problème, c'est que quand on clique sur le crayon, la fenêtre s'ouvre, mais le texte n'est pas modifiable. Du coup les gens pensent que ça marche plus et ils nous écrivent. Je veux qu'on fasse un fix cette semaine, parce que ça nous fait perdre du temps au support, et que ça donne une mauvaise image.
+Sur le tableau de bord, je veux voir d'un coup d'œil le churn, le nombre de nouveaux clients et le montant des ventes. Pas besoin de graphiques compliqués, juste des chiffres clairs avec une petite flèche verte ou rouge. Et un bouton pour exporter le tout, genre un fichier Excel, que je puisse l'envoyer à Armelle.
+Nous nous sommes disputés hier soir, mais ce matin on s'est parlé et tout va mieux. Il m'a expliqué qu'il était juste fatigué, que le travail à Lannion lui prenait toute son énergie. Je comprends mieux maintenant, et je vais essayer de l'aider davantage, même si c'est pas toujours facile avec mes propres horaires.
+L'idée, c'est de lancer un petit programme de parrainage : chaque client qui en amène un autre reçoit un boost sur son abonnement. On n'a pas encore décidé du montant, mais ça ne doit pas être trop élevé pour ne pas ruiner la marge. Je te demande de regarder ce que fait la boîte Nautilys, parce que je crois qu'ils font déjà ça.
+Hier, au marché de Quimper, j'ai croisé un vieux copain que j'avais pas vu depuis dix ans, Loïc Gourvil. On est allés boire un café, et on a parlé pendant presque deux heures. Il bosse maintenant dans une boîte de logiciels, et il m'a proposé de passer le voir au bureau quand je veux.
+Pour tester la nouvelle version, ouvre l'appli, clique sur le burger, et va dans les réglages. Active le toggle qui s'appelle mode expérimental, puis ferme et rouvre l'appli. Si ça marche, tu devrais voir un petit bandeau en haut. Si tu vois rien, fais-moi une capture et envoie-la-moi par WhatsApp.
+On devrait faire un merge de toutes les petites branches avant la fin de la semaine, parce que ça devient ingérable. Chacun garde juste sa branche principale, et on supprime tout le reste. Je veux aussi qu'on fixe une règle claire : plus de push direct sur la branche principale, tout passe par une revue, même pour un petit fix.
+Elle m'a raconté qu'elle avait quitté son travail à Vannes pour monter une petite boîte de rénovation. Au début, elle avait peur de se lancer, mais elle a eu ses deux premiers clients en moins d'un mois. Aujourd'hui elle a déjà un deal pour un immeuble entier, et elle cherche à embaucher quelqu'un pour l'aider.
+Tu sais, quand on a lancé le produit, on pensait que ça allait être un flop, parce que personne ne le connaissait. Mais petit à petit, grâce au bouche-à-oreille, les ventes ont décollé. Maintenant on a des clients dans toute la Bretagne, et on commence à regarder du côté de la Normandie, avec l'aide d'Odile Brélivet.
+Écris-moi une réponse polie mais ferme pour le client qui réclame un remboursement. Dis-lui que nous comprenons sa déception, mais que le service a bien été rendu, et que le contrat ne prévoit pas de remboursement. Propose-lui un geste commercial, genre un mois offert, et termine en restant courtois, sans jamais t'excuser plus que nécessaire.
+Pour l'anniversaire de papa, j'ai pensé à réserver une table à Locronan, dans le petit restaurant dont m'a parlé Brigitte. On serait une dizaine, avec les cousins, et on pourrait lui offrir un beau cadeau tous ensemble. Il faut juste que je vérifie si le restaurant accepte les grandes tables, et si on peut avoir un gâteau.
+Le bug ne se produit que sur les anciennes versions du navigateur, donc c'est pas très grave, mais je veux quand même qu'on le règle. Fais un check sur Firefox et sur Safari, puis tu me dis ce qui bloque. Si c'est un souci de compatibilité, on ajoutera juste un message d'avertissement, sans toucher au reste du code.
+Avec Perrine, on a fait le tour de tous les cafés du centre de Morlaix pour trouver un endroit calme où travailler. Au final, le meilleur c'est celui de la rue Basse, avec les grandes tables en bois et la prise sous chaque banquette. Ils font aussi un excellent café, et le patron nous a laissés rester tout l'après-midi.
+Hey, quick one: can you ping Kyle about the merge? He pushed a fix last night and I think it broke the login.
+We need to rollback the deploy right now, the checkout page is down and customers are getting a blank screen.
+Tap the plus on the top right, then scroll down and hit the three dots to see the other options.
+I think Dana Whitcombe got banned from the channel, but nobody told me why.
+Okay so the lead from Brightmoor Labs wants a call on Thursday, and honestly I think the deal is almost closed. He already sent the brief, he asked about the scope twice, and he said his team could start the next week. If we ship the demo before then, we should be fine.
+My phone keeps killing the app in the background, so I never see the push notifications unless I open it myself. I tried the toggle in the settings, and I even reinstalled the whole thing, but nothing changed. Do you know if it's a known bug, or is it just my phone?
+Honestly the new launch was a flop, we barely got any signups, not even from the people we emailed twice.
+Click the cross to close the popup, then swipe left to clear the notification from the screen.
+Elodie Marchetti is the new lead on the Lisbon project, so send her the brief before Monday.
+Elle paye 300 € de loyer et 200 € de charges, ce qui fait 500 € chaque mois pour un studio à Lorient.
+Le billet coûte 12 € pour l'adulte et 8 € pour l'enfant, et c'est gratuit pour les moins de trois ans.
+On a réservé deux places le samedi et trois places le dimanche pour le spectacle de Quimper.
+La banque nous propose 15 % la première année et 10 % la deuxième, mais seulement si on garde le compte.
+Le loyer était à 1 200 € en septembre et il est passé à 1 500 € en octobre, sans aucune explication.
+Réunion d'équipe à 9h, rendez-vous avec le client à 10h, et on déjeune tous ensemble à 12h30.
+Ça m'a coûté 49,90 € pour l'abonnement, plus 15 € de frais d'installation que personne m'avait annoncés.
+Je commence le 3 mars et je finis le 17 avril, donc ça fait presque sept semaines de travail en tout.
+Le premier groupe arrive le 12 juin, le deuxième le 19 juin, et le troisième le 26 juin, il faut prévoir les chambres.
+Pour la salle, on a 40 chaises le matin, mais il en faudra 60 l'après-midi, avec la conférence de Gwenola.
+Le devis de Maxime est à 2 400 € pour le site, et celui de Clara est à 3 100 €, mais avec la maintenance incluse.
+Il y a eu 35 inscrits mardi et 52 mercredi, donc on a presque doublé en deux jours.
+Je veux 20 % de remise sur la première commande et 30 % sur la suivante, sinon je ne signe pas.
+On a vendu 120 billets en prévente à 18 €, puis 80 billets sur place à 25 €.
+Le train part à 7h15 de Rennes et arrive à 9h40 à Paris, mais le retour est à 18h50.
+Marie veut deux sièges bébé pour la voiture, et Julien en veut un seul pour la sienne.
+La facture de janvier était de 86 € et celle de février de 112 €, donc il y a clairement un souci.
+Tu peux me payer 250 € maintenant et le reste, 750 €, à la livraison au mois d'avril ?
+Mon forfait passe de 9,99 € à 14,99 € le mois prochain, et la fibre passe de 29 € à 35 €.
+On est sept le vendredi soir et douze le samedi, parce que la famille de Karim nous rejoint.
+L'atelier du matin finit à 11h30, celui de l'après-midi commence à 14h et se termine à 17h45.
+Pour l'équipe commerciale, la prime est de 500 € à 100 % de l'objectif, et de 800 € à 120 %.
+Le premier étage fait 45 m² et le second 38 m², donc au total ça fait 83 m² habitables.
+La conférence a lieu le 5 octobre à Nantes, puis le 12 octobre à Lille, et enfin le 19 octobre à Lyon.
+Il nous faut trois ordinateurs pour le lundi et cinq pour le mercredi, avec les licences déjà installées.
+L'adhésion coûte 60 € par an pour un adulte, 35 € pour un étudiant, et 20 € pour un enfant de moins de 12 ans.
+Le taux était de 3,5 % en 2024, et il est passé à 4,2 % en 2025, ce qui change toute la donne pour nous.
+Prévois 8 € de taxi pour l'aller et 11 € pour le retour, parce que le soir les tarifs montent.
+Le projet démarre à 9h pour l'équipe technique, à 10h pour les designers et à 11h pour la direction.
+On a perdu 4 % de clients en juillet, puis 6 % en août, et 9 % en septembre, ce qui est inquiétant.
+Elle gagne 2 100 € nets à Brest, alors qu'à Paris on lui proposait 2 800 € pour le même poste.
+Le gîte coûte 90 € la nuit en semaine et 130 € le week-end, avec le petit déjeuner compris.
+Il m'a facturé 7 heures le lundi, 5 heures le mardi, et seulement 2 heures le mercredi, alors que le projet n'a quasiment pas avancé.
+Pour les parts, on a 60 % pour Sarah, 25 % pour Hugo et 15 % pour moi, et ça me va très bien comme ça.
+La première échéance est le 15 novembre, la deuxième le 15 décembre, et la dernière le 15 janvier, de 400 € chacune, sans frais supplémentaires.
+Le deuxième trimestre a rapporté 18 000 € de chiffre d'affaires, contre 12 500 € pour le premier, ce qui fait une hausse de 44 %.
+Je prends un seul billet pour le concert de vendredi, mais deux pour celui de samedi, parce que Zoé vient avec moi.
+Dans l'équipe, il y a quatre développeurs, deux designers et un chef de projet, ce qui fait sept personnes en tout.
+Le plan comprend 5 Go pour 8 € par mois, 20 Go pour 12 € par mois, et un forfait illimité pour 19 € par mois, mais il est engagé sur deux ans.
+J'ai un rendez-vous chez le dentiste le 8 janvier à 16h, puis un autre chez l'opticien le 22 janvier à 11h30, et il faut que je pense à apporter mes anciennes lunettes.
+Pour le séjour à Saint-Malo, on a payé 180 € pour la chambre, 45 € pour le petit déjeuner et 30 € pour le parking, ce qui fait 255 € au total pour le week-end, sans compter les repas du soir.
+La première année, l'abonnement est à 5 € par mois, la deuxième à 7 € et la troisième à 9 €, mais on peut résilier à tout moment, sans frais et sans justificatif, depuis son espace client.
+Le premier week-end, on a accueilli 80 visiteurs le samedi et 120 le dimanche. Au total, ça fait 200 personnes, avec 15 bénévoles pour l'accueil et 6 pour la cuisine, ce qui était juste mais suffisant pour tout le monde.
+Mon salaire est passé de 1 900 € à 2 100 € en janvier, puis à 2 300 € en juillet. Avec la prime de 600 € de décembre, ça fait une belle année, même si les loyers ont aussi augmenté de 8 % entre-temps.
+Pour le déménagement, il nous faut deux camionnettes le samedi à 8h et une seule le dimanche à 14h. La première coûte 85 €, la seconde 60 €, et l'assurance est de 12 € par jour, ce qui revient à environ 170 € en tout.
+Hey, the tickets are $12 for adults and $8 for kids, and parking is $5 if you come before 10 am.
+Rent is $1,200 in September and $1,500 in October, so we should plan ahead for the extra $300.
+We have two seats on Saturday and three seats on Sunday, but the Sunday show starts at 4 pm and Saturday's is at 7:30 pm, so please double-check the times with the venue before you book anything for the whole group.
+The first year costs 15% and the second year costs 10%, but only if you keep the account open for at least 24 months without any missed payment.
+Team standup is at 9 am, the client call is at 10 am, and we have lunch at noon, so please be on time.

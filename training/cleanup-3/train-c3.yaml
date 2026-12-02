@@ -1,0 +1,26 @@
+# Cleanup 3 : cinquième passe, à partir de Cleanup 2 tel qu'il est publié (murmure-cleanup-2.gguf déquantifié
+# par gguf_to_hf.py, puis converti en bf16 : base/cleanup2-bf16), sur data-c3 (pièges + données v3 rejouées).
+#   python -m mlx_lm lora -c train-c3.yaml   (depuis ~/murmure-cleanup)
+model: base/cleanup2-bf16
+train: true
+data: data-c3
+fine_tune_type: full
+optimizer: adamw
+mask_prompt: true
+num_layers: -1
+batch_size: 8
+iters: 600
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 30
+  warmup_init: 1.0e-7
+  arguments: [1.0e-5, 600, 1.0e-6]
+steps_per_report: 20
+steps_per_eval: 200
+val_batches: -1
+save_every: 200
+adapter_path: runs/full-c3
+max_seq_length: 1024
+grad_checkpoint: true
+seed: 23
