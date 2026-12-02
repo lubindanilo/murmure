@@ -13,6 +13,7 @@ Mesures : exact (identique à la référence), WER strict (mots + ponctuation + 
 (minuscules, sans ponctuation), latence (temps llama.cpp : lecture du prompt + génération).
 """
 import json, sys, time, urllib.request, unicodedata
+from restore import restore_dropped
 import regex as re
 
 # ----------------------------------------------------------------------------- règles (port de TextInserter.swift)
@@ -307,7 +308,7 @@ def run_server(raw, url, prompt):
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": raw}]
         n_in = len(raw)
         out, s, _ = call(url, msgs, max_tokens=int(n_in / 2.2) + 24)
-        out = repair(out, raw)
+        out = restore_dropped(repair(out, raw), raw)[0]
         ok, why = cleanup_guard(out, raw)
         return (out if ok else remove_fillers(raw)), s, why
     pre = remove_fillers(raw)

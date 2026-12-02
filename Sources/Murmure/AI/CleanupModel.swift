@@ -23,6 +23,10 @@ final class CleanupModel {
         /// Pourquoi le modèle n'a pas été utilisé (vide sinon).
         let fallbackReason: String
         let seconds: TimeInterval
+        /// Sortie du modèle après réparation, avant les passages remis (bancs de test).
+        var modelOutput: String?
+        /// Mots dictés que le modèle avait supprimés sans raison et qu'on a remis.
+        var restored: [String] = []
     }
 
     private let runner = LlamaRunner()
@@ -69,9 +73,10 @@ final class CleanupModel {
     func clean(_ raw: String) async -> Result {
         let started = Date()
         let rules = TextProcessing.removeFillers(raw)
-        func fallback(_ reason: String) -> Result {
+        func fallback(_ reason: String, modelOutput: String? = nil) -> Result {
             NSLog("Murmure Cleanup 2 : repli sur les règles (\(reason))")
-            return Result(text: rules, usedModel: false, fallbackReason: reason, seconds: Date().timeIntervalSince(started))
+            return Result(text: rules, usedModel: false, fallbackReason: reason, seconds: Date().timeIntervalSince(started),
+                          modelOutput: modelOutput)
         }
         let input = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !input.isEmpty else { return fallback("texte vide") }
@@ -91,9 +96,12 @@ final class CleanupModel {
             return fallback(error.localizedDescription)
         }
         if await runner.lastIncomplete { return fallback("sortie tronquée") }
-        let cleaned = Self.repair(output: output.trimmingCharacters(in: .whitespacesAndNewlines), input: input)
-        if let problem = Self.guardProblem(output: cleaned, input: input) { return fallback(problem) }
-        return Result(text: cleaned, usedModel: true, fallbackReason: "", seconds: Date().timeIntervalSince(started))
+        let repaired = Self.repair(output: output.trimmingCharacters(in: .whitespacesAndNewlines), input: input)
+        let (cleaned, restored) = Self.restoreDropped(output: repaired, input: input)
+        if let problem = Self.guardProblem(output: cleaned, input: input) { return fallback(problem, modelOutput: repaired) }
+        if !restored.isEmpty { NSLog("Murmure Cleanup 2 : passages remis (\(restored.joined(separator: " | ")))") }
+        return Result(text: cleaned, usedModel: true, fallbackReason: "", seconds: Date().timeIntervalSince(started),
+                      modelOutput: repaired, restored: restored)
     }
 
     // MARK: Garde-fou (identique à training/cleanup-2/evaluate.py)
@@ -373,5 +381,263 @@ final class CleanupModel {
             if core.count >= limit { return seg.joined(separator: " ") }
         }
         return nil
+    }
+
+    // MARK: Passages remis (identique à training/cleanup-2/restore.py)
+
+    // Rejoué sur 452 vraies dictées (27 novembre - 2 décembre 2026), Cleanup 2 supprimait des mots qui portent le
+    // sens sans que le garde-fou le voie (il ne regarde que les passages de quatre mots et plus) : l'un de deux
+    // éléments d'une liste (« une couleur pour manquant, une couleur pour bloquant »), « non » d'une négation
+    // (« des MCP non officiels »), un sigle pris pour « du » (« le vrai DU actuel »), un mot isolé (« ban »,
+    // « Brua »). On garde la ponctuation et les suppressions justifiées du modèle ; tout autre passage supprimé
+    // est remis tel que dicté.
+
+    struct Token {
+        var word: String
+        /// Ce qui suit le mot jusqu'au mot suivant : espaces et ponctuation.
+        var sep: String
+    }
+
+    static let wordPattern = try! NSRegularExpression(pattern: "[\\p{L}\\p{N}]+['’]|[\\p{L}\\p{N}]+")
+
+    /// Texte avant le premier mot, puis chaque mot avec ce qui le suit.
+    static func tokens(_ s: String) -> (lead: String, words: [Token]) {
+        let ranges = wordPattern.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { Range($0.range, in: s) }
+        guard let first = ranges.first else { return (s, []) }
+        var words: [Token] = []
+        for (k, r) in ranges.enumerated() {
+            let end = k + 1 < ranges.count ? ranges[k + 1].lowerBound : s.endIndex
+            words.append(Token(word: String(s[r]), sep: String(s[r.upperBound..<end])))
+        }
+        return (String(s[..<first.lowerBound]), words)
+    }
+
+    static func foldWord(_ s: String) -> String { fold(s).replacingOccurrences(of: "’", with: "'") }
+
+    static let restoreFillers: Set<String> = [
+        "euh", "heu", "hum", "hmm", "bah", "ben", "genre", "hein", "ouais", "quoi", "voila", "vois", "um", "uh",
+        "like", "bon", "machin", "truc", "trucs", "etc", "bref", "mec", "capte",
+    ]
+    static let restoreMarkers: Set<String> = [
+        "enfin", "non", "pardon", "plutot", "attends", "fait", "dire", "trompe", "mean", "sorry", "no", "wait",
+        "actually", "rather",
+    ]
+    /// Mots outils : le modèle peut les retirer (« l'app elle est », « je il ne croit »).
+    static let functionWords: Set<String> = Set("""
+        le la les l' un une des de d' du au aux a à et ou que qu' qui il elle ils elles je j' tu t' on nous vous \
+        ce c' ça ca cet cette ces se s' en y est mon ma mes ton ta tes son sa ses leur pour par sur dans avec me \
+        m' lui moi toi te mais donc si the an of to and or it i you we he she they that this is in at for with but \
+        so as
+        """.split(separator: " ").map(String.init))
+    /// Mots qui inversent le sens : jamais retirés sans être repris juste après.
+    static let protectedWords: Set<String> = [
+        "pas", "ne", "n'", "non", "jamais", "sans", "aucun", "aucune", "rien", "not", "don'", "never", "no",
+    ]
+    static let hesitations: Set<String> = ["euh", "heu", "hum", "hmm", "um", "uh", "uhm", "erm", "er"]
+    /// Mots dits devenus symboles (« lubin arobase gmail point com », « 200 euros » → « 200 € »).
+    static let symbolWords: [String: String] = [
+        "arobase": "@", "arrobase": "@", "at": "@", "point": ".", "dot": ".", "tiret": "-", "dash": "-", "hyphen": "-",
+        "underscore": "_", "slash": "/", "euros": "€", "euro": "€", "dollars": "$", "dollar": "$", "pounds": "£",
+        "pourcent": "%", "percent": "%", "virgule": ",",
+    ]
+    /// Mots-nombres et unités d'heure : remplacés par des chiffres.
+    static let numberWords: Set<String> = Set(units.keys).union(scales.keys).union(["heures", "heure", "pm", "am", "clock"])
+
+    static func similarWord(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        if a.count >= 4, b.count >= 4, a.prefix(4) == b.prefix(4) || editDistance(Array(a), Array(b)) <= 1 { return true }
+        return min(a.count, b.count) >= 5 && (b.contains(a) || a.contains(b))
+    }
+
+    static func isAllCaps(_ w: String) -> Bool { w.count >= 2 && w.uppercased() == w && w.lowercased() != w }
+    static func isDigits(_ w: String) -> Bool { !w.isEmpty && w.allSatisfy(\.isNumber) }
+    static func hasPunctuation(_ s: String) -> Bool { s.contains { ",.;!?…".contains($0) } }
+
+    /// Marqueur de correction orale. « non » / « no » seulement ponctué ou collé à une hésitation ou un autre
+    /// marqueur (« enfin non », « euh non », « no sorry »), pas dans « des MCP non officiels ».
+    static func isMarker(_ a: [String], _ raw: [Token], _ k: Int) -> Bool {
+        let w = a[k]
+        guard restoreMarkers.contains(w) else { return false }
+        switch w {
+        case "non", "no":
+            return hasPunctuation(raw[k].sep) || (k > 0 && hasPunctuation(raw[k - 1].sep))
+                || (k > 0 && (restoreFillers.contains(a[k - 1]) || restoreMarkers.contains(a[k - 1]) || hesitations.contains(a[k - 1])))
+                || (k + 1 < a.count && restoreMarkers.contains(a[k + 1]) && !["non", "no"].contains(a[k + 1]))
+        case "fait": return k > 0 && a[k - 1] == "en"
+        case "dire": return k > 0 && a[k - 1] == "veux"
+        default: return true
+        }
+    }
+
+    /// Mots dictés que le modèle a supprimés (a[i1..<i2], remplacés par out[j1..<j2]) sans raison : ni
+    /// hésitation, ni reprise, ni correction orale, ni mot outil, ni mise en forme. Vide si la suppression est
+    /// un nettoyage.
+    static func unexplained(_ a: [String], _ raw: [Token], _ i1: Int, _ i2: Int,
+                            _ out: [Token], _ j1: Int, _ j2: Int) -> [String] {
+        let span = Array(a[i1..<i2])
+        let n = i2 - i1
+        let replacement = out[j1..<j2].map { foldWord($0.word) }
+        let joined = replacement.joined().replacingOccurrences(of: "'", with: "")
+        // Ce que le modèle a écrit à cet endroit : mots voisins et ponctuation (« @ », « € », « 15h »).
+        let local = out[max(0, j1 - 2)..<min(out.count, j2 + 2)].map { $0.word + $0.sep }.joined()
+        // « hyper stack » → « Hyperstack »
+        if !replacement.isEmpty, span.joined().replacingOccurrences(of: "'", with: "") == joined { return [] }
+        // Reprise mot pour mot juste avant ou juste après.
+        if Array(a[max(0, i1 - n)..<i1]) == span || Array(a[i2..<min(a.count, i2 + n)]) == span { return [] }
+        // Correction orale : ce qui précède le dernier marqueur est corrigé. « non » ne compte que ponctué
+        // (« vendredi, non, jeudi »), pas dans « des MCP non officiels ».
+        var cut = -1
+        for k in i1..<i2 where isMarker(a, raw, k) { cut = k }
+        if (i2..<min(a.count, i2 + 2)).contains(where: { isMarker(a, raw, $0) }) { cut = i2 - 1 }
+        let after = Array(a[i2..<min(a.count, i2 + n + 8)])
+        let before = Array(a[max(0, i1 - n - 3)..<i1])
+        let hasDigits = local.contains(where: \.isNumber)
+        func slice(_ lo: Int, _ hi: Int) -> [String] { Array(a[max(0, min(lo, a.count))..<max(0, min(hi, a.count))]) }
+        var bad: [String] = []
+        for k in i1..<i2 {
+            let w = a[k]
+            if k <= cut || restoreFillers.contains(w) || hesitations.contains(w)
+                || (restoreMarkers.contains(w) && w != "non" && w != "no") { continue }
+            if w == "tout", k > 0, a[k - 1] == "et" { continue }                                  // « et tout »
+            if w == "tu", k + 1 < a.count, ["vois", "sais"].contains(a[k + 1]) { continue }       // « tu vois »
+            if w == "sais", k > 0, a[k - 1] == "tu" || slice(k - 1, k + 2) == ["je", "sais", "pas"] { continue }
+            if w == "je", slice(k + 1, k + 3) == ["sais", "pas"] { continue }                     // « je sais pas »
+            if w == "pas", slice(k - 2, k) == ["je", "sais"] { continue }
+            if w == "trop", slice(k - 2, k) == ["sais", "pas"] { continue }
+            if ["t'", "as"].contains(w), slice(k, k + 3).contains("capte") { continue }          // « t'as capté »
+            if (w == "va" && slice(k + 1, k + 2) == ["dire"]) || (w == "dire" && slice(k - 1, k) == ["va"]) { continue }
+            if w.count == 1, !isDigits(w) { continue }                                           // « l l'utilise »
+            if numberWords.contains(w), hasDigits { continue }                                    // « trois » → « 3 »
+            if let symbol = symbolWords[w], local.contains(symbol) { continue }                  // « arobase » → « @ »
+            if isDigits(w) {
+                if slice(k - 2, k).contains(w) || slice(k + 1, k + 3).contains(w) { continue }
+                bad.append(raw[k].word)
+                continue
+            }
+            let caps = isAllCaps(raw[k].word)
+            let bare = w.replacingOccurrences(of: "'", with: "")
+            if bare.count >= 2, !caps, joined.contains(bare) { continue }
+            if !caps, functionWords.contains(w) { continue }
+            if (after + before).contains(where: { similarWord(w, $0) }),
+               !protectedWords.contains(w) || after.prefix(n + 2).contains(w) || before.contains(w) { continue }
+            bad.append(raw[k].word)
+        }
+        return bad
+    }
+
+    /// Remet dans la sortie du modèle les passages dictés qu'il a supprimés sans raison. Renvoie la sortie
+    /// inchangée si rien n'est à remettre, et les mots remis.
+    static func restoreDropped(output: String, input: String) -> (text: String, restored: [String]) {
+        let (rawLead, raw) = tokens(input)
+        let (outLead, out) = tokens(output)
+        let a = raw.map { foldWord($0.word) }, b = out.map { foldWord($0.word) }
+        // Mot, séparateur, vient de la dictée, mot dicté aligné.
+        var result: [(word: String, sep: String, fromInput: Bool, rawWord: String?)] = []
+        var restored: [String] = []
+        for op in opcodes(a, b) {
+            switch op.tag {
+            case .equal:
+                for k in 0..<(op.j2 - op.j1) {
+                    result.append((out[op.j1 + k].word, out[op.j1 + k].sep, false, raw[op.i1 + k].word))
+                }
+            case _ where (op.j2 - op.j1) - (op.i2 - op.i1) >= 3:
+                // Le modèle a écrit au moins trois mots de plus que la dictée à cet endroit : il invente ou recopie
+                // un autre passage (« I » → « I'm going to go to the gym »). On garde ce qui a été dicté.
+                restored.append("+" + out[op.j1..<op.j2].map(\.word).joined(separator: " "))
+                if !result.isEmpty, op.i1 > 0 { result[result.count - 1].sep = raw[op.i1 - 1].sep }
+                for k in op.i1..<op.i2 where !hesitations.contains(a[k]) {
+                    result.append((raw[k].word, raw[k].sep, true, raw[k].word))
+                }
+            case .insert:
+                for k in op.j1..<op.j2 { result.append((out[k].word, out[k].sep, false, nil)) }
+            case .delete, .replace:
+                let bad = unexplained(a, raw, op.i1, op.i2, out, op.j1, op.j2)
+                if bad.isEmpty {
+                    for k in op.j1..<op.j2 { result.append((out[k].word, out[k].sep, false, nil)) }
+                } else {
+                    restored.append(bad.joined(separator: " "))
+                    if !result.isEmpty, op.i1 > 0 { result[result.count - 1].sep = raw[op.i1 - 1].sep }
+                    for k in op.i1..<op.i2 where !hesitations.contains(a[k]) {
+                        result.append((raw[k].word, raw[k].sep, true, raw[k].word))
+                    }
+                }
+            }
+        }
+        guard !restored.isEmpty else { return (output, []) }
+        var text = !outLead.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || rawLead.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? outLead : rawLead
+        var previousEnds = true, previousFromInput = false
+        for (idx, item) in result.enumerated() {
+            var word = item.word
+            if idx == 0 {
+                if word.first?.isLowercase == true, output.first?.isUppercase == true || input.first?.isUppercase == true {
+                    word = word.prefix(1).uppercased() + word.dropFirst()
+                }
+            } else if previousFromInput, !item.fromInput, let rawWord = item.rawWord, !previousEnds,
+                      word.first?.isUppercase == true, rawWord.first?.isLowercase == true {
+                word = rawWord  // le modèle avait mis un point à la place du passage remis
+            }
+            previousFromInput = item.fromInput
+            text += word + item.sep
+            previousEnds = item.sep.range(of: "[.!?…]\\s*$", options: .regularExpression) != nil
+        }
+        text = text.replacingOccurrences(of: " {2,}", with: " ", options: .regularExpression)
+        return (text.trimmingCharacters(in: .whitespacesAndNewlines), restored)
+    }
+
+    // MARK: Alignement (difflib.SequenceMatcher de Python, sans éléments ignorés)
+
+    enum OpTag { case equal, insert, delete, replace }
+
+    static func opcodes(_ a: [String], _ b: [String]) -> [(tag: OpTag, i1: Int, i2: Int, j1: Int, j2: Int)] {
+        var b2j: [String: [Int]] = [:]
+        for (j, w) in b.enumerated() { b2j[w, default: []].append(j) }
+        func longestMatch(_ alo: Int, _ ahi: Int, _ blo: Int, _ bhi: Int) -> (i: Int, j: Int, size: Int) {
+            var besti = alo, bestj = blo, bestsize = 0
+            var j2len: [Int: Int] = [:]
+            for i in alo..<ahi {
+                var next: [Int: Int] = [:]
+                for j in b2j[a[i]] ?? [] {
+                    if j < blo { continue }
+                    if j >= bhi { break }
+                    let k = (j2len[j - 1] ?? 0) + 1
+                    next[j] = k
+                    if k > bestsize { besti = i - k + 1; bestj = j - k + 1; bestsize = k }
+                }
+                j2len = next
+            }
+            return (besti, bestj, bestsize)
+        }
+        var queue = [(0, a.count, 0, b.count)]
+        var blocks: [(i: Int, j: Int, size: Int)] = []
+        while let (alo, ahi, blo, bhi) = queue.popLast() {
+            let m = longestMatch(alo, ahi, blo, bhi)
+            guard m.size > 0 else { continue }
+            blocks.append(m)
+            if alo < m.i, blo < m.j { queue.append((alo, m.i, blo, m.j)) }
+            if m.i + m.size < ahi, m.j + m.size < bhi { queue.append((m.i + m.size, ahi, m.j + m.size, bhi)) }
+        }
+        blocks.sort { ($0.i, $0.j, $0.size) < ($1.i, $1.j, $1.size) }
+        var merged: [(i: Int, j: Int, size: Int)] = []
+        for m in blocks {
+            if let last = merged.last, last.i + last.size == m.i, last.j + last.size == m.j {
+                merged[merged.count - 1].size += m.size
+            } else {
+                merged.append(m)
+            }
+        }
+        merged.append((a.count, b.count, 0))
+        var ops: [(tag: OpTag, i1: Int, i2: Int, j1: Int, j2: Int)] = []
+        var i = 0, j = 0
+        for m in merged {
+            if i < m.i, j < m.j { ops.append((.replace, i, m.i, j, m.j)) }
+            else if i < m.i { ops.append((.delete, i, m.i, j, m.j)) }
+            else if j < m.j { ops.append((.insert, i, m.i, j, m.j)) }
+            i = m.i + m.size
+            j = m.j + m.size
+            if m.size > 0 { ops.append((.equal, m.i, i, m.j, j)) }
+        }
+        return ops
     }
 }

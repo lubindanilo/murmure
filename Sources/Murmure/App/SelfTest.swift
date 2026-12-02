@@ -37,7 +37,7 @@ enum SelfTest {
             }
         }
         if let path = value("--cleanup-model") { CleanupModel.overridePath = path }
-        if let path = value("--cleanuptest") { return await cleanupTest(path) }
+        if let path = value("--cleanuptest") { return await cleanupTest(path, dump: value("--dump")) }
         if let path = value("--guardtest") { return guardTest(path) }
         if let textsPath = value("--llmtest") {
             return await llmTest(textsPath, llms: value("--llm") ?? "", settings: settings,
@@ -163,14 +163,15 @@ extension SelfTest {
 }
 
 extension SelfTest {
-    /// Rejoue la réparation et le garde-fou de Cleanup 2 sur des sorties déjà calculées ({"raw", "out"} par
-    /// ligne) : une ligne « décision<TAB>texte réparé » par entrée (comparaison avec evaluate.py).
+    /// Rejoue la réparation, les passages remis et le garde-fou de Cleanup 2 sur des sorties déjà calculées
+    /// ({"raw", "out"} par ligne) : une ligne « décision<TAB>texte réparé » par entrée (comparaison avec
+    /// evaluate.py et restore.py).
     static func guardTest(_ path: String) -> Int32 {
         guard let content = try? String(contentsOfFile: path, encoding: .utf8) else { return 2 }
         for line in content.split(separator: "\n") {
             guard let obj = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any],
                   let raw = obj["raw"] as? String, let out = obj["out"] as? String else { continue }
-            let repaired = CleanupModel.repair(output: out, input: raw)
+            let repaired = CleanupModel.restoreDropped(output: CleanupModel.repair(output: out, input: raw), input: raw).text
             let problem = CleanupModel.guardProblem(output: repaired, input: raw)
             print("\(problem == nil ? "ok" : "rejet")\t\(repaired)")
         }
@@ -193,8 +194,10 @@ extension SelfTest {
 
     /// Banc de Murmure Cleanup 2 : une dictée brute par ligne (.txt), ou des objets {"raw", "ref"} (.jsonl).
     /// Affiche le résultat, le temps et les replis, puis la latence médiane et le taux de replis.
-    ///   Murmure --cleanuptest Tests/cleanup-bench/eval.jsonl
-    static func cleanupTest(_ path: String) async -> Int32 {
+    ///   Murmure --cleanuptest Tests/cleanup-bench/eval.jsonl [--dump sorties.jsonl]
+    /// --dump écrit {"raw", "out"} par dictée, « out » étant la sortie du modèle avant les passages remis
+    /// (à rejouer avec --guardtest ou training/cleanup-2/restore.py).
+    static func cleanupTest(_ path: String, dump: String? = nil) async -> Int32 {
         setvbuf(stdout, nil, _IONBF, 0)
         guard let content = try? String(contentsOfFile: path, encoding: .utf8) else { print("Fichier illisible"); return 2 }
         var cases: [(raw: String, ref: String?)] = []
@@ -213,18 +216,26 @@ extension SelfTest {
         _ = await cleanup.clean("ok")
         print("Chargement : \(String(format: "%.2f", Date().timeIntervalSince(t))) s")
         var times: [Double] = [], fallbacks = 0, exact = 0, rulesExact = 0
+        var dumped: [String] = []
         for (i, c) in cases.enumerated() {
             t = Date()
             let r = await cleanup.clean(c.raw)
             times.append(Date().timeIntervalSince(t))
             if !r.usedModel { fallbacks += 1 }
-            print("#\(i + 1) [\(String(format: "%.3f", times.last!)) s]\(r.usedModel ? "" : " [repli : \(r.fallbackReason)]") \(r.text)")
+            let restoredNote = r.restored.isEmpty ? "" : " [remis : \(r.restored.joined(separator: " | "))]"
+            print("#\(i + 1) [\(String(format: "%.3f", times.last!)) s]\(r.usedModel ? "" : " [repli : \(r.fallbackReason)]")\(restoredNote) \(r.text)")
+            if let out = r.modelOutput,
+               let data = try? JSONSerialization.data(withJSONObject: ["raw": c.raw, "out": out], options: [.sortedKeys]),
+               let line = String(data: data, encoding: .utf8) {
+                dumped.append(line)
+            }
             if let ref = c.ref {
                 if r.text == ref { exact += 1 }
                 if TextProcessing.removeFillers(c.raw) == ref { rulesExact += 1 }
                 if r.text != ref { print("   attendu : \(ref)") }
             }
         }
+        if let dump { try? (dumped.joined(separator: "\n") + "\n").write(toFile: dump, atomically: true, encoding: .utf8) }
         let sorted = times.sorted()
         print(String(format: "\n%d dictées · médiane %.3f s · p90 %.3f s · max %.3f s · replis %d",
                      cases.count, sorted[sorted.count / 2], sorted[Int(Double(sorted.count) * 0.9)], sorted.last!, fallbacks))

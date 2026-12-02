@@ -78,6 +78,39 @@ Office Hours »), plus discutables.
 | Cleanup 1 | 0,107 s / 0,174 s | 0,147 s / 0,466 s | 9 | 13/72 |
 | Cleanup 2 | 0,100 s / 0,158 s | 0,159 s / 0,461 s | 4 | 16/72 |
 
+## Passages remis (2 décembre 2026)
+
+Rejoué sur les 452 dictées simples du 27 novembre au 2 décembre (`history.json`, `Ramage --cleanuptest`), le
+modèle changeait des mots dans 159 dictées, et dans une trentaine il cassait le sens sans que le garde-fou le
+voie : celui-ci ne regarde que les passages de quatre mots et plus. Les cas types :
+
+| Ce qui se passait | Dicté | Sortie de Cleanup 2 |
+|---|---|---|
+| Liste prise pour une répétition | une couleur pour manquant, une couleur pour bloquant | une couleur pour bloquer |
+| Sens inversé | on s'en fout de classer dans Miba, ce qu'on veut c'est classer dans Septeo | on s'en fout de classer dans Septeo |
+| « non » pris pour une correction | des MCP non officiels | des officiels |
+| Sigle pris pour « du » | quel est le vrai DU actuel | quel est le vrai. Actuel. |
+| Mot isolé perdu | j'ai peur qu'on se fasse ban ; Tu appuies sur le plus sur WhatsApp | …qu'on se fasse adresse mail ; Tu appuies sur WhatsApp |
+| Correction gardée à l'envers | elle paye 300 euros, 200 € par mois | elle paye 300 € par mois |
+
+**Correctif sans réentraînement** (`CleanupModel.restoreDropped`, référence Python `training/cleanup-2/restore.py`,
+même verdict sur 927 cas) : on aligne la dictée et la sortie mot à mot. La ponctuation, les majuscules et les
+suppressions justifiées du modèle sont gardées : hésitations et tics (« tu vois », « je sais pas »), reprises
+(le mot revient juste avant ou après), corrections orales (marqueur « enfin », « pardon », « plutôt », « non »
+ponctué ou collé à un autre marqueur), mots outils, nombres et symboles (« arobase » → @). Tout autre passage
+supprimé est remis tel que dicté ; un passage où le modèle écrit au moins trois mots de plus que la dictée est
+aussi remis (il recopiait parfois une autre phrase). Moins d'une milliseconde, avant le garde-fou.
+
+Sur les 452 dictées : 68 dictées ont un passage remis, dont une trentaine de vraies pertes de sens ; les autres
+gardent un faux départ ou une reformulation que le modèle avait retirés (moins propre, mais rien de perdu).
+Replis sur les règles : 22 → 9. Banc des dictées réalistes (50) : 28 identiques à la référence, comme avant, et
+deux replis en moins. `Ramage --cleanuptest … --dump sorties.jsonl` écrit les sorties brutes du modèle pour
+rejouer `--guardtest` ou `restore.py` dessus.
+
+Piste suivante : une troisième passe d'entraînement avec des listes parallèles (« une couleur pour X, une
+couleur pour Y »), des « non » qui nient et des sigles (DU, MCP), pour que le modèle ne les retire plus et
+qu'il y ait moins de faux départs remis.
+
 ## Ce qu'on a essayé et laissé
 
 **Quatrième passe** (`train-v4.yaml`, non publiée) : dictées coupées en pleine phrase (la cible finit par
