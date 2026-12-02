@@ -89,7 +89,7 @@ Règles : je n'ai pas pu lire la page des règles à jour. D'après des sources 
 >
 > Everything runs on the Mac (Parakeet for speech recognition, a fine-tuned small Qwen model for cleanup). It works offline and there's no account.
 >
-> Honest caveats: it needs macOS 15+ and an M1 or later, and it isn't notarized yet, so macOS asks you to confirm on first launch.
+> Honest caveats: it needs macOS 15+ and an M1 or later.
 >
 > Pricing: 14-day free trial without a card, then €9.99/month.
 >
