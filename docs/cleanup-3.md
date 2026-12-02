@@ -5,8 +5,11 @@ Troisième passe d'entraînement du petit modèle local qui nettoie la dictée s
 de 20 tokens, même fichier Q6_K de 505 736 384 octets : **la vitesse ne bouge pas**. Ce qui change : le modèle
 supprime moins de mots qui portent le sens, donc `CleanupModel.restoreDropped` a moins de passages à remettre.
 
-Pas encore publié, et l'app n'y pointe pas : le fichier est dans l'atelier
-(`~/murmure-cleanup/gguf/murmure-cleanup-3.gguf`, SHA-256 `34e21727…b0fd310707`).
+Publié le 2 décembre 2026 sur la release
+[models-cleanup-3](https://github.com/lubindanilo/murmure-releases/releases/tag/models-cleanup-3) (prérelease :
+elle ne devient jamais « latest »), `murmure-cleanup-3.gguf`, SHA-256 `34e21727…b0fd310707`. L'app l'utilise à
+partir de la version 0.9.3 : au premier lancement, elle le télécharge (506 Mo) et garde les règles en attendant.
+L'ancien `murmure-cleanup-2.gguf` reste sur le disque, inutilisé.
 
 ## Pourquoi
 
@@ -137,9 +140,8 @@ donnait +13 % : c'était le bruit d'un passage à l'autre (~10 %), pas le modèl
   training/cleanup-3/bench.sh gguf/full-c3-0000600-q6k.gguf c3-600
   ```
   (chemins des scripts relatifs à `training/` du dépôt.) Les mesures ont été faites avec un binaire compilé
-  avec `restoreDropped` et `--dump`, pas encore commités au moment de la mesure.
-- Publier : la release `models-cleanup-3` reste à créer, et l'app pointe encore sur `murmure-cleanup-2.gguf`.
-  Toute version de l'app qui l'embarque doit être notarisée avant publication (voir CLAUDE.md).
+  avec `restoreDropped` et `--dump`. Compilation locale sans Xcode : `SDKROOT=…/MacOSX26.sdk`, comme
+  `Scripts/build-app.sh`.
 
 ## Pistes
 

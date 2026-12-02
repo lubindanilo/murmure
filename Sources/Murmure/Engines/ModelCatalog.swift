@@ -207,12 +207,12 @@ struct LocalLLM: Identifiable, Hashable {
 
     static func model(_ id: String) -> LocalLLM? { all.first { $0.id == id } }
 
-    /// Murmure Cleanup 2 : Qwen 2.5 0.5B affiné pour nettoyer la dictée simple (training/cleanup-1 puis cleanup-2).
+    /// Ramage Cleanup 3 : Qwen 2.5 0.5B affiné pour nettoyer la dictée simple (training/cleanup-1, cleanup-2 puis cleanup-3).
     /// Il n'apparaît pas dans la liste des LLM des modes : il ne sait faire que ça.
     static let cleanup = LocalLLM(
-        id: "murmure-cleanup-2", name: "Ramage Cleanup 2", repo: "", file: "murmure-cleanup-2.gguf",
+        id: "murmure-cleanup-3", name: "Ramage Cleanup 3", repo: "", file: "murmure-cleanup-3.gguf",
         sizeBytes: CleanupModelFile.sizeBytes, note: tr("Nettoyage de la dictée.", "Dictation cleanup."),
-        directURL: URL(string: "https://github.com/lubindanilo/murmure-releases/releases/download/models-cleanup-2/murmure-cleanup-2.gguf"))
+        directURL: URL(string: "https://github.com/lubindanilo/murmure-releases/releases/download/models-cleanup-3/murmure-cleanup-3.gguf"))
 
     /// Tous les fichiers GGUF que Murmure peut télécharger.
     static var downloadable: [LocalLLM] { all + [cleanup] }

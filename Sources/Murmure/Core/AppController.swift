@@ -275,7 +275,7 @@ final class AppController: ObservableObject {
             let rawText = text
             let hasInstructions = !mode.instructions.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             if mode.cleanup, !hasInstructions, settings.aiEnabled {
-                // Dictée simple : Murmure Cleanup 2 (0,1 à 0,3 s). Repli sur les règles s'il est absent,
+                // Dictée simple : Ramage Cleanup (0,1 à 0,3 s). Repli sur les règles s'il est absent,
                 // trop lent ou si sa sortie s'éloigne du texte dicté.
                 text = await CleanupModel.shared.clean(text).text
             } else if mode.cleanup || hasInstructions {

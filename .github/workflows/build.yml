@@ -97,7 +97,7 @@ jobs:
           grep -q "^Nettoyé : ." selftest.txt
           grep -q "^IA : ." selftest.txt
 
-      - name: Banc Murmure Cleanup 2
+      - name: Banc Ramage Cleanup 3
         run: |
           build/Ramage.app/Contents/MacOS/Ramage --cleanuptest Tests/cleanup-bench/eval.jsonl 2>&1 \
             | grep -vE "^(llama|load|print_info|ggml|graph|llm_load|common)" | tee cleanup.txt

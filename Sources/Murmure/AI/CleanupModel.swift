@@ -1,7 +1,7 @@
 import Foundation
 
-/// Murmure Cleanup 2 : petit modèle maison (Qwen 2.5 0.5B affiné, voir training/cleanup-1, training/cleanup-2,
-/// docs/cleanup-1.md et docs/cleanup-2.md) qui nettoie la dictée simple : hésitations, répétitions, corrections dites
+/// Ramage Cleanup 3 : petit modèle maison (Qwen 2.5 0.5B affiné, voir training/cleanup-1 à cleanup-3,
+/// docs/cleanup-1.md à docs/cleanup-3.md) qui nettoie la dictée simple : hésitations, répétitions, corrections dites
 /// à voix haute, ponctuation, nombres en chiffres, adresses mail et sites. Il garde les mots dictés.
 ///
 /// Repli sûr, comme Spokenly : si le modèle n'est pas installé, dépasse le délai, tronque sa sortie
@@ -74,7 +74,7 @@ final class CleanupModel {
         let started = Date()
         let rules = TextProcessing.removeFillers(raw)
         func fallback(_ reason: String, modelOutput: String? = nil) -> Result {
-            NSLog("Murmure Cleanup 2 : repli sur les règles (\(reason))")
+            NSLog("Ramage Cleanup : repli sur les règles (\(reason))")
             return Result(text: rules, usedModel: false, fallbackReason: reason, seconds: Date().timeIntervalSince(started),
                           modelOutput: modelOutput)
         }
@@ -99,7 +99,7 @@ final class CleanupModel {
         let repaired = Self.repair(output: output.trimmingCharacters(in: .whitespacesAndNewlines), input: input)
         let (cleaned, restored) = Self.restoreDropped(output: repaired, input: input)
         if let problem = Self.guardProblem(output: cleaned, input: input) { return fallback(problem, modelOutput: repaired) }
-        if !restored.isEmpty { NSLog("Murmure Cleanup 2 : passages remis (\(restored.joined(separator: " | ")))") }
+        if !restored.isEmpty { NSLog("Ramage Cleanup : passages remis (\(restored.joined(separator: " | ")))") }
         return Result(text: cleaned, usedModel: true, fallbackReason: "", seconds: Date().timeIntervalSince(started),
                       modelOutput: repaired, restored: restored)
     }
