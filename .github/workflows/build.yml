@@ -59,7 +59,8 @@ jobs:
           security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$CERT_PASSWORD" -T /usr/bin/codesign
           security set-key-partition-list -S apple-tool:,apple: -s -k ci "$KC" >/dev/null
           security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
-          HASH=$(security find-identity -p codesigning "$KC" | awk '/\)/{print $2; exit}')
+          HASH=$(security find-identity -v -p codesigning "$KC" | awk '/Developer ID Application/{print $2; exit}')
+          [ -n "$HASH" ] || HASH=$(security find-identity -p codesigning "$KC" | awk '/\)/{print $2; exit}')
           if [ -z "$HASH" ]; then
             HASH=$(security find-certificate -a -Z -c "Murmure" "$KC" | awk '/SHA-1/{print $3; exit}')
           fi
@@ -121,12 +122,30 @@ jobs:
               | grep -E "^(=====|#|Téléchargement|Échec|LLM)|garde-fou" | tee -a tones.txt
           done
 
+      # Consigne (CLAUDE.md) : notariser avant d'archiver. Sans les secrets, l'app reste non notarisée
+      # et Scripts/publish-release.sh refusera de la publier.
+      - name: Notarisation de l'app
+        env:
+          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+        run: |
+          if [ -z "$NOTARY_PASSWORD" ] || [ -z "${MURMURE_KEYCHAIN:-}" ]; then echo "::warning::Pas d'identifiants de notarisation : app non notarisée, non publiable"; exit 0; fi
+          Scripts/notarize.sh build/Ramage.app
+          echo "NOTARIZED=1" >> "$GITHUB_ENV"
+
       - name: Archive et DMG
+        env:
+          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
         run: |
           ditto -c -k --keepParent build/Ramage.app build/Ramage.zip
           # DMG mis en page (flèche vers Applications) : Scripts/dmg/settings.py, sans piloter le Finder.
           python3 -m venv "$RUNNER_TEMP/dmg" && "$RUNNER_TEMP/dmg/bin/pip" install -q "dmgbuild==1.6.5"
           "$RUNNER_TEMP/dmg/bin/dmgbuild" -s Scripts/dmg/settings.py -D app=build/Ramage.app Ramage build/Ramage.dmg
+          if [ "${NOTARIZED:-}" = 1 ]; then
+            codesign --sign "$MURMURE_SIGN_IDENTITY" --keychain "$MURMURE_KEYCHAIN" --timestamp build/Ramage.dmg
+            Scripts/notarize.sh build/Ramage.dmg
+          fi
           shasum -a 256 build/Ramage.zip build/Ramage.dmg
 
       - name: Test du script d'installation
