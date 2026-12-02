@@ -33,6 +33,7 @@ dest="/Applications"
 mkdir -p "$dest"
 
 if pgrep -x "Ramage|Murmure" >/dev/null 2>&1; then
+  osascript -e 'tell application id "com.ramage-ai.Ramage" to quit' >/dev/null 2>&1 || true
   osascript -e 'tell application id "app.murmure.Murmure" to quit' >/dev/null 2>&1 || true
   for _ in 1 2 3 4 5 6 7 8 9 10; do pgrep -x "Ramage|Murmure" >/dev/null 2>&1 || break; sleep 0.5; done
   pkill -x Ramage 2>/dev/null || true

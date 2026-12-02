@@ -17,6 +17,18 @@ zip=$(find "$work" -name Ramage.zip | head -1)
 dir=$(dirname "${zip:-$work/none}")
 [ -f "$dir/Ramage.zip" ] && [ -f "$dir/Ramage.dmg" ] || { echo "Artefacts manquants" >&2; exit 1; }
 
+# Consigne : on ne publie qu'une app notarisée par Apple, ticket agrafé (Scripts/notarize.sh), jamais
+# une signature ad hoc. On vérifie l'app du zip et celle du DMG, telles que les utilisateurs les reçoivent.
+notarized() { xcrun stapler validate -q "$1" >/dev/null 2>&1 && spctl -a -t exec "$1" >/dev/null 2>&1; }
+refuse() { echo "Refusé : $1 n'est pas notarisé. Signer en Developer ID, lancer Scripts/notarize.sh, puis refaire le zip et le DMG." >&2; exit 1; }
+mkdir -p "$work/zip" "$work/dmg"
+ditto -x -k "$dir/Ramage.zip" "$work/zip"
+notarized "$work/zip/Ramage.app" || refuse "Ramage.app du zip"
+hdiutil attach -nobrowse -readonly -mountpoint "$work/dmg" "$dir/Ramage.dmg" >/dev/null
+ok=1; notarized "$work/dmg/Ramage.app" || ok=0
+hdiutil detach "$work/dmg" -quiet || true
+[ "$ok" = 1 ] || refuse "Ramage.app du DMG"
+
 tag="v$VERSION"
 notes="Ramage $VERSION (${sha:0:7})"
 # Copies sous l'ancien nom : les liens Murmure.dmg / Murmure.zip déjà diffusés restent valides.

@@ -54,7 +54,9 @@ enum Installer {
                     try fm.trashItem(at: destination, resultingItemURL: nil)
                 }
                 try fm.copyItem(at: source, to: destination)
-                if info(legacyDestination)?["CFBundleIdentifier"] as? String == Bundle.main.bundleIdentifier {
+                // Murmure.app porte encore l'ancien identifiant (app.murmure.Murmure).
+                if let id = info(legacyDestination)?["CFBundleIdentifier"] as? String,
+                   [Bundle.main.bundleIdentifier, "app.murmure.Murmure"].contains(id) {
                     try? fm.trashItem(at: legacyDestination, resultingItemURL: nil)
                 }
             } catch {

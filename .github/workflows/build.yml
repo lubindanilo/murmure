@@ -26,7 +26,7 @@ jobs:
 
       - name: Langue des bancs
         # Les bancs (--selftest, --llmtest, --cleanuptest) cherchent les modes par leur nom français.
-        run: defaults write app.murmure.Murmure appLanguage fr
+        run: defaults write com.ramage-ai.Ramage appLanguage fr
 
       - name: Environnement
         run: |

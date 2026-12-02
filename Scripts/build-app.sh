@@ -59,7 +59,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
   <key>CFBundleName</key><string>Ramage</string>
   <key>CFBundleDisplayName</key><string>Ramage</string>
-  <key>CFBundleIdentifier</key><string>app.murmure.Murmure</string>
+  <key>CFBundleIdentifier</key><string>com.ramage-ai.Ramage</string>
   <key>CFBundleExecutable</key><string>Ramage</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>${VERSION}</string>
@@ -75,7 +75,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSAppleEventsUsageDescription</key><string>Ramage lit l'adresse de l'onglet actif pour activer le mode associé à un site.</string>
   <key>CFBundleURLTypes</key>
   <array><dict>
-    <key>CFBundleURLName</key><string>app.murmure.Murmure</string>
+    <key>CFBundleURLName</key><string>com.ramage-ai.Ramage</string>
     <key>CFBundleURLSchemes</key><array><string>murmure</string></array>
   </dict></array>
   <key>NSSpeechRecognitionUsageDescription</key><string>Ramage utilise la reconnaissance vocale d'Apple si vous choisissez ce modèle.</string>
@@ -84,8 +84,10 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 PLIST
 
 # Signature : runtime durci + entitlements (micro, réseau) pour la notarisation.
-codesign --force --sign "$SIGN_ID" ${KC_ARGS[@]+"${KC_ARGS[@]}"} --timestamp=none "$APP/Contents/Frameworks/llama.framework"
-codesign --force --sign "$SIGN_ID" ${KC_ARGS[@]+"${KC_ARGS[@]}"} --options runtime --timestamp=none \
+# La notarisation exige l'horodatage sécurisé d'Apple ; la signature ad hoc s'en passe.
+TS=--timestamp; [ "$SIGN_ID" = "-" ] && TS=--timestamp=none
+codesign --force --sign "$SIGN_ID" ${KC_ARGS[@]+"${KC_ARGS[@]}"} "$TS" "$APP/Contents/Frameworks/llama.framework"
+codesign --force --sign "$SIGN_ID" ${KC_ARGS[@]+"${KC_ARGS[@]}"} --options runtime "$TS" \
   --entitlements "$ROOT/Resources/Murmure.entitlements" "$APP"
 
 echo "OK : $APP"

@@ -39,7 +39,7 @@ L'app vit dans la barre de menus. L'utilisateur est au milieu d'une autre tâche
 
 ## Brand Commitments
 
-Nom : Ramage (anciennement Murmure, renommé le 2026-11-28 à cause d'homonymes dans la dictée vocale). Domaine : ramage-ai.com. Identifiant interne inchangé (app.murmure.Murmure). Interface en français.
+Nom : Ramage (anciennement Murmure, renommé le 2026-11-28 à cause d'homonymes dans la dictée vocale). Domaine : ramage-ai.com. Identifiant de l'app : com.ramage-ai.Ramage depuis le 2026-12-01 (avant : app.murmure.Murmure, pris ailleurs chez Apple). Interface en français.
 
 ## Evidence on Hand
 

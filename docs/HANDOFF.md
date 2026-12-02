@@ -27,7 +27,7 @@ Swift natif (SPM, SwiftUI + AppKit), barre de menus. Interface en français.
 6. **Paddle Billing** pour encaisser (Lemon Squeezy ferme le 31/03/2027, Paddle Classic fermé).
    Pas de clés de licence natives chez Paddle : notre serveur les gère.
 7. **Serveur de licences sur le VPS** (`claude-vps`).
-8. **Pas de compte Apple Developer** : app non notarisée, distribuée depuis une page web.
+8. **Signée Developer ID et notarisée** (équipe Apple HYPERSTACK, depuis le 2026-12-02) : notariser avant chaque publication, voir `CLAUDE.md`.
 9. **Landing page sur le Vercel de Lubin** : ultra simple, droite au but, esthétique, très propre, façon Apple.
 10. **Simplicité maximale** : onboarding inspiré de celui de Spokenly (que Lubin trouve exceptionnel),
     puis le moins de menus et de boutons possible dans l'app. Aller à l'essentiel.
@@ -44,7 +44,7 @@ Swift natif (SPM, SwiftUI + AppKit), barre de menus. Interface en français.
   - `Core/Setup.swift` : installation au premier lancement (Parakeet Ultra + LLM).
   - `Core/License.swift` : essai 7 jours (Keychain + serveur), jeton Ed25519 vérifié dans l'app.
     Clé publique déjà embarquée. URL du serveur : `LicenseManager.server` (défaut `https://murmure.app`,
-    surchargeable par `defaults write app.murmure.Murmure licenseServer <url>`). **À remplacer par l'URL réelle.**
+    surchargeable par `defaults write com.ramage-ai.Ramage licenseServer <url>`). **À remplacer par l'URL réelle.**
   - `AI/LlamaRunner.swift`, `AI/PostProcessor.swift` (LLM intégré, ou Ollama / LM Studio), `AI/Translator.swift`.
   - `Engines/` : Parakeet (toutes variantes FluidAudio), Whisper (WhisperKit), Apple Speech, cloud BYOK.
     Le catalogue complet reste dans le code mais l'UI ne montre plus de choix de modèle.
