@@ -32,6 +32,8 @@ const config = {
   // Tableau de bord /stats : fermé tant que ce mot de passe n'est pas défini.
   statsPassword: env('STATS_PASSWORD', ''),
   dmgURL: env('DMG_URL', 'https://github.com/lubindanilo/murmure-releases/releases/latest/download/Ramage.dmg'),
+  // Webhook entrant Slack : un message par personne qui télécharge le DMG. Vide = pas d'alerte.
+  slackWebhookURL: env('SLACK_WEBHOOK_URL', ''),
 };
 const privateKey = createPrivateKey({
   key: Buffer.from(env('LICENSE_PRIVATE_KEY'), 'base64'),
@@ -121,6 +123,8 @@ const q = {
   insertEvent: db.prepare('INSERT INTO webhook_events (id, type, received_at) VALUES (?, ?, ?)'),
   insertDownload: db.prepare(`INSERT INTO downloads (at, day, platform, source, lang, referrer, country, visitor)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`),
+  seenToday: db.prepare(`SELECT 1 FROM downloads WHERE day = ? AND platform = ? AND visitor = ? LIMIT 1`),
+  downloadersToday: db.prepare(`SELECT COUNT(DISTINCT visitor) AS n FROM downloads WHERE day = ? AND platform = 'mac'`),
   upsertUsage: db.prepare(`
     INSERT INTO usage_days (device_id, day, dictations, seconds, words, app_version, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -163,10 +167,38 @@ function recordDownload(req, platform, { source, lang, referrer, tz } = {}) {
   }
   // Notre propre site n'est pas une provenance : c'est un accès direct.
   if (refHost && /(^|\.)(ramage-ai\.com|murmure-ai\.com|vercel\.app)$/.test(refHost)) refHost = null;
-  q.insertDownload.run(iso(now), day, platform, clip(source), clip(lang, 5), clip(refHost, 80),
-    // Vercel ne transmet pas le pays aux serveurs externes : à défaut, le fuseau horaire du navigateur.
-    clip(req.headers['x-vercel-ip-country'], 2) ?? (/^[A-Za-z_]+\/[A-Za-z_\/-]+$/.test(tz ?? '') ? clip(tz, 40) : null),
-    visitorOf(day, clientIP(req), ua));
+  const visitor = visitorOf(day, clientIP(req), ua);
+  const firstToday = !q.seenToday.get(day, platform, visitor);
+  // Vercel ne transmet pas le pays aux serveurs externes : à défaut, le fuseau horaire du navigateur.
+  const place = clip(req.headers['x-vercel-ip-country'], 2) ?? (/^[A-Za-z_]+\/[A-Za-z_\/-]+$/.test(tz ?? '') ? clip(tz, 40) : null);
+  q.insertDownload.run(iso(now), day, platform, clip(source), clip(lang, 5), clip(refHost, 80), place, visitor);
+  // Une alerte par personne et par jour : un double clic ou un « Réessayer » ne renvoie rien.
+  if (platform === 'mac' && firstToday) {
+    notifySlack(downloadMessage({ source: clip(source), lang: clip(lang, 5), refHost, place, today: q.downloadersToday.get(day).n }));
+  }
+}
+
+function downloadMessage({ source, lang, refHost, place, today }) {
+  const details = [
+    source && `bouton ${source}`,
+    lang && lang.toUpperCase(),
+    refHost ? `venu de ${refHost}` : 'accès direct',
+    place,
+  ].filter(Boolean).join(' · ');
+  return `:arrow_down: Nouveau téléchargement de Ramage (${details}). ${today} aujourd'hui.`;
+}
+
+// Envoi sans attendre ni bloquer : la redirection vers le DMG part tout de suite, et une panne de Slack est sans effet.
+function notifySlack(text) {
+  if (!config.slackWebhookURL) return;
+  fetch(config.slackWebhookURL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+    signal: AbortSignal.timeout(5000),
+  }).then((res) => {
+    if (!res.ok) console.error(`Alerte Slack refusée : ${res.status}`);
+  }).catch((err) => console.error(`Alerte Slack impossible : ${err.message}`));
 }
 
 // Jours envoyés par l'app : on garde les valeurs les plus hautes reçues (l'app renvoie le total du jour).
