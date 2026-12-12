@@ -88,6 +88,15 @@ db.exec(`
     visitor TEXT
   );
   CREATE INDEX IF NOT EXISTS downloads_day ON downloads(day);
+  -- Installation depuis le DMG, étape par étape : la fenêtre s'ouvre, la copie réussit ou échoue.
+  -- Le premier lancement depuis Applications, lui, apparaît dans devices.
+  CREATE TABLE IF NOT EXISTS installs (
+    device_id TEXT NOT NULL,
+    step TEXT NOT NULL,               -- opened | installed | failed
+    at TEXT NOT NULL,                 -- première fois
+    app_version TEXT,
+    PRIMARY KEY (device_id, step)
+  );
   -- Résumé quotidien envoyé par l'app : des compteurs, jamais le texte dicté.
   CREATE TABLE IF NOT EXISTS usage_days (
     device_id TEXT NOT NULL,
@@ -100,6 +109,12 @@ db.exec(`
     PRIMARY KEY (device_id, day)
   );
 `);
+// Robots qui se font passer pour un vrai navigateur : gardés pour le diagnostic, exclus des chiffres et des alertes.
+if (!db.prepare(`SELECT 1 FROM pragma_table_info('downloads') WHERE name = 'bot'`).get()) {
+  db.exec(`ALTER TABLE downloads ADD COLUMN bot INTEGER NOT NULL DEFAULT 0`);
+}
+// Fuseau « Etc/Unknown » : un navigateur automatisé sur un serveur. Aucun de ces clics n'a donné d'installation.
+db.exec(`UPDATE downloads SET bot = 1 WHERE country = 'Etc/Unknown' AND bot = 0`);
 
 const q = {
   device: db.prepare('SELECT * FROM devices WHERE id = ?'),
@@ -121,10 +136,11 @@ const q = {
   insertTransaction: db.prepare('INSERT OR IGNORE INTO transactions (id, license_id, created_at) VALUES (?, ?, ?)'),
   event: db.prepare('SELECT id FROM webhook_events WHERE id = ?'),
   insertEvent: db.prepare('INSERT INTO webhook_events (id, type, received_at) VALUES (?, ?, ?)'),
-  insertDownload: db.prepare(`INSERT INTO downloads (at, day, platform, source, lang, referrer, country, visitor)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`),
-  seenToday: db.prepare(`SELECT 1 FROM downloads WHERE day = ? AND platform = ? AND visitor = ? LIMIT 1`),
-  downloadersToday: db.prepare(`SELECT COUNT(DISTINCT visitor) AS n FROM downloads WHERE day = ? AND platform = 'mac'`),
+  insertDownload: db.prepare(`INSERT INTO downloads (at, day, platform, source, lang, referrer, country, visitor, bot)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`),
+  seenToday: db.prepare(`SELECT 1 FROM downloads WHERE day = ? AND platform = ? AND visitor = ? AND bot = 0 LIMIT 1`),
+  downloadersToday: db.prepare(`SELECT COUNT(DISTINCT visitor) AS n FROM downloads WHERE day = ? AND platform = 'mac' AND bot = 0`),
+  insertInstall: db.prepare(`INSERT OR IGNORE INTO installs (device_id, step, at, app_version) VALUES (?, ?, ?, ?)`),
   upsertUsage: db.prepare(`
     INSERT INTO usage_days (device_id, day, dictations, seconds, words, app_version, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -143,6 +159,9 @@ const q = {
 const visitorSalt = createHmac('sha256', env('LICENSE_PRIVATE_KEY')).update('ramage-visiteurs').digest();
 const visitorOf = (day, ip, ua) => createHmac('sha256', visitorSalt).update(`${day}|${ip}|${ua}`).digest('hex').slice(0, 16);
 const isBot = (ua) => !ua || /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|python|headless|lighthouse/i.test(ua);
+// Robot déguisé en navigateur : la page signale navigator.webdriver (wd), et un navigateur automatisé
+// sur un serveur sans fuseau horaire renvoie « Etc/Unknown ».
+const isAutomated = ({ wd, tz }) => wd === true || wd === '1' || tz === 'Etc/Unknown';
 const clip = (s, n = 40) => (typeof s === 'string' && s.trim() ? s.trim().slice(0, n) : null);
 const clientIP = (req) =>
   (req.headers['x-vercel-forwarded-for'] ?? req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? '')
@@ -151,7 +170,7 @@ const clientIP = (req) =>
 // Diagnostic : noms des en-têtes de relais reçus au dernier clic (sans leurs valeurs), lisibles dans /stats.json.
 let lastForwarding = null;
 
-function recordDownload(req, platform, { source, lang, referrer, tz } = {}) {
+function recordDownload(req, platform, { source, lang, referrer, tz, wd } = {}) {
   const ua = req.headers['user-agent'] ?? '';
   if (isBot(ua)) return;
   lastForwarding = Object.keys(req.headers).filter((h) => /^(x-|forwarded|via|cf-)/.test(h)).sort();
@@ -168,10 +187,11 @@ function recordDownload(req, platform, { source, lang, referrer, tz } = {}) {
   // Notre propre site n'est pas une provenance : c'est un accès direct.
   if (refHost && /(^|\.)(ramage-ai\.com|murmure-ai\.com|vercel\.app)$/.test(refHost)) refHost = null;
   const visitor = visitorOf(day, clientIP(req), ua);
-  const firstToday = !q.seenToday.get(day, platform, visitor);
+  const robot = isAutomated({ wd, tz });
+  const firstToday = !robot && !q.seenToday.get(day, platform, visitor);
   // Vercel ne transmet pas le pays aux serveurs externes : à défaut, le fuseau horaire du navigateur.
   const place = clip(req.headers['x-vercel-ip-country'], 2) ?? (/^[A-Za-z_]+\/[A-Za-z_\/-]+$/.test(tz ?? '') ? clip(tz, 40) : null);
-  q.insertDownload.run(iso(now), day, platform, clip(source), clip(lang, 5), clip(refHost, 80), place, visitor);
+  q.insertDownload.run(iso(now), day, platform, clip(source), clip(lang, 5), clip(refHost, 80), place, visitor, robot ? 1 : 0);
   // Une alerte par personne et par jour : un double clic ou un « Réessayer » ne renvoie rien.
   if (platform === 'mac' && firstToday) {
     notifySlack(downloadMessage({ source: clip(source), lang: clip(lang, 5), refHost, place, today: q.downloadersToday.get(day).n }));
@@ -415,11 +435,23 @@ const routes = {
     return { status: 200, body: tokenFor(device) };
   },
 
+  // Fenêtre d'installation de l'app lancée depuis le DMG : ouverte, copie réussie ou échouée.
+  'POST /v1/install': (req, body) => {
+    let data = {};
+    try { data = JSON.parse(body || '{}'); } catch { /* corps vide ou texte */ }
+    const { device_id: id, step, app_version: version } = data;
+    if (!validDevice(id) || !['opened', 'installed', 'failed'].includes(step)) {
+      return { status: 400, body: { error: 'Requête invalide.' } };
+    }
+    q.insertInstall.run(id, step, iso(Date.now()), clip(version, 20));
+    return { status: 204, body: '' };
+  },
+
   // Bouton « Installer sur Mac » : on note le clic, puis le DMG part depuis GitHub.
   'GET /download': (req, _body, url) => {
     recordDownload(req, 'mac', {
       source: url.searchParams.get('from'), lang: url.searchParams.get('lang'), referrer: url.searchParams.get('ref'),
-      tz: url.searchParams.get('tz'),
+      tz: url.searchParams.get('tz'), wd: url.searchParams.get('wd'),
     });
     return { status: 302, body: '', headers: { Location: config.dmgURL } };
   },

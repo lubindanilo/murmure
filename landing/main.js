@@ -33,14 +33,17 @@ const origin = (() => {
 })();
 // Le fuseau horaire situe la région du visiteur sans adresse IP (Vercel ne transmet pas le pays).
 const timeZone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
+// Navigateur piloté par un robot (Selenium, Playwright, Puppeteer) : le clic est noté à part, hors des chiffres.
+const automated = navigator.webdriver === true;
 function downloadURL(from) {
   const q = new URLSearchParams({ from, lang: pageLang, tz: timeZone });
   if (origin) q.set("ref", origin);
+  if (automated) q.set("wd", "1");
   return "/api/download?" + q;
 }
 function countTap(from) {
   try {
-    navigator.sendBeacon("/api/v1/click", JSON.stringify({ platform: "mobile", source: from, lang: pageLang, referrer: origin, tz: timeZone }));
+    navigator.sendBeacon("/api/v1/click", JSON.stringify({ platform: "mobile", source: from, lang: pageLang, referrer: origin, tz: timeZone, wd: automated }));
   } catch { /* la mesure ne doit jamais gêner la page */ }
 }
 

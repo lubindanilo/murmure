@@ -51,9 +51,8 @@ export function renderStats(s) {
   const anyUsage = t.reportingMacs > 0;
 
   const keyFigures = [
-    ['Téléchargements', t.githubDmg ?? t.downloadClicks, t.githubDmg != null
-      ? `${n(t.downloadClicks)} clics comptés${t.downloadsSince ? ` depuis le ${shortDay(t.downloadsSince)}` : ''}, ${n(t.downloadsWeek)} sur 7 jours`
-      : `${n(t.downloadsWeek)} sur 7 jours`],
+    ['Personnes qui téléchargent', t.downloaders,
+      `${n(t.downloadsWeek)} sur 7 jours${t.downloadsSince ? `, depuis le ${shortDay(t.downloadsSince)}` : ''}`],
     ['Mac installés', t.macs, `${n(t.newMacsWeek)} nouveaux sur 7 jours`],
     ['Mac qui dictent', t.activeWeek, `sur 7 jours, ${n(t.activeToday)} aujourd'hui, ${n(t.activeMonth)} sur 30 jours`],
     ['Temps dicté', null, `${duration(t.minutesWeek)} sur 7 jours, ${n(t.dictationsWeek)} dictées`],
@@ -185,6 +184,11 @@ code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; }
 .breakdown span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .breakdown i { height: 6px; border-radius: 3px; background: linear-gradient(var(--voice), var(--voice)) no-repeat left / var(--w) 100%; }
 .breakdown b { font-weight: 500; text-align: right; }
+/* Installation : une étape par ligne, du clic au premier lancement. */
+.funnel { list-style: none; margin: 0; padding: 4px 0; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); max-width: 560px; }
+.funnel li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 20px; }
+.funnel li + li { border-top: 1px solid var(--line); }
+.funnel b { font-family: "Geist Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 500; }
 .empty { color: var(--muted); margin: 6px 0 0; }
 .note { color: var(--muted); font-size: 13px; line-height: 19px; margin: 12px 0 0; max-width: 75ch; }
 
@@ -215,7 +219,7 @@ code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; }
   <dl class="figures">
     ${keyFigures.map(([label, value, detail]) => `<div><dt>${esc(label)}</dt><strong>${label === 'Temps dicté' ? esc(duration(t.minutesTotal)) : value == null ? '' : n(value)}</strong><dd>${esc(label === 'Temps dicté' ? `au total, ${detail}` : detail)}</dd></div>`).join('')}
   </dl>
-  ${t.githubDmg != null ? `<p class="note">Le total des téléchargements vient du compteur de GitHub, qui remonte au premier DMG publié (vos propres essais compris). Les clics, eux, sont comptés par le site depuis la mise en place du suivi : une personne est comptée une fois par jour, sans cookie ni adresse IP conservée.</p>` : ''}
+  <p class="note">Une personne est comptée une fois par jour, sans cookie ni adresse IP conservée. ${n(t.robotClicks)} clics de robots déguisés en navigateur sont écartés de tous les chiffres.${t.githubDmg != null ? ` GitHub, lui, compte ${n(t.githubDmg)} DMG téléchargés depuis le premier publié, robots et vos propres essais compris.` : ''}</p>
 
   <section>
     <h2>Les 30 derniers jours</h2>
@@ -226,6 +230,21 @@ code { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; }
       ${bars(s.series, 'minutes', 'Temps dicté', duration)}
     </div>
     ${anyUsage ? '' : `<p class="note">L'usage remonte des Mac qui ont la nouvelle version de Ramage : chaque jour, l'app envoie le nombre de dictées, leur durée et le nombre de mots, jamais le texte. Elle renvoie aussi les durées des 30 derniers jours qu'elle a gardées en local.</p>`}
+  </section>
+
+  <section>
+    <h2>Installation</h2>
+    <p class="lede">Sur 30 jours, du clic sur le site jusqu'au premier lancement depuis Applications.</p>
+    <ol class="funnel">
+      ${[
+        ['Ont cliqué « Installer »', s.series.reduce((sum, d) => sum + d.downloaders, 0)],
+        ["Ont ouvert l'app depuis le DMG", s.install.opened],
+        ['Copie dans Applications réussie', s.install.installed],
+        ['Copie échouée au moins une fois', s.install.failed],
+        ['Premier lancement depuis Applications', s.install.firstLaunch],
+      ].map(([label, value]) => `<li><span>${esc(label)}</span><b>${n(value)}</b></li>`).join('')}
+    </ol>
+    <p class="note">${s.install.since ? `Depuis le ${esc(shortDay(s.install.since.slice(0, 10)))}, les étapes du DMG remontent.` : `Les étapes du DMG remonteront avec la prochaine version de Ramage. D'ici là, seuls le clic et le premier lancement sont connus.`} Un Mac installé à la main (glissé dans Applications) passe directement au premier lancement.</p>
   </section>
 
   <section>

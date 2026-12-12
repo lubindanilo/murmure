@@ -24,7 +24,7 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
       SUM(platform = 'mac') AS downloads,
       COUNT(DISTINCT CASE WHEN platform = 'mac' THEN visitor END) AS downloaders,
       SUM(platform = 'mobile') AS mobile
-    FROM downloads WHERE day >= ? GROUP BY day`, since)) {
+    FROM downloads WHERE day >= ? AND bot = 0 GROUP BY day`, since)) {
     if (byDay[r.day]) Object.assign(byDay[r.day], { downloads: r.downloads, downloaders: r.downloaders, mobile: r.mobile });
   }
   for (const r of all(`SELECT substr(first_seen, 1, 10) AS day, COUNT(*) AS n FROM devices
@@ -52,9 +52,18 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
     SUM(words) AS words FROM usage_days WHERE device_id NOT IN ${TEST_DEVICES}`);
   const week7 = one(`SELECT SUM(seconds) AS seconds, SUM(dictations) AS dictations FROM usage_days WHERE day >= ?
     AND device_id NOT IN ${TEST_DEVICES}`, week);
-  const downloads = one(`SELECT COUNT(*) AS clicks, MIN(day) AS first FROM downloads WHERE platform = 'mac'`);
-  const downloadsWeek = one(`SELECT COUNT(*) AS n FROM downloads WHERE platform = 'mac' AND day >= ?`, week).n;
-  const mobileTotal = one(`SELECT COUNT(*) AS n FROM downloads WHERE platform = 'mobile'`).n;
+  // Une personne = une empreinte de visiteur par jour. Les robots déguisés (bot = 1) sont comptés à part.
+  const downloads = one(`SELECT COUNT(*) AS clicks, COUNT(DISTINCT day || visitor) AS people, MIN(day) AS first
+    FROM downloads WHERE platform = 'mac' AND bot = 0`);
+  const downloadsWeek = one(`SELECT COUNT(DISTINCT day || visitor) AS n FROM downloads
+    WHERE platform = 'mac' AND bot = 0 AND day >= ?`, week).n;
+  const mobileTotal = one(`SELECT COUNT(*) AS n FROM downloads WHERE platform = 'mobile' AND bot = 0`).n;
+  const robotClicks = one(`SELECT COUNT(*) AS n FROM downloads WHERE bot = 1`).n;
+
+  // ---- Installation depuis le DMG (30 jours) : fenêtre ouverte, copie réussie ou échouée, puis premier lancement ----
+  const installSteps = Object.fromEntries(all(`SELECT step, COUNT(*) AS n FROM installs
+    WHERE substr(at, 1, 10) >= ? GROUP BY step`, since).map((r) => [r.step, r.n]));
+  const installsSince = one(`SELECT MIN(at) AS first FROM installs`).first;
   const newWeek = devices.filter((d) => d.first_seen.slice(0, 10) >= week).length;
 
   // ---- Rétention : parmi les Mac installés depuis au moins N jours, combien dictent encore à J+N ou après ----
@@ -73,7 +82,7 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
 
   // ---- Provenance des téléchargements (30 jours) ----
   const breakdown = (col) => all(`SELECT COALESCE(${col}, '—') AS key, COUNT(*) AS n FROM downloads
-    WHERE platform = 'mac' AND day >= ? GROUP BY key ORDER BY n DESC LIMIT 8`, since);
+    WHERE platform = 'mac' AND bot = 0 AND day >= ? GROUP BY key ORDER BY n DESC LIMIT 8`, since);
 
   // ---- Mac un par un ----
   const perMac = Object.fromEntries(all(`SELECT device_id, COUNT(*) AS days, SUM(seconds > 0) AS active_days,
@@ -100,6 +109,8 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
     totals: {
       githubDmg: github?.dmg ?? null,
       downloadClicks: downloads.clicks,
+      downloaders: downloads.people,
+      robotClicks,
       downloadsSince: downloads.first,
       downloadsWeek,
       mobileTaps: mobileTotal,
@@ -121,6 +132,13 @@ export function collectStats(db, { isLicenseActive, github = null, now = Date.no
     },
     series,
     retention,
+    install: {
+      since: installsSince,
+      opened: installSteps.opened ?? 0,
+      installed: installSteps.installed ?? 0,
+      failed: installSteps.failed ?? 0,
+      firstLaunch: series.reduce((sum, d) => sum + d.newMacs, 0),
+    },
     sources: { button: breakdown('source'), referrer: breakdown('referrer'), country: breakdown('country'), lang: breakdown('lang') },
     macs,
   };

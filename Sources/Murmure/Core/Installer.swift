@@ -44,6 +44,24 @@ enum Installer {
 
     enum Failure: Error { case copy(String) }
 
+    /// Étape de l'installation, envoyée au serveur avec l'identifiant anonyme du Mac et la version :
+    /// on sait ainsi où s'arrêtent ceux qui téléchargent le DMG. Rien d'autre, et jamais pour une capture de la CI.
+    enum Step: String { case opened, installed, failed }
+
+    /// Attend au plus 2 secondes : l'étape « installed » part juste avant que cette copie se ferme.
+    @MainActor static func report(_ step: Step) async {
+        guard !UserDefaults.standard.bool(forKey: "demoInstall") else { return }
+        var req = URLRequest(url: LicenseManager.server.appendingPathComponent("v1/install"))
+        req.httpMethod = "POST"
+        req.timeoutInterval = 2
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: [
+            "device_id": LicenseManager.makeDeviceID(), "step": step.rawValue,
+            "app_version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev",
+        ])
+        _ = try? await URLSession.shared.data(for: req)
+    }
+
     /// Copie l'app dans Applications (l'ancienne version part à la corbeille), puis l'ouvre.
     static func install() async throws {
         let fm = FileManager.default
@@ -63,6 +81,7 @@ enum Installer {
                 throw Failure.copy(error.localizedDescription)
             }
         }.value
+        await report(.installed)
         await openInstalledCopy()
     }
 

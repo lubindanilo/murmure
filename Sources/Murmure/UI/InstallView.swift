@@ -20,6 +20,7 @@ final class InstallWindow: NSObject, NSWindowDelegate {
             window.delegate = self
             window.center()
             self.window = window
+            Task { await Installer.report(.opened) }
         }
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
@@ -95,6 +96,7 @@ struct InstallView: View {
         Task {
             do { try await Installer.install() } catch {
                 state = .failed(String(describing: error))
+                await Installer.report(.failed)
             }
         }
     }

@@ -247,7 +247,7 @@ final class LicenseManager: ObservableObject {
     }
 
     /// Identifiant stable et anonyme : empreinte de l'UUID matériel, jamais l'UUID lui-même.
-    private static func makeDeviceID() -> String {
+    static func makeDeviceID() -> String {
         let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPlatformExpertDevice"))
         defer { IOObjectRelease(service) }
         let uuid = (IORegistryEntryCreateCFProperty(service, kIOPlatformUUIDKey as CFString, kCFAllocatorDefault, 0)?
